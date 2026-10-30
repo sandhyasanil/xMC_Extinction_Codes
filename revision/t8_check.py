@@ -27,6 +27,12 @@ def strip(line):
 
 def run(tex=None):
     tex = Path(tex) if tex else path_from_cfg("draft_tex")
+    if not tex.exists():
+        out = dict(manuscript=str(tex), skipped=True,
+                   reason="manuscript not found; run: python revision/t8_check.py path/to/manuscript.tex")
+        (OUT / "t8_check.json").write_text(json.dumps(out, indent=1))
+        print("t8_check SKIPPED:", out["reason"])
+        return out
     text = tex.read_text()
     macros = re.findall(r"\\newcommand\{\\([A-Za-z]+)\}", (REV / "numbers.tex").read_text())
     used = {m: bool(re.search(r"\\" + m + r"(?![A-Za-z])", text)) for m in macros}

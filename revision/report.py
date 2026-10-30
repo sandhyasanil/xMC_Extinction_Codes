@@ -168,7 +168,10 @@ def tables(data):
         blocks["T7_EXT"] = "\n".join(rows)
     if "t8c" in data:
         c = data["t8c"]
-        blocks["T8_CHECK"] = (f"- Manuscript checked: `{c['manuscript']}`\n- Macros in numbers.tex: {c['n_macros']}; used in the "
+        if c.get("skipped"):
+            blocks["T8_CHECK"] = f"- SKIPPED: {c['reason']}"
+        else:
+            blocks["T8_CHECK"] = (f"- Manuscript checked: `{c['manuscript']}`\n- Macros in numbers.tex: {c['n_macros']}; used in the "
                               f"manuscript: {c['n_used']}\n- Literal numbers outside tables and comments: {c['n_literals']} "
                               f"(listed in `out/t8_check.json` with line numbers)")
     if "t0" in data:
