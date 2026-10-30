@@ -134,6 +134,7 @@ def main():
     n, nm = merge_numbers()
     subprocess.run([sys.executable, str(REV / "t8_check.py")], check=True, cwd=REV)
     subprocess.run([sys.executable, str(REV / "report.py")], check=True, cwd=REV)
+    subprocess.run([sys.executable, str(REV / "t9_guide.py")], check=True, cwd=REV)
     print(f"numbers.json: {n} quantities; numbers.tex: {nm} macros; REVISION_REPORT.md rebuilt")
     print(json.dumps(status, indent=1))
 
