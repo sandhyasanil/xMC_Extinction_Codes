@@ -29,6 +29,15 @@ runs. The report is `revision/REVISION_REPORT.md`. Branch `revision` holds local
 - `revision/t9_edits_check.py`: all 51 non-FLAG edits apply cleanly and the preview compiles (19 pages, abstract 240 words).
   The only LaTeX errors are already in the draft (`\iint`).
 
+### Package for Sandhya (2026-10-30)
+- `/home/vikram/dust/xMC_Extinction_revision_for_Sandhya_20261030.zip` (12.8 MB) holds a git clone of `revision` (origin =
+  her GitHub repo), `GUIDE_FOR_SANDHYA.html` (built by `revision/t9_guide.py`), `background/` (plan, task prompt) and
+  README.txt.
+- Tested: a clean clone with `make_all.py --release` reproduces all numbers, numbers.tex and tables exactly. A DE fit
+  rerun from scratch gives bit-identical coefficients with the pinned versions. Every guide exercise was run on a fresh
+  copy.
+- The guide is also published as a private artifact: https://claude.ai/artifact/Q6DZavryLzxmx9Szfokm4L
+
 ### Next (human)
 1. Vikram reviews the report and the edits.
 2. Send the reply to Sandhya (environment and file mismatch), the Gate 1–4 summary, and the C8 email to Gordon
