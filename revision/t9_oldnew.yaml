@@ -1,0 +1,66 @@
+# T9: old (29 Oct draft) vs new numbers. 'ids' are rows of inputs/draft_numbers.csv (draft value and location come from
+# there); 'new' is a key of the number registry (numbers.json). 'why' gives the reason for the change.
+# Reasons used:
+#   P  = one scripted procedure for all families (task-04 T3: P2-P5; automated LMC/LMC2 replace the manual coefficients)
+#   D  = Gate 1 data rules: C1 (Star 9 out), C9 (NPTS = 0 out), C10 (measurement-only errors), C11 (x <= 8), C6 (LMC/LMC2
+#        averages weighted by sightline scatter), C2 (LMC K / LMC2 H out of the full-curve chi2), G03 arXiv averages
+#   S  = the draft value was stale (computed for the pre-20-Oct SMC coefficients) or mislabelled (T1)
+#   K  = new quantity (k-space, null, permutation, bootstrap) replacing an A/A(V)-only statement
+- {quantity: "SMC calibrating sightlines", ids: [N003, N268, N240], new: smc_n_cal, why: "D (C1: MR12 Star 9 excluded)"}
+- {quantity: "SMC Delta_R, in-sample (A/A(V), UV)", ids: [N008, N074, N195], new: smc_dR, why: "P, D; N195 was S"}
+- {quantity: "LMC Delta_R, in-sample", ids: [N009, N076, N197], new: lmc_dR, why: "P (automated replaces manual), D (x <= 8, C6)"}
+- {quantity: "LMC2 Delta_R, in-sample", ids: [N010, N081, N200], new: lmctwo_dR, why: "P (automated replaces manual), D (x <= 8, C6)"}
+- {quantity: "SMC Delta_R, leave-one-out", ids: [N084, N233], new: smc_loo_dR, why: "P, D"}
+- {quantity: "LMC Delta_R, leave-one-out", ids: [N085, N234], new: lmc_loo_dR, why: "P, D"}
+- {quantity: "LMC2 Delta_R, leave-one-out", ids: [N088, N235], new: lmctwo_loo_dR, why: "P, D"}
+- {quantity: "SMC Delta_R optical-NIR (now in k-space)", ids: [N196], new: smc_dR_k_optnir, why: "K (A/A(V) optical recovery is circular; plan B5)"}
+- {quantity: "LMC Delta_R optical-NIR (k-space)", ids: [N198], new: lmc_dR_k_optnir, why: K}
+- {quantity: "LMC2 Delta_R optical-NIR (k-space)", ids: [N199], new: lmctwo_dR_k_optnir, why: K}
+- {quantity: "SMC median reduced chi2 at R_phot", ids: [N006, N165, N269], new: smc_med_chi_rphot, why: "D (C10 measurement-only errors raise chi2; C1, C9); N006 conflict and N269 stale (S)"}
+- {quantity: "SMC sightlines with chi2 < 2 at R_phot", ids: [N166, N270], new: smc_n_chi_lt_two, why: "D; N270 was S"}
+- {quantity: "SMC CCM MW median chi2 at R_phot", ids: [N007, N167, N271], new: smc_ccm_stat, why: "D (C10)"}
+- {quantity: "LMC median RMS at R_phot", ids: [N159], new: lmc_med_rms_rphot, why: "P, D"}
+- {quantity: "LMC CCM MW median RMS", ids: [N160], new: lmc_ccm_stat, why: "D (x <= 8)"}
+- {quantity: "LMC2 median RMS at R_phot", ids: [N161], new: lmctwo_med_rms_rphot, why: "P, D"}
+- {quantity: "LMC2 CCM MW median RMS", ids: [N162], new: lmctwo_ccm_stat, why: "D (x <= 8)"}
+- {quantity: "SMC chi2 to the average, UV (task-01 definition)", ids: [N072, N549], new: smc_chi_avg_uv, why: "P, D; N072 mislabelled, N549 stale (S)"}
+- {quantity: "SMC chi2 to the average, full curve", ids: [N096], new: smc_chi_avg_full, why: "D (x <= 8 removes the dominant x = 8.55 point); N096 was S"}
+- {quantity: "SMC dominant point share of chi2 (%)", ids: [N097], new: smc_worst_frac, why: "D; N097 was S"}
+- {quantity: "SMC dominant point x", ids: [N098], new: smc_worst_x, why: "D (x <= 8)"}
+- {quantity: "LMC chi2 to the average, full curve (K out)", ids: [N095], new: lmc_chi_avg_full, why: "D (C6 weights, C2)"}
+- {quantity: "LMC chi2 to the average with K as printed", ids: [N093], new: lmc_chi_avg_printed, why: "D (C6 weights)"}
+- {quantity: "LMC2 chi2 to the average (UV)", ids: [N078, N544], new: lmctwo_chi_avg_uv, why: "P, D (C6 weights)"}
+- {quantity: "SMC best-fit R(V) of the average", ids: [N262], new: smc_rv_avg, why: "P, D"}
+- {quantity: "LMC best-fit R(V) of the average (K out)", ids: [N092, N266], new: lmc_rv_avg, why: "P, D (C2: K out by default)"}
+- {quantity: "LMC best-fit R(V) of the average with K as printed", ids: [N266], new: lmc_rv_avg_printed, why: "P, D"}
+- {quantity: "LMC2 best-fit R(V) of the average", ids: [N264], new: lmctwo_rv_avg, why: "P, D"}
+- {quantity: "SMC bump term at x = 4.6, R(V) = 3.02", ids: [N056], new: smc_bump_term, why: "P; N056 was S"}
+- {quantity: "SMC bump, % above the curve without it", ids: [N057], new: smc_bump_pct, why: "P; N057 was S"}
+- {quantity: "SMC a3", ids: [N055], new: smc_athree, why: "P; N055 was S"}
+- {quantity: "SMC b3", ids: [N055], new: smc_bthree, why: "P; N055 was S"}
+- {quantity: "SMC scatter at x = 4 (Table 4 / Sec 5.6 / 6.3.2; one definition)", ids: [N251, N208, N231], new: smc_scat_four, why: "T8.4 one definition; N208 S, N231 conflict"}
+- {quantity: "SMC scatter at x = 8", ids: [N254, N211, N232], new: smc_scat_eight, why: "T8.4; N211 S, N232 conflict"}
+- {quantity: "LMC scatter at x = 4", ids: [N252, N209], new: lmc_scat_four, why: "T8.4; P"}
+- {quantity: "LMC scatter at x = 8", ids: [N255, N212], new: lmc_scat_eight, why: "T8.4; P"}
+- {quantity: "LMC2 scatter at x = 4", ids: [N253, N210], new: lmctwo_scat_four, why: "T8.4; P"}
+- {quantity: "LMC2 scatter at x = 8", ids: [N256, N213], new: lmctwo_scat_eight, why: "T8.4; P"}
+- {quantity: "SMC far-UV coefficient uncertainty at R(V) = 2 (%)", ids: [N236, N257], new: smc_env_lo_pct, why: "K (bootstrap replaces the alternative-coefficient comparison); N236 was S"}
+- {quantity: "SMC far-UV coefficient uncertainty at R(V) = 5.6 (%)", ids: [N237, N239], new: smc_env_hi_pct, why: "K; N237 was S"}
+- {quantity: "AzV 214 reduced chi2 at R_phot", ids: [N170], new: azvtwoonefour_chi, why: "D (C10); N170 was S"}
+- {quantity: "AzV 214 best-fit R(V)", ids: [N172], new: azvtwoonefour_rv_fit, why: "P, D; N172 was S"}
+- {quantity: "SMC 5-398 reduced chi2 at R_phot", ids: [N174], new: smcfivethreenineeight_chi, why: "D (C10); N174 was S"}
+- {quantity: "AzV 456 LMC2 best-fit R(V)", ids: [N214], new: azv_lmctwo_rv, why: "P (new LMC2 coefficients), D (unbinned, C9, C10)"}
+- {quantity: "AzV 456 LMC2 reduced chi2", ids: [N216, N219], new: azv_lmctwo_chi, why: "P, D"}
+- {quantity: "LMC2 sightlines with R_fit below R_phot (A/A(V) UV)", ids: [N185], new: lmctwo_n_below_auv, why: "P"}
+- {quantity: "LMC2 median signed offset of R_fit (%)", ids: [N187, N272, N258], new: lmctwo_med_signed_dev_auv, why: "P (the '8 % low' bias of the manual LMC2 coefficients)"}
+- {quantity: "SMC within 10 % (A/A(V) UV)", ids: [N193], new: smc_n_within_ten_auv, why: "P, D"}
+- {quantity: "LMC within 10 % (A/A(V) UV)", ids: [N190], new: lmc_n_within_ten_auv, why: P}
+- {quantity: "LMC2 within 10 % (A/A(V) UV)", ids: [N192], new: lmctwo_n_within_ten_auv, why: P}
+- {quantity: "CCM-regression SMC chi2 to the average", ids: [N068], new: smc_ccmreg_chi, why: "T6.3 (draft code missing; recomputed)"}
+- {quantity: "CCM-regression SMC median chi2 at R_phot", ids: [N067], new: smc_ccmreg_chi_rphot, why: "T6.3; D (C10)"}
+- {quantity: "SMC sightlines with R_phot > 4.8 (Summary item 5)", ids: [N274], new: smc_n_rv_gt_fourpteight, why: "S (draft says 'a single sightline')"}
+- {quantity: "SMC sightlines keeping J", ids: [N204], new: smc_n_keep_J, why: "D (C10 cut)"}
+- {quantity: "LMC digitisation mean residual", ids: [N023], new: lmc_dig_mean, why: unchanged (T2.8)}
+- {quantity: "LMC2 digitisation mean residual", ids: [N024], new: lmctwo_dig_mean, why: "T2.8 (draft 0.008 conflicts)"}
+- {quantity: "LMC A(K)/A(V) recomputed", ids: [N031], new: lmc_k_recomputed, why: "T2.6 (draft method UNVERIFIED)"}
+- {quantity: "LMC2 A(H)/A(V) recomputed", ids: [N032], new: lmctwo_h_recomputed, why: T2.6}

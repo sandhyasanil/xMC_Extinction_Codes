@@ -6,3 +6,6 @@ __pycache__/
 .DS_Store
 results/
 figures/
+
+# task-04: paper figures are generated outputs that must be versioned
+!revision/figures/

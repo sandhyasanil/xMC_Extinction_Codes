@@ -1,0 +1,153 @@
+# T1 mapping: draft number(s) -> reproduced value(s). Read by t1_report.py.
+# keys: ids (catalogue ids, revision/inputs/draft_numbers.csv); q (quantity); now / v21 (value paths for the
+# draft and v21 SMC coefficient sets); scale (multiply before comparing); status (claimed; t1_report.py re-checks
+# OK and STALE-v21 against the numbers); why (explanation; no hand-typed numbers).
+# Paths: t1.<set>.<...> -> out/t1_values.json; t2.<...> -> out/t2_audit.json; ledger.<ID> -> task-03 numbers ledger
+#        (recomputed_value). Statuses: OK, STALE-v21, MISLABEL, CONFLICT, UNVERIFIED, EXTERNAL, DEFINITION.
+
+- {ids: [N006], q: "SMC median red. chi2 at photometric R(V) (abstract)", now: t1.draft.summary.SMC.median_chi2_fixed_excl3, status: CONFLICT,
+   why: "No 16-sightline computation gives this. It equals the 13-sightline median (AzV 214, SMC 5-398, Star 9 excluded) rounded to 1 dp; Sec 5.2 quotes the 16-sightline value for the same claim."}
+- {ids: [N165, N166], q: "SMC median red. chi2 (16, Star 9 binned) and count < 2", now: t1.draft.summary.SMC.median_chi2_fixed, per: {N166: t1.draft.summary.SMC.n_chi2_fixed_lt2}, status: OK, why: "Table 5 / fixed_rv_chi2.py."}
+- {ids: [N269, N270], q: "SMC median red. chi2 and count < 2 (Summary item 2)", now: t1.draft.summary.SMC.median_chi2_fixed, v21: t1.v21.summary.SMC.median_chi2_fixed, per: {N270: [t1.draft.summary.SMC.n_chi2_fixed_lt2, t1.v21.summary.SMC.n_chi2_fixed_lt2]}, status: STALE-v21,
+   why: "Summary still quotes the v21 (manual) SMC coefficients; v21 also gives the count 13 of 16, the draft coefficients give 12."}
+- {ids: [N007, N167, N271], q: "SMC median red. chi2, CCM89 MW at photometric R(V) (16)", now: t1.draft.summary.SMC.median_chi2_mw_fixed, status: OK, why: "Independent of the SMC coefficients."}
+- {ids: [N168], q: "SMC median red. chi2, 13 sightlines", now: t1.draft.summary.SMC.median_chi2_fixed_excl3, status: CONFLICT, why: "Rounding: the value rounds up, the draft prints it rounded down."}
+- {ids: [N169], q: "CCM89 MW median red. chi2, same 13", now: t1.draft.summary.SMC.median_chi2_mw_fixed_excl3, status: OK, why: "Coincides with the 16-sightline value at 1 dp; not an error."}
+- {ids: [N008, N074], q: "SMC Delta_R UV, in-sample (abstract, Sec 4)", now: t1.draft.summary.SMC.dR_uv, status: OK, why: ""}
+- {ids: [N075], q: "SMC Delta_R UV, manual coefficients (Sec 4)", now: t1.v21.summary.SMC.dR_uv, status: OK, why: "Labelled manual in the text; correct for v21."}
+- {ids: [N195], q: "SMC Delta_R UV (Sec 5.5)", now: t1.draft.summary.SMC.dR_uv, v21: t1.v21.summary.SMC.dR_uv, status: STALE-v21, why: "Sec 5.5 still quotes the manual-coefficient value."}
+- {ids: [N196], q: "SMC Delta_R optical-NIR", now: t1.draft.summary.SMC.dR_opt, status: OK, why: "Rounded to integer percent."}
+- {ids: [N009, N076, N197], q: "LMC Delta_R UV", now: t1.draft.summary.LMC.dR_uv, status: OK, why: ""}
+- {ids: [N198], q: "LMC Delta_R optical-NIR", now: t1.draft.summary.LMC.dR_opt, status: OK, why: ""}
+- {ids: [N010, N081], q: "LMC2 Delta_R UV", now: t1.draft.summary.LMC2.dR_uv, status: OK, why: ""}
+- {ids: [N200], q: "LMC2 Delta_R UV (Sec 5.5, integer)", now: t1.draft.summary.LMC2.dR_uv, status: OK, why: ""}
+- {ids: [N199], q: "LMC2 Delta_R optical-NIR", now: t1.draft.summary.LMC2.dR_opt, status: OK, why: ""}
+- {ids: [N189], q: "LMC within 10 %, optical-NIR", now: t1.draft.summary.LMC.n_within10_opt, status: OK, why: ""}
+- {ids: [N190], q: "LMC within 10 %, UV", now: t1.draft.summary.LMC.n_within10_uv, status: OK, why: ""}
+- {ids: [N191], q: "LMC2 within 10 %, optical-NIR", now: t1.draft.summary.LMC2.n_within10_opt, status: OK, why: ""}
+- {ids: [N192], q: "LMC2 within 10 %, UV", now: t1.draft.summary.LMC2.n_within10_uv, status: OK, why: ""}
+- {ids: [N193], q: "SMC within 10 %, UV", now: t1.draft.summary.SMC.n_within10_uv, status: OK, why: ""}
+- {ids: [N194], q: "SMC within 10 %, optical-NIR", now: t1.draft.summary.SMC.n_within10_opt, status: OK, why: ""}
+- {ids: [N188], q: "Delta_R range, optical-NIR fits, all families", now: t1.draft.summary.LMC2.dR_opt, status: OK, why: "Range of dR_opt over the three families (LMC2 lowest, SMC highest)."}
+- {ids: [N185], q: "LMC2 sightlines with fitted R(V) below photometric", now: t1.draft.summary.LMC2.n_below_phot_uv, status: OK, why: ""}
+- {ids: [N187, N272], q: "LMC2 median offset of recovered R(V)", now: t1.draft.summary.LMC2.median_signed_d_uv, approx: true, status: OK, why: "Median signed d_uv (negative = below)."}
+- {ids: [N170], q: "AzV 214 red. chi2 at photometric R(V)", now: "t1.draft.sightlines.SMC[azv214].chi2_fixed", v21: "t1.v21.sightlines.SMC[azv214].chi2_fixed", status: STALE-v21, why: "Text uses v21; Table 5 (draft) gives the draft value."}
+- {ids: [N172], q: "AzV 214 best-fit R(V) (UV)", now: "t1.draft.sightlines.SMC[azv214].rv_uv", v21: "t1.v21.sightlines.SMC[azv214].rv_uv", status: STALE-v21, why: ""}
+- {ids: [N173], q: "AzV 214 deviation (%)", now: "t1.draft.sightlines.SMC[azv214].d_uv", v21: "t1.v21.sightlines.SMC[azv214].d_uv", status: STALE-v21, why: ""}
+- {ids: [N174], q: "SMC 5-398 red. chi2 at photometric R(V)", now: "t1.draft.sightlines.SMC[smc5-000398].chi2_fixed", v21: "t1.v21.sightlines.SMC[smc5-000398].chi2_fixed", status: STALE-v21, why: ""}
+- {ids: [N175], q: "Star 9 unbinned best-fit R(V) (bound)", now: t1.draft.star9_unbinned_row.rv_uv, status: OK, why: "Fit hits the R(V) = 8 bound."}
+- {ids: [N177], q: "Star 9 binned best-fit R(V) (UV)", now: "t1.draft.sightlines.SMC[mr12-star09].rv_uv", status: OK, why: ""}
+- {ids: [N179], q: "Star 9 binned red. chi2", now: "t1.draft.sightlines.SMC[mr12-star09].chi2_fixed", v21: "t1.v21.sightlines.SMC[mr12-star09].chi2_fixed", status: STALE-v21,
+   why: "0.55 is the v21 value; draft coefficients give the Table 5 value (chi2_fixed); the text also does not say fixed vs fitted R(V)."}
+- {ids: [N018], q: "Star 9 points removed by a 30 % cut", now: t1.extras.star9_frac_gt30, scale: 100, status: OK, why: "Fraction of G24 rows below the UV truncation with fractional |A/A(V)| error > 0.30 (repo error definition)."}
+- {ids: [N017], q: "Quality cut", now: t2.T2.1+T2.3.kept_frac_max, check: false, status: OK, why: "Data are consistent with a 30 % cut (largest kept 0.288, smallest dropped 0.376), not the README's 15 %. The cut is on the error that includes sigma_R(V) (T2.10)."}
+- {ids: [N022], q: "Lyman-alpha removal", now: t2.T2.1+T2.3.truncation_x.min, status: CONFLICT,
+   why: "No window: the SMC data are truncated at x = 8.08-8.17 (per sightline) and everything above is dropped, including valid points at 8.4-8.76. The text and README describe a dip removal and x <= 8.7."}
+- {ids: [N023], q: "LMC digitised minus G03 FM90, mean (x > 3)", now: t2.T2.8.LMC.repo_sample.mean_of_means_axav, status: OK, why: "A/A(V) units, mean of per-sightline means. RMS (not in draft) in T2.8."}
+- {ids: [N024], q: "LMC2 digitised minus G03 FM90, mean", now: t2.T2.8.LMC2.repo_sample.mean_of_means_axav, status: CONFLICT, why: "Reproduced value differs by one unit in the last digit; definition (pooled vs mean of means) not stated."}
+- {ids: [N031], q: "LMC A(K)/A(V) recomputed from sightlines", now: t2.T2.6.LMC_K.mean, status: UNVERIFIED,
+   why: "From the 9 digitised curves (Sk -69 206 has no K point) the mean differs; the draft cites G03 Tables 1-2 (photometry) - method not in the repo. Ask Sandhya."}
+- {ids: [N032], q: "LMC2 A(H)/A(V) recomputed", now: t2.T2.6.LMC2_H.mean, approx: true, status: OK, why: "Mean reproduced from the digitised curves; the draft's error (0.045) is larger than the standard error here (T2.6)."}
+- {ids: [N033, N094], q: "Fraction of LMC average chi2 from K", now: t1.draft.averages.LMC.worst_frac, scale: 100, status: OK, why: ""}
+- {ids: [N034], q: "Fraction of LMC2 average chi2 from H", now: t1.draft.averages.LMC2.worst_frac, scale: 100, status: OK, why: ""}
+- {ids: [N039], q: "CCM89 optical-NIR red. chi2 to SMC average", now: t1.ccm_optnir.SMC, status: CONFLICT, why: "Rounding: x < 3.3, nominal R(V), dof = N; the value rounds up, the draft prints it rounded down."}
+- {ids: [N040], q: "... to LMC2 average", now: t1.ccm_optnir.LMC2, status: OK, why: ""}
+- {ids: [N041], q: "... to LMC average incl. K", now: t1.ccm_optnir.LMC, status: OK, why: ""}
+- {ids: [N043], q: "... to dust_extinction LMC average", now: t1.ccm_optnir.LMC_K_dust_extinction_0.100, status: UNVERIFIED, why: "With dust_extinction's K value and the G03 errors the value is far lower; the draft's number is not reproduced. Ask Sandhya how it was computed."}
+- {ids: [N044], q: "... to LMC average without K", now: t1.ccm_optnir.LMC_without_K, status: OK, why: ""}
+- {ids: [N045], q: "Fit range 8 <= x <= 9 (Sec 3)", now: t2.T2.1+T2.3.truncation_x.max, status: CONFLICT, why: "No data above x = 8.17 are used for the SMC; the LMC/LMC2 digitised data reach 8.62-8.65 and are used to the end. T3.6/B3."}
+- {ids: [N049], q: "Continuity tolerance after rounding", now: t1.draft.continuity.LMC.da, check: false, status: OK, why: "Largest |residual| over the families is below 1e-4 (LMC a: 9.7e-5)."}
+- {ids: [N055], q: "SMC a3, b3 'about 0.007'", now: t1.draft.bump.SMC.b3, v21: t1.v21.bump.SMC.b3, status: STALE-v21, why: "True for v21 (a3 = 0.0071, b3 = 0.0072). Draft Table 1: a3 < 0, b3 = 0.061."}
+- {ids: [N056], q: "SMC bump term at x = 4.6, R(V) = 3.02", now: t1.draft.bump.SMC.bump_term, v21: t1.v21.bump.SMC.bump_term, status: STALE-v21, why: "(a3 + b3/R)/gamma."}
+- {ids: [N057], q: "SMC bump fraction of A/A(V)", now: t1.draft.bump.SMC.bump_frac, v21: t1.v21.bump.SMC.bump_frac, scale: 100, status: STALE-v21, why: "Rounded to integer percent."}
+- {ids: [N064], q: "1/R(V) of Sk -69 265", now: "t1.draft.sightlines.LMC2[Sk 69 265].rv_pub", status: DEFINITION, why: "1/1.68; trivially correct."}
+- {ids: [N065, N066, N067, N068, N186], q: "CCM two-step regression method numbers", now: null, status: UNVERIFIED, why: "No code for the CCM-method fit in the repo or task-01-03 record (TASK-03 E10 'ASK SANDHYA'). T6.3 will recompute."}
+- {ids: [N072], q: "SMC chi2 to average, automated (Sec 4: 'UV average')", now: t1.draft.averages.SMC.redchi2_all_nolargest, status: MISLABEL,
+   why: "Equals Table 2's 'all points, dominant point removed' column, not a UV-only chi2. App A uses a third definition (task-01: UV, x <= 8)."}
+- {ids: [N073], q: "SMC chi2 to average, manual (Sec 4)", now: t1.v21.averages.SMC.redchi2_all_nolargest, status: MISLABEL, why: "Same definition as N072, v21 coefficients."}
+- {ids: [N549], q: "SMC chi2 to average, adopted (App A)", now: t1.draft.averages.SMC.redchi2_task01, v21: t1.v21.averages.SMC.redchi2_task01, status: STALE-v21,
+   why: "Task-01 definition, v21 coefficients; App A calls them 'adopted', but the adopted set is now the automated one."}
+- {ids: [N548], q: "SMC chi2 to average, trade-off alternatives", now: ledger.M07, status: OK, why: "Task-01 lambda scan (min; max is ledger M08)."}
+- {ids: [N077], q: "LMC Delta_R automated", now: ledger.L05, status: OK, why: "Task-01."}
+- {ids: [N078], q: "LMC2 chi2, automated", now: "autocal_bestseed_chi2:LMC2", status: OK, why: "Task-01 step-2 chi2 of the adopted (lowest Delta_R) seed; task-01 definition."}
+- {ids: [N079, N544], q: "LMC2 chi2, manual", now: t1.draft.averages.LMC2.redchi2_task01, status: OK, why: "Task-01 definition; Table 2's chi2_UV (different dof/range) is the other value."}
+- {ids: [N080], q: "LMC2 Delta_R automated", now: ledger.L06, status: OK, why: ""}
+- {ids: [N082, N543], q: "LMC2 Delta_R, trade-off", now: ledger.M05, status: MISLABEL, why: "This is the nested leave-one-out (out-of-sample) value; Sec 4 calls it in-sample."}
+- {ids: [N089], q: "LMC2 Delta_R LOO, trade-off (Sec 4)", now: ledger.M05, status: CONFLICT, why: "Same quantity as N082/N543 but printed one unit lower in the last digit."}
+- {ids: [N083, N545], q: "LMC2 chi2, trade-off", now: ledger.M06, status: OK, why: ""}
+- {ids: [N084, N233], q: "SMC Delta_R LOO, automated", now: ledger.L01, status: OK, why: "Task-01 LOO; coincides with the v21 in-sample value at 1 dp."}
+- {ids: [N085, N234], q: "LMC Delta_R LOO, automated", now: ledger.L02, status: OK, why: ""}
+- {ids: [N088, N235], q: "LMC2 Delta_R LOO, automated", now: ledger.L03, status: OK, why: ""}
+- {ids: [N086, N550], q: "SMC Delta_R LOO, trade-off range", now: ledger.M10, status: OK, why: "Min; max is ledger M11."}
+- {ids: [N087, N541], q: "LMC Delta_R LOO, trade-off", now: ledger.M04, status: OK, why: ""}
+- {ids: [N540, N542], q: "kappa (lambda*) LMC, LMC2", now: ledger.M01, per: {N542: ledger.M02}, status: OK, why: ""}
+- {ids: [N546, N547], q: "SMC kappa grid", now: null, status: CONFLICT, why: "Task-01 lambda scan used 8 values {0, 0.01, 0.03, 0.1, 0.3, 1, 3, 10}; the text says 'six values ... eight logarithmically spaced steps from 0 to 10'."}
+- {ids: [N236, N237, N239], q: "Far-UV difference at x = 8, alternative vs adopted SMC coefficients", now: ledger.F04, check: false, status: STALE-v21,
+   why: "Computed against the v21 coefficients (task-03); the adopted SMC set has since changed, so the comparison must be redone (T3/T6)."}
+- {ids: [N275], q: "Sightlines needed for LMC R(V) dependence", now: ledger.S08, approx: true, status: OK, why: "Task-01 follow-up F2; not in Appendix A (B7(vi))."}
+- {ids: [N090], q: "SMC, LMC2 best-fit R(V) of average vs nominal (%)", now: t1.extras.max_abs_reldev_smc_lmc2, approx: true, status: OK, why: "SMC +0.27 %, LMC2 -0.24 %."}
+- {ids: [N091], q: "LMC best-fit R(V) of average vs nominal (%)", now: t1.draft.averages.LMC.rv_bestfit_rel_dev_pct, approx: true, status: OK, why: ""}
+- {ids: [N092], q: "LMC best-fit R(V) without K", now: t1.draft.averages.LMC.rv_bestfit_nolargest, status: OK, why: ""}
+- {ids: [N093], q: "LMC chi2 to average, all points", now: t1.draft.averages.LMC.redchi2_all, status: OK, why: ""}
+- {ids: [N095], q: "LMC chi2 to average without K", now: t1.draft.averages.LMC.redchi2_all_nolargest, status: OK, why: ""}
+- {ids: [N096], q: "SMC chi2 to average, all points (Sec 5.1)", now: t1.draft.averages.SMC.redchi2_all, v21: t1.v21.averages.SMC.redchi2_all, status: STALE-v21, why: "Table 2 (same section) has the draft value."}
+- {ids: [N097], q: "SMC fraction of chi2 from dominant point", now: t1.draft.averages.SMC.worst_frac, v21: t1.v21.averages.SMC.worst_frac, scale: 100, status: STALE-v21, why: ""}
+- {ids: [N098], q: "x of dominant SMC point", now: t1.draft.averages.SMC.worst_x, status: OK, why: ""}
+- {ids: [N099], q: "Fractional error of dominant SMC point", now: t1.draft.averages.SMC.worst_relerr, scale: 100, status: OK, why: ""}
+- {ids: [N100], q: "SMC chi2 to average, dominant point removed (Sec 5.1)", now: t1.draft.averages.SMC.redchi2_all_nolargest, v21: t1.v21.averages.SMC.redchi2_all_nolargest, status: STALE-v21, why: ""}
+- {ids: [N262], q: "SMC best-fit R(V) to average", now: t1.draft.averages.SMC.rv_bestfit, status: OK, why: ""}
+- {ids: [N264], q: "LMC2 best-fit R(V) to average", now: t1.draft.averages.LMC2.rv_bestfit, status: OK, why: ""}
+- {ids: [N266], q: "LMC best-fit R(V) to average", now: t1.draft.averages.LMC.rv_bestfit, status: OK, why: ""}
+- {ids: [N159], q: "LMC median RMS at photometric R(V)", now: t1.draft.summary.LMC.median_rms_fixed, status: OK, why: ""}
+- {ids: [N160], q: "LMC median RMS, CCM89 MW", now: t1.draft.summary.LMC.median_rms_mw_fixed, status: OK, why: ""}
+- {ids: [N161], q: "LMC2 median RMS", now: t1.draft.summary.LMC2.median_rms_fixed, status: OK, why: ""}
+- {ids: [N162], q: "LMC2 median RMS, CCM89 MW", now: t1.draft.summary.LMC2.median_rms_mw_fixed, status: OK, why: ""}
+- {ids: [N182], q: "LMC median residual range (lower end; upper end also matches)", now: t1.draft.scatter.LMC.median_min, status: OK, why: ""}
+- {ids: [N183], q: "SMC median residual range, x <~ 7.5 (upper end)", now: t1.draft.scatter.SMC.median_max_xle7p5, v21: t1.v21.scatter.SMC.median_max_xle7p5, status: CONFLICT,
+   why: "Neither coefficient set gives the printed upper end (draft 0.15, v21 0.19 with the Fig. 6 sample)."}
+- {ids: [N184], q: "SMC median residual max above x ~ 7.5", now: t1.draft.scatter.SMC.median_max_xgt7p5, status: OK, why: ""}
+- {ids: [N208, N211], q: "SMC scatter width x = 4 / x = 8 (Sec 5.6)", now: t1.draft.scatter.SMC.x4_width, v21: t1.extras.smc_scatter_v21_excl3.x4_width, per: {N211: [t1.draft.scatter.SMC.x8_width, t1.extras.smc_scatter_v21_excl3.x8_width]}, status: STALE-v21,
+   why: "Matches v21 coefficients with Star 9 also excluded; Fig. 6 and Table 4 use the draft coefficients without that exclusion."}
+- {ids: [N209, N212], q: "LMC scatter width x = 4 / 8", now: t1.draft.scatter.LMC.x4_width, per: {N212: t1.draft.scatter.LMC.x8_width}, status: OK, why: "84-16 percentile width."}
+- {ids: [N210, N213], q: "LMC2 scatter width x = 4 / 8", now: t1.draft.scatter.LMC2.x4_width, per: {N213: t1.draft.scatter.LMC2.x8_width}, status: OK, why: ""}
+- {ids: [N231, N232], q: "SMC scatter, Sec 6.3.2", now: t1.draft.scatter.SMC.x4_halfwidth, per: {N232: t1.draft.scatter.SMC.x8_halfwidth}, status: CONFLICT,
+   why: "Half of the stale Sec 5.6 widths, but cites Table 4, whose values (draft half-widths) differ. One statistic needed everywhere (T8.4)."}
+- {ids: [N273], q: "Scatter growth x = 4 -> 8", now: t1.draft.scatter.LMC.growth_x8_over_x4, check: false, status: OK, why: "SMC 2.4, LMC 5.2, LMC2 2.3 (draft coefficients)."}
+- {ids: [N274], q: "High-R(V) end of SMC calibration: 'a single sightline'", now: null, status: CONFLICT, why: "Three sightlines have R(V) > 4.8 (AzV 218, SMC 5-3739, BBB 280)."}
+- {ids: [N214, N216, N219], q: "AzV 456, LMC2 fit (R(V); chi2)", now: t1.draft.azv456.LMC2.rv, per: {N216: t1.draft.azv456.LMC2.chi2, N219: t1.draft.azv456.LMC2.chi2}, status: OK, why: ""}
+- {ids: [N001, N259, N046, N230], q: "Validity limit x <= 8 (1250 A)", now: null, status: CONFLICT, why: "Text says 8; README and model X_RANGE say 8.7; SMC data stop at 8.08-8.17. Decide in B3/T3.6."}
+- {ids: [N201, N202], q: "Fig 7 fit ranges", now: null, status: CONFLICT, why: "Code: optical-NIR fit uses x < 3.0 (not <= 3.3); UV fit uses all x > 3.3 (SMC to 8.17, LMC/LMC2 to 8.65), not x < 8."}
+- {ids: [N204], q: "SMC sightlines with J", now: t2.T2.1+T2.3.n_keep_JHK.J, status: OK, why: "Of 15; Star 9 (HST bands) separately."}
+- {ids: [N025, N026], q: "Digitised points per LMC/LMC2 sightline", now: t2.T2.8.LMC.per_sightline, check: false, status: OK, why: "~100 UV, 6 optical-NIR (Sk -69 108: 5)."}
+- {ids: [N261], q: "Max |best-fit - nominal| R(V)", now: t1.extras.max_abs_bestfit_minus_nominal, approx: true, status: OK, why: "Set by the LMC."}
+- {ids: [N035, N061, N004, N241], q: "LMC sample size 9", now: t2.T2.4.missing_from_repo, status: CONFLICT, why: "G03 LMC average has 10; Sk -69 206 omitted without explanation (its digitised curve is offset from G03's FM90 fit, T2.4/T2.8). Decision C7."}
+# ---- settings, counts and figure readings (checked by hand or trivially; notes where they matter)
+- {ids: [N003, N268, N005, N038], q: "Sample sizes SMC 16, LMC2 8", now: null, status: DEFINITION, why: "Match the repo data (SMC 16, LMC2 8 after excluding Sk -69 256)."}
+- {ids: [N036], q: "LMC2 sample before exclusion", now: null, status: DEFINITION, why: "G03 lists 9 (incl. Sk -69 256); wording should say 9 in G03, 8 used."}
+- {ids: [N002, N260], q: "Long-wavelength validity end 2.2 micron (K)", now: t2.T2.1+T2.3.n_keep_JHK.K, check: false, status: CONFLICT,
+   why: "No SMC calibrating sightline keeps H or K after the 30 % cut and only 5 keep J; beyond J the SMC curve is CCM, not calibrated (B2/B6)."}
+- {ids: [N019], q: "Star 9 '100 %' cut", now: t2.T2.2.binning_validation.unbinned_vs_fits.dropped_below_with_afrac_gt_1, check: false, status: OK, why: "Reproduced: the unbinned Star 9 file drops exactly the rows with fractional error > 1 below the UV truncation."}
+- {ids: [N020, N176, N218], q: "10 A binning", now: t2.T2.2.binning_validation.repo_equals_bin10_of_unbinned.max_dval, check: false, status: OK, why: "Repo Star 9 file = Sandhya's 10 A plain-mean binning of the unbinned curve, to machine precision. AzV 456 file is binned the same way (not re-derived here)."}
+- {ids: [N021], q: "Star 9 low-extinction points fractional error < 5 %", now: null, status: UNVERIFIED, why: "Quantity unclear (which points); not reproduced."}
+- {ids: [N047, N048], q: "CCM a(3.3), b(3.3)", now: t1.draft.continuity.SMC.a_break, check: false, status: OK, why: "Evaluated from the CCM polynomials in _common.py."}
+- {ids: [N052, N058, N059], q: "Parameter counts", now: null, status: DEFINITION, why: "Match the model (SMC 9, LMC/LMC2 7)."}
+- {ids: [N054], q: "G03 bump centres within about 5 % of 4.6", now: null, status: EXTERNAL, why: "G03 x0 range 4.36-4.72 (TASK-03 D6.1, Vikram checked); largest offset is 5.2 %."}
+- {ids: [N060], q: "R(V) bounds 1-8", now: null, status: DEFINITION, why: "Sightline fits use [1, 8]; note the average-curve fits in make_tables.py use [1, 6]."}
+- {ids: [N069, N101], q: "Nominal R(V) of the averages", now: null, status: EXTERNAL, why: "G24 / G03."}
+- {ids: [N070, N071], q: "DE seeds (5) and chi2 tolerance (5 %)", now: null, status: DEFINITION, why: "Task-01 settings (config/autocal.yaml there); task-04 keeps them (config.yaml)."}
+- {ids: [N062, N103, N102, N104, N238], q: "Calibrated R(V) ranges", now: null, status: DEFINITION, why: "Min-max of the photometric R(V) of each sample (SMC 2.00-5.61). Sec 6.3.2 has 'upper and lower' reversed (B8.3)."}
+- {ids: [N063], q: "LMC R(V) span vs typical uncertainty 'two to three times'", now: null, status: CONFLICT, why: "Span 0.81 is 3.9 x the median sigma_R (0.21) and 2.3 x the largest (0.36); 'two to three' holds only against the largest."}
+- {ids: [N180, N181], q: "Fig 6 statistic and binning", now: null, status: DEFINITION, why: "Matches scripts/residuals.py (16-84 %, bins of +-0.075)."}
+- {ids: [N203], q: "Fig 7 band 10 %", now: null, status: DEFINITION, why: "Matches scripts/rv_recovery.py."}
+- {ids: [N205], q: "14 of 16 SMC sightlines described", now: null, status: DEFINITION, why: "Judgement (AzV 214 and SMC 5-398 are the failures)."}
+- {ids: [N206], q: "16 of 32 G24 sightlines", now: null, status: EXTERNAL, why: "G24 classification."}
+- {ids: [N217, N221], q: "AzV 456 LMC2 residual feature at x ~ 5.4", now: null, status: DEFINITION, why: "Figure reading; not quantified."}
+- {ids: [N552], q: "Fig A3 shows 15 of 16 SMC sightlines", now: null, status: CONFLICT, why: "Figure omits one calibrating sightline (MR12 Star 9, as noted in TASK-03); regenerate in T8."}
+# ---- Table 4
+- {ids: [N251, N254], q: "Table 4 SMC scatter x = 4 / 8 (half-width)", now: t1.draft.scatter.SMC.x4_halfwidth, per: {N254: t1.draft.scatter.SMC.x8_halfwidth}, status: OK, why: "Half of the 16-84 width; statistic not named in the table (T8.4)."}
+- {ids: [N252, N255], q: "Table 4 LMC scatter x = 4 / 8", now: t1.draft.scatter.LMC.x4_halfwidth, per: {N255: t1.draft.scatter.LMC.x8_halfwidth}, status: OK, why: ""}
+- {ids: [N253, N256], q: "Table 4 LMC2 scatter x = 4 / 8", now: t1.draft.scatter.LMC2.x4_halfwidth, per: {N256: t1.draft.scatter.LMC2.x8_halfwidth}, status: OK, why: ""}
+- {ids: [N257], q: "Table 4 far-UV +-10 % near R(V) limits", now: ledger.F07, check: false, status: STALE-v21, why: "From the task-03 comparison against the v21 coefficients (see N236-N239)."}
+- {ids: [N258], q: "Table 4 LMC2 ~8 % low", now: t1.draft.summary.LMC2.median_signed_d_uv, approx: true, status: OK, why: ""}
+- {ids: [N240, N241, N242, N243, N244, N245, N246, N247, N248], q: "Table 4 sample sizes, nominal R(V), ranges", now: null, status: DEFINITION, why: "As for the text (LMC 9 vs G03's 10: C7)."}
+- {ids: [N249, N250], q: "Table 4 validity in x", now: null, status: CONFLICT, why: "See N001/N002: SMC data stop at x = 8.08-8.17; below J the SMC is CCM-only."}

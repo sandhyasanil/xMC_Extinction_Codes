@@ -1,0 +1,251 @@
+{
+ "family": "LMC",
+ "variant": "main",
+ "stage": "boot",
+ "seed": 1,
+ "leave": null,
+ "rep": 85,
+ "x_max": 8.0,
+ "fixed": {},
+ "avg_weight": "scatter",
+ "pnames": [
+  "a2",
+  "a3",
+  "b2",
+  "b3",
+  "f1",
+  "f2",
+  "gamma"
+ ],
+ "free": [
+  "a2",
+  "a3",
+  "b2",
+  "b3",
+  "f1",
+  "f2",
+  "gamma"
+ ],
+ "coef_bounds": [
+  [
+   -1.0,
+   1.0
+  ],
+  [
+   -2.0,
+   2.0
+  ],
+  [
+   0.0,
+   5.0
+  ],
+  [
+   -2.0,
+   4.0
+  ],
+  [
+   -0.5,
+   0.5
+  ],
+  [
+   -0.5,
+   0.5
+  ],
+  [
+   0.005,
+   2.0
+  ]
+ ],
+ "rv_bounds": [
+  1.0,
+  8.0
+ ],
+ "optimiser": "scipy.optimize.differential_evolution",
+ "optimiser_settings": {
+  "strategy": "best1bin",
+  "init": "sobol",
+  "popsize": 15,
+  "mutation": [
+   0.5,
+   1.0
+  ],
+  "recombination": 0.7,
+  "tol": 0.01,
+  "atol": 0.0,
+  "maxiter": 1000,
+  "polish": false,
+  "workers": 1,
+  "updating": "immediate"
+ },
+ "bump_rv_range": [
+  3.15,
+  3.96
+ ],
+ "provenance": {
+  "git_hash": "a5a8671dca07a6e142e058fa40115ded8a8794f5",
+  "git_dirty": true,
+  "python": "3.12.2",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "astropy": "6.1.3",
+  "dust_extinction": "1.7",
+  "time_utc": "2026-10-30T12:26:28Z"
+ },
+ "indices": [
+  0,
+  7,
+  1,
+  7,
+  3,
+  2,
+  3,
+  7,
+  1
+ ],
+ "chi2_min": 0.4902177526349305,
+ "chi2_min_seed": 2,
+ "chi2_step1_seeds": [
+  0.4904523622716478,
+  0.4902177526349305,
+  0.49052528182766025,
+  0.49040244285145806,
+  0.4908042089657182
+ ],
+ "step1_success": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "chi2_cap": 0.5147286402666771,
+ "status": "done",
+ "success": false,
+ "message": "Maximum number of iterations has been exceeded.",
+ "nit": 1000,
+ "nfev": 80818,
+ "p": [
+  0.1927146187394959,
+  -0.7549914535427362,
+  0.4818724887905561,
+  3.8272990532923625,
+  0.08019925303682307,
+  -0.008226393602963566,
+  0.36879369275725415
+ ],
+ "coefficients": {
+  "a2": 0.1927146187394959,
+  "a3": -0.7549914535427362,
+  "b2": 0.4818724887905561,
+  "b3": 3.8272990532923625,
+  "f1": 0.08019925303682307,
+  "f2": -0.008226393602963566,
+  "gamma": 0.36879369275725415
+ },
+ "table1": {
+  "a": [
+   0.39284058198814964,
+   0.1927146187394959,
+   -0.7549914535427362,
+   0.08019925303682307,
+   -0.008226393602963566
+  ],
+  "b": [
+   0.08483582176244298,
+   0.4818724887905561,
+   3.8272990532923625,
+   0.08019925303682307,
+   -0.008226393602963566
+  ],
+  "gamma": 0.36879369275725415
+ },
+ "objective": 3.089062339256543e-11,
+ "chi2": 0.5046484102945058,
+ "bump_amplitudes": [
+  0.4600241189310297,
+  0.2114982063795775
+ ],
+ "bump_ok": true,
+ "coef_at_bound": [],
+ "chi2_ok": true,
+ "dR": 3.089062339256543e-11,
+ "dR_k": 0.1090412367315019,
+ "n_sightlines": 9,
+ "per_sightline": [
+  {
+   "name": "Sk 66 19",
+   "rv_pub": 3.44,
+   "rv_fit": 3.6898099037224883,
+   "rv_fit_k": 3.538053082869317,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 69 210",
+   "rv_pub": 3.32,
+   "rv_fit": 3.320000000033944,
+   "rv_fit_k": 3.6820169059485863,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 66 88",
+   "rv_pub": 3.67,
+   "rv_fit": 3.6699999998866315,
+   "rv_fit_k": 3.5515736083314127,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 69 210",
+   "rv_pub": 3.32,
+   "rv_fit": 3.320000000033944,
+   "rv_fit_k": 3.6820169059485863,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 68 23",
+   "rv_pub": 3.35,
+   "rv_fit": 3.606220658454568,
+   "rv_fit_k": 2.9773194140574084,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 67 2",
+   "rv_pub": 3.62,
+   "rv_fit": 2.9412157153850544,
+   "rv_fit_k": 4.159060190684966,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 68 23",
+   "rv_pub": 3.35,
+   "rv_fit": 3.606220658454568,
+   "rv_fit_k": 2.9773194140574084,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 69 210",
+   "rv_pub": 3.32,
+   "rv_fit": 3.320000000033944,
+   "rv_fit_k": 3.6820169059485863,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 66 88",
+   "rv_pub": 3.67,
+   "rv_fit": 3.6699999998866315,
+   "rv_fit_k": 3.5515736083314127,
+   "hit": false,
+   "hit_k": false
+  }
+ ],
+ "rv_bound_hits": [],
+ "FLAG": "not converged at maxiter",
+ "runtime_s": 200.50808262825012
+}

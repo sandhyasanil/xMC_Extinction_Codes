@@ -1,0 +1,162 @@
+# task-04 (paper revision for MNRAS): every setting, fixed before any task-04 run.
+# Source: /home/vikram/dust/task-04-revision.md (P1-P9 approved by Vikram 2026-10-30).
+# Changes require an entry in docs/DECISIONS.md FIRST (CLAUDE.md §1).
+
+baseline:
+  draft_tex: ../revision_inputs/draft_20261030/mnras_template.tex     # relative to repo root
+  sandhya_commit: a5a8671dca07a6e142e058fa40115ded8a8794f5
+  g24_dir: ../revision_inputs/g24_zenodo_11187458/extracted
+  g24_md5: dee088acd39ba8ec796d4023eebd77eb
+  g03_dir: ../revision_inputs/g03_arxiv
+  autocal_dir: ../xMC_autocal/xMC_Extinction_v2/xMC_Extinction    # task-01-03 record (read-only)
+  sandhya_source_dir: "../revision_inputs/sandhya_source/MC Extinction Codes and Data/Research Note"
+  sandhya_source_zip_md5: 514ca61253e9f6efa6fbe18d0ebd036d   # ~/Downloads/MC Extinction Codes and Data.zip
+
+families:
+  SMC:  {rv_nominal: 3.02, rv_range: [2.0, 5.6],   n_free: 9, weighted: true}
+  LMC:  {rv_nominal: 3.41, rv_range: [3.15, 3.96], n_free: 7, weighted: false}
+  LMC2: {rv_nominal: 2.76, rv_range: [1.68, 3.41], n_free: 7, weighted: false}
+
+exclude:
+  SMC: ["mr12-star09"]              # C1 (Gate 1, 2026-10-30)
+  LMC2: ["Sk 69 256"]
+
+# Gate 1 decisions (Vikram 2026-10-30; docs/DECISIONS.md). Used by T3 onwards; T1/T2 keep the draft definitions.
+gate1:
+  C1_star9: exclude
+  C2_full_chi2_drop: {LMC: [0.455], LMC2: [0.606]}   # LMC K, LMC2 H (x, micron^-1): plotted, not in full-curve chi2
+  C6_avg_weight: scatter            # LMC/LMC2: std(ddof=1)/sqrt(n) of calibrating sightlines at each average x
+  C7_lmc_omit: ["Sk 69 206"]
+  C9_drop_npts0: true
+  C10_smc_err: measurement          # UNC / R_phot
+  C11_x_max: 8.0
+
+data:
+  smc_sightlines: g24_fits          # forecor FITS, rebuilt in revision code (data/ unchanged until Gate 4)
+  smc_quality_cut: 0.30             # on |err / (A/AV)| with the C10 error
+  smc_average: repo                 # data/smc_average_g24.csv
+  lmc_average: g03_arxiv            # Table A4 via revision_inputs/g03_arxiv/tables
+
+# T3 variants. 'main' is the adopted procedure; the rest are comparison-only (DECISIONS 2026-10-30)
+variants:
+  main:       {families: [SMC, LMC, LMC2]}
+  smc7:       {families: [SMC], fixed: {fa2: 0.0, fb2: 0.0}}          # T3.7 / C5
+  x87:        {families: [SMC, LMC, LMC2], x_max: 8.7}               # T3.6
+  unweighted: {families: [LMC, LMC2], avg_weight: none}             # C6 alternative
+  g03err:     {families: [LMC, LMC2], avg_weight: g03}              # C6 alternative (task-01 baseline)
+
+# Draft (29 Oct) Table 1, as in SMC.py/LMC.py/LMC2.py @ a5a8671: (a1,a2,a3,fa1,fa2), (b1,b2,b3,fb1,fb2), gamma
+draft_table1:
+  SMC:  {a: [0.8762, -0.06310, -0.01062, 0.08299, 0.00001], b: [-4.6370, 2.46595, 0.06051, -0.05923, -0.00005], gamma: 0.1215}
+  LMC:  {a: [1.4358, -0.2311, -0.0226, 0.0787, -0.0125],    b: [-3.4221, 1.9297, 1.1886, 0.0787, -0.0125],     gamma: 0.3309}
+  LMC2: {a: [1.6177, -0.2814, -0.0507, 0.0421, 0.0044],     b: [-2.8298, 1.8610, 0.4174, 0.0421, 0.0044],      gamma: 0.1856}
+# v21 (pre-20-Oct) SMC Table 1, kept to explain draft text written for it (task-04 deviation 4)
+v21_table1:
+  SMC:  {a: [0.5503, 0.03266, 0.007102, 0.05234, -0.0001], b: [-3.6040, 2.1618, 0.007156, 0.04273, 0.0001], gamma: 0.0714}
+
+model:
+  x_break: 3.3
+  a_break: 0.66208
+  b_break: 3.53402
+  bump_x0: 4.6
+  fuv_x0: 5.9
+
+# P9 tolerances
+tolerances:
+  continuity_tabulated: 1.0e-4
+  continuity_derived: 1.0e-6
+  model_identity: 1.0e-6
+  rv_bound_atol: 1.0e-3
+  coef_bound_rel: 1.0e-3
+  inner_fit_rv_agree: 1.0e-3        # closed form vs numerical 1-D minimisation
+
+rv_fit:
+  bounds: [1.0, 8.0]
+  uv_x_min_exclusive: 3.3
+  x_max_inclusive: 8.0              # fit range (T3.6); 8.7 is a comparison-only variant
+  x_max_comparison: 8.7
+
+chi2_avg:                           # task-01 definition
+  x_min_exclusive: 3.3
+  x_max_inclusive: 8.0
+  dof_subtract: 1
+
+t1:
+  bump_rv_smc: 3.02
+  scatter_x: [4.0, 8.0]
+  scatter_bin_width: 0.15           # T8.4 definition (micron^-1); T1 reports both widths
+  scatter_percentiles: [16, 84]
+
+t2:
+  quality_cut_candidates: [0.15, 0.30]   # fractional uncertainty; README 15 %, draft 30 %
+  lya_x: 8.22
+  digitisation_x_min_exclusive: 3.0
+  nir_bands: {J: 0.80, H: 0.61, K: 0.46}   # nominal x (micron^-1) used to label bands; tolerance below
+  nir_band_tol: 0.08
+
+# P2, P3, P5: refitting (T3; not used before Gate 1)
+optimiser:
+  method: differential_evolution
+  strategy: best1bin
+  init: sobol
+  popsize: 15
+  mutation: [0.5, 1.0]
+  recombination: 0.7
+  tol: 0.01
+  atol: 0.0
+  maxiter: 1000
+  polish: false
+  workers: 1
+  seeds: [1, 2, 3, 4, 5]
+  chi2_tolerance: 1.05              # step 2: chi2 <= 1.05 chi2_min (P2)
+  seed_choice: lowest_dR            # P4; ties < 0.01 pp -> lowest seed
+  seed_tie_pp: 0.01
+  bump_nonnegative: true            # a3 + b3/R >= 0 at both ends of rv_range
+  updating: immediate               # scipy default for workers = 1 (recorded)
+  checkpoint_every: 50
+
+coef_bounds:                        # P3: one rule for all families (task-01 SMC box)
+  LMC:   {names: [a2, a3, b2, b3, f1, f2, gamma],
+          lo: [-1.0, -2.0, 0.0, -2.0, -0.5, -0.5, 0.005], hi: [1.0, 2.0, 5.0, 4.0, 0.5, 0.5, 2.0]}
+  LMC2:  {names: [a2, a3, b2, b3, f1, f2, gamma],
+          lo: [-1.0, -2.0, 0.0, -2.0, -0.5, -0.5, 0.005], hi: [1.0, 2.0, 5.0, 4.0, 0.5, 0.5, 2.0]}
+  SMC:   {names: [a2, a3, b2, b3, fa1, fa2, fb1, fb2, gamma],
+          lo: [-1.0, -2.0, 0.0, -2.0, -0.5, -1.0e-4, -0.5, -1.0e-4, 0.005],
+          hi: [1.0, 2.0, 5.0, 4.0, 0.5, 1.0e-4, 0.5, 1.0e-4, 2.0]}
+
+# P6
+resampling:
+  n_bootstrap: 200
+  n_permutation: 200
+  rng_seed: 2026
+  de_seed_per_replicate: 1
+
+# P7
+c5_negligible:
+  max_abs_dA: 0.01
+  x_range: [3.3, 8.0]
+  rv_range: [2.0, 5.6]
+  max_dR_change_pp: 0.2
+  max_chi2_ratio: 1.05
+
+# P8
+rphot_mc:
+  n_draws: 1000
+  rng_seed: 2026
+  truncate: [1.0, 8.0]
+
+# T6.3: CCM two-step regression (fixed 2026-10-30, before running it). Sightline A/A(V) averaged in x bins
+# (inverse-variance for SMC, plain mean for LMC/LMC2), weighted linear regression A/A(V) = a + b/R per bin, then the
+# UV form fitted to a(x), b(x) jointly (shared gamma, continuity, P3 bounds) by least squares from a grid of gamma starts.
+t6_ccm:
+  bin_edges: [3.3, 8.0, 0.1]        # start, stop, width (micron^-1)
+  min_sightlines_per_bin: 3
+  gamma_starts: [0.01, 0.03, 0.1, 0.3, 1.0]
+  regression_x: 4.167               # Fig. 3: 2400 Angstrom
+
+# T8.4: the one scatter definition (Table 4, Sec 5.6, Sec 6.3.2). Fixed 2026-10-30 before computing it with new coefficients.
+t8_scatter:
+  grid: [3.35, 8.0, 0.15]           # bin centres (micron^-1)
+  width: 0.15                       # bin width
+  report_x: [4.0, 8.0]
+  statistic: 16-84 percentile half-width across all calibrating sightlines of the per-sightline median residual at R_phot

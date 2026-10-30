@@ -1,0 +1,162 @@
+
+========================================================================
+STAGE: models -- Sanity checks on the analytic curves (continuity, LMC b1, Table 3 values).
+========================================================================
+CCM breakpoint values: a(3.3) = 0.66208, b(3.3) = 3.53402
+
+1/2. Continuity and smoothness at x = 3.3 micron^-1
+  [PASS] SMC: |da| < 0.001, |db| < 0.001  (da = +2.41e-05, db = +2.25e-05)
+  [PASS] SMC: |jump in A/A(V)| < 0.001 at R(V)=3.1  (jump = +3.25e-05)
+  [PASS] LMC: |da| < 0.001, |db| < 0.001  (da = -9.65e-05, db = +4.80e-05)
+  [PASS] LMC: |jump in A/A(V)| < 0.001 at R(V)=3.1  (jump = -8.00e-05)
+  [PASS] LMC2: |da| < 0.001, |db| < 0.001  (da = -3.47e-05, db = +2.63e-05)
+  [PASS] LMC2: |jump in A/A(V)| < 0.001 at R(V)=3.1  (jump = -2.54e-05)
+
+3. LMC b1 is the continuity-preserving value
+  [PASS] LMC b1 == required value  (table value -3.4221, required -3.4221; the superseded value -3.5340 gives a residual of 0.1119)
+
+4. Reproduction of the LMC sightline R(V) values reported in the paper
+  [PASS] max |fit - published table| < 0.02  (worst = 0.0049)
+
+All model checks passed.
+[models finished in 1.0 s]
+
+========================================================================
+STAGE: averages -- Fit each analytic curve to its published average curve (Table 2).
+========================================================================
+[averages finished in 0.7 s]
+
+========================================================================
+STAGE: fixed_rv -- Primary test: goodness of fit at the published R(V), zero free parameters.
+========================================================================
+family   sightline  n_uv   rv_pub  rv_pub_err   rv_fit  rv_fit_err  fit_hit_bound  rv_fit_mw  has_uncertainties  chi2_fixed  chi2_fitted  chi2_mw_fixed  chi2_mw_fitted  rms_fixed  rms_fitted  rms_mw_fixed  rms_mw_fitted
+   SMC    2dfs0413   899    2.169       0.543    2.827       0.023          False      2.561               True       1.721        0.191          1.918           1.189        NaN         NaN           NaN            NaN
+   SMC    2dfs0626   895    2.355       0.368    2.333       0.013          False      2.125               True       0.275        0.272          2.338           1.876        NaN         NaN           NaN            NaN
+   SMC    2dfs0662   899    2.562       0.337    2.511       0.011          False      2.321               True       0.208        0.186          4.110           3.500        NaN         NaN           NaN            NaN
+   SMC    2dfs0699   900    2.522       0.419    2.412       0.015          False      2.226               True       0.183        0.126          2.360           1.836        NaN         NaN           NaN            NaN
+   SMC    2dfs3014   904    2.681       0.371    3.016       0.014          False      2.689               True       1.263        0.492          3.350           3.353        NaN         NaN           NaN            NaN
+   SMC    2dfs3171   897    2.415       0.163    2.493       0.006          False      2.286               True       0.632        0.429         11.657          10.946        NaN         NaN           NaN            NaN
+   SMC       azv18   830    2.585       0.370    2.789       0.013          False      2.518               True       0.945        0.626          3.660           3.619        NaN         NaN           NaN            NaN
+   SMC      azv214   831    2.592       0.248    3.945       0.013          False      3.475               True      35.761        5.042         33.839          15.318        NaN         NaN           NaN            NaN
+   SMC      azv218   904    4.827       0.796    3.758       0.021          False      3.258               True       2.031        0.232          8.345           2.760        NaN         NaN           NaN            NaN
+   SMC       azv23   904    3.170       0.206    3.137       0.007          False      2.793               True       0.508        0.484         19.389          14.905        NaN         NaN           NaN            NaN
+   SMC      azv398   828    3.595       0.214    3.366       0.007          False      2.951               True       2.785        1.709         29.321          17.399        NaN         NaN           NaN            NaN
+   SMC  bbb-smc280   828    5.611       0.738    5.438       0.022          False      4.301               True       1.251        1.183         12.562           5.754        NaN         NaN           NaN            NaN
+   SMC mr12-star09   180    2.918       1.902    2.824       0.042          False      2.479               True       0.543        0.519          3.144           2.390        NaN         NaN           NaN            NaN
+   SMC smc5-000398   907    2.080       0.485    2.147       0.016          False      1.938               True       0.305        0.285          0.973           0.858        NaN         NaN           NaN            NaN
+   SMC smc5-003739   901    5.204       0.656    4.066       0.015          False      3.443               True       4.206        0.548         18.444           5.257        NaN         NaN           NaN            NaN
+   SMC smc5-079264   904    2.004       0.243    2.046       0.009          False      1.939               True       0.418        0.392          4.015           3.943        NaN         NaN           NaN            NaN
+   LMC    Sk 66 19   100    3.440       0.210    3.646       0.017          False      3.264              False         NaN          NaN            NaN             NaN      0.191       0.117         0.239          0.185
+   LMC    Sk 66 88   101    3.670       0.190    3.634       0.016          False      3.258              False         NaN          NaN            NaN             NaN      0.117       0.114         0.381          0.189
+   LMC     Sk 67 2   100    3.620       0.350    2.820       0.028          False      2.599              False         NaN          NaN            NaN             NaN      0.793       0.327         1.110          0.373
+   LMC    Sk 68 23   100    3.350       0.130    3.705       0.027          False      3.307              False         NaN          NaN            NaN             NaN      0.318       0.178         0.139          0.134
+   LMC    Sk 68 26   100    3.430       0.240    3.317       0.017          False      3.010              False         NaN          NaN            NaN             NaN      0.170       0.144         0.419          0.149
+   LMC   Sk 68 129   100    3.360       0.300    3.086       0.023          False      2.820              False         NaN          NaN            NaN             NaN      0.327       0.218         0.626          0.299
+   LMC   Sk 69 108   100    3.150       0.160    3.244       0.019          False      2.949              False         NaN          NaN            NaN             NaN      0.182       0.162         0.240          0.118
+   LMC   Sk 69 210    99    3.320       0.120    3.260       0.015          False      2.960              False         NaN          NaN            NaN             NaN      0.136       0.126         0.409          0.205
+   LMC   Sk 69 213   101    3.960       0.360    3.158       0.022          False      2.876              False         NaN          NaN            NaN             NaN      0.628       0.208         0.964          0.293
+  LMC2   Sk 68 140    96    3.270       0.240    2.880       0.013          False      2.874              False         NaN          NaN            NaN             NaN      0.395       0.139         0.525          0.334
+  LMC2   Sk 68 155   100    2.830       0.230    2.434       0.011          False      2.460              False         NaN          NaN            NaN             NaN      0.538       0.160         0.645          0.392
+  LMC2   Sk 69 228   100    3.350       0.330    3.084       0.021          False      3.066              False         NaN          NaN            NaN             NaN      0.304       0.199         0.437          0.347
+  LMC2   Sk 69 265    99    1.680       0.190    1.929       0.015          False      1.982              False         NaN          NaN            NaN             NaN      0.774       0.354         1.088          0.644
+  LMC2   Sk 69 270    97    2.340       0.220    1.998       0.009          False      2.045              False         NaN          NaN            NaN             NaN      0.686       0.208         0.753          0.460
+  LMC2   Sk 69 279    99    3.330       0.260    3.140       0.020          False      3.117              False         NaN          NaN            NaN             NaN      0.240       0.176         0.388          0.334
+  LMC2   Sk 69 280   101    3.120       0.270    2.971       0.028          False      2.960              False         NaN          NaN            NaN             NaN      0.316       0.282         0.311          0.262
+  LMC2   Sk 70 116   100    3.410       0.270    3.116       0.014          False      3.091              False         NaN          NaN            NaN             NaN      0.279       0.129         0.389          0.257
+
+SUMMARY (medians)
+family  n  median_chi2_fixed  median_chi2_fitted  median_chi2_mw_fixed  median_chi2_mw_fitted  median_rms_fixed  median_rms_fitted  median_rms_mw_fixed  median_rms_mw_fitted
+   SMC 16              0.789               0.457                 4.062                  3.559               NaN                NaN                  NaN                   NaN
+   LMC  9                NaN                 NaN                   NaN                    NaN             0.191              0.162                0.409                 0.189
+  LMC2  8                NaN                 NaN                   NaN                    NaN             0.355              0.188                0.481                 0.340
+
+wrote /home/vikram/dust/xMC_revision/figures/fixed_rv_chi2.png
+[fixed_rv finished in 1.3 s]
+
+========================================================================
+STAGE: recovery -- Where does the R(V) signal come from: full vs UV-only vs optical-only.
+========================================================================
+family   sightline   rv_pub  rv_pub_err  n_opt  n_uv   rv_all    rv_uv   rv_opt  rv_uv_mw    d_all     d_uv    d_opt  d_uv_mw  hit_bound
+   SMC    2dfs0413    2.169       0.543      3   899    2.821    2.827    4.237     2.561   30.072   30.376   95.395   18.121      False
+   SMC    2dfs0626    2.355       0.368      3   895    2.328    2.333    2.743     2.125   -1.137   -0.898   16.498   -9.740      False
+   SMC    2dfs0662    2.562       0.337      3   899    2.513    2.511    3.003     2.321   -1.889   -1.991   17.243   -9.381      False
+   SMC    2dfs0699    2.522       0.419      3   900    2.415    2.412    2.694     2.226   -4.217   -4.355    6.821  -11.732      False
+   SMC    2dfs3014    2.681       0.371      3   904    3.036    3.016    2.608     2.689   13.241   12.523   -2.696    0.323      False
+   SMC    2dfs3171    2.415       0.163      4   897    2.489    2.493    2.239     2.286    3.057    3.230   -7.286   -5.372      False
+   SMC       azv18    2.585       0.370      3   830    2.788    2.789    2.365     2.518    7.851    7.881   -8.521   -2.595      False
+   SMC      azv214    2.592       0.248      4   831    3.944    3.945    2.507     3.475   52.160   52.224   -3.278   34.082      False
+   SMC      azv218    4.827       0.796      3   904    3.779    3.758    3.784     3.258  -21.718  -22.163  -21.608  -32.516      False
+   SMC       azv23    3.170       0.206      4   904    3.146    3.137    3.141     2.793   -0.765   -1.041   -0.923  -11.890      False
+   SMC      azv398    3.595       0.214      4   828    3.366    3.366    3.393     2.951   -6.362   -6.364   -5.613  -17.917      False
+   SMC  bbb-smc280    5.611       0.738      4   828    5.438    5.438    5.118     4.301   -3.076   -3.069   -8.783  -23.341      False
+   SMC mr12-star09    2.918       1.902      5   180    2.815    2.824    2.912     2.479   -3.530   -3.223   -0.218  -15.065      False
+   SMC smc5-000398    2.080       0.485      3   907    2.142    2.147    4.998     1.938    2.996    3.225  140.355   -6.798      False
+   SMC smc5-003739    5.204       0.656      3   901    4.074    4.066    5.044     3.443  -21.716  -21.873   -3.082  -33.832      False
+   SMC smc5-079264    2.004       0.243      3   904    2.043    2.046    2.861     1.939    1.949    2.114   42.801   -3.228      False
+   LMC    Sk 66 19    3.440       0.210      6   100    3.645    3.646    3.171     3.264    5.963    5.989   -7.811   -5.114      False
+   LMC    Sk 66 88    3.670       0.190      6   101    3.634    3.634    3.348     3.258   -0.978   -0.975   -8.783  -11.223      False
+   LMC     Sk 67 2    3.620       0.350      6   100    2.822    2.820    2.938     2.599  -22.045  -22.097  -18.838  -28.212      False
+   LMC    Sk 68 23    3.350       0.130      6   100    3.704    3.705    3.281     3.307   10.563   10.594   -2.050   -1.282      False
+   LMC    Sk 68 26    3.430       0.240      6   100    3.317    3.317    3.713     3.010   -3.299   -3.280    8.248  -12.255      False
+   LMC   Sk 68 129    3.360       0.300      6   100    3.087    3.086    3.368     2.820   -8.124   -8.143    0.244  -16.083      False
+   LMC   Sk 69 108    3.150       0.160      5   100    3.244    3.244    3.054     2.949    2.974    2.975   -3.056   -6.392      False
+   LMC   Sk 69 210    3.320       0.120      6    99    3.260    3.260    3.400     2.960   -1.809   -1.810    2.403  -10.852      False
+   LMC   Sk 69 213    3.960       0.360      6   101    3.159    3.158    3.680     2.876  -20.219  -20.261   -7.083  -27.381      False
+  LMC2   Sk 68 140    3.270       0.240      6    96    2.879    2.880    3.316     2.874  -11.947  -11.939    1.394  -12.112      False
+  LMC2   Sk 68 155    2.830       0.230      6   100    2.434    2.434    2.629     2.460  -13.977  -14.008   -7.097  -13.077      False
+  LMC2   Sk 69 228    3.350       0.330      6   100    3.085    3.084    2.953     3.066   -7.904   -7.952  -11.845   -8.491      False
+  LMC2   Sk 69 265    1.680       0.190      6    99    1.929    1.929    1.692     1.982   14.846   14.820    0.723   17.989      False
+  LMC2   Sk 69 270    2.340       0.220      6    97    1.999    1.998    1.762     2.045  -14.580  -14.615  -24.691  -12.614      False
+  LMC2   Sk 69 279    3.330       0.260      6    99    3.142    3.140    3.159     3.117   -5.647   -5.715   -5.135   -6.395      False
+  LMC2   Sk 69 280    3.120       0.270      6   101    2.969    2.971    3.174     2.960   -4.844   -4.765    1.727   -5.129      False
+  LMC2   Sk 70 116    3.410       0.270      6   100    3.116    3.116    3.176     3.091   -8.609   -8.612   -6.860   -9.363      False
+
+SUMMARY
+family  n  median_abs_d_all  n_within10_d_all  median_abs_d_uv  n_within10_d_uv  median_abs_d_opt  n_within10_d_opt  median_abs_d_uv_mw  n_within10_d_uv_mw  median_signed_d_uv
+   SMC 16              3.87                11             3.79               11              7.90                10               11.81                   7               -0.97
+   LMC  9              5.96                 6             5.99                6              7.08                 8               11.22                   3               -1.81
+  LMC2  8             10.28                 4            10.28                4              6.00                 6               10.74                   4               -8.28
+
+wrote /home/vikram/dust/xMC_revision/figures/rv_recovery.pdf
+[recovery finished in 1.4 s]
+
+========================================================================
+STAGE: residuals -- Residual of each sightline from the model, as a function of wavelength.
+========================================================================
+wrote /home/vikram/dust/xMC_revision/figures/residuals_vs_wavelength.png
+
+scatter (84th-16th percentile) at selected wavenumbers:
+  x = 4.0 :  SMC 0.235   LMC 0.219   LMC2 0.363   
+  x = 4.6 :  SMC 0.374   LMC 0.377   LMC2 0.300   
+  x = 6.0 :  SMC 0.572   LMC 0.624   LMC2 0.601   
+  x = 7.0 :  SMC 0.679   LMC 0.813   LMC2 0.528   
+  x = 8.0 :  SMC 0.556   LMC 1.138   LMC2 0.838   
+[residuals finished in 1.4 s]
+
+========================================================================
+STAGE: curves -- Figure of the three prescriptions with their average-curve data.
+========================================================================
+wrote /home/vikram/dust/xMC_revision/figures/average_curves.png
+[curves finished in 0.7 s]
+
+========================================================================
+STAGE: tables -- Write every table as CSV and LaTeX.
+========================================================================
+TABLE 1
+ extinction     a1      a2       a3     fa1      fa2      b1      b2      b3      fb1      fb2  gamma  rv_default  rv_min  rv_max
+       SMC 0.8762 -0.0631 -0.01062 0.08299  0.00001 -4.6370 2.46595 0.06051 -0.05923 -0.00005 0.1215        3.02    2.00    5.60
+       LMC 1.4358 -0.2311 -0.02260 0.07870 -0.01250 -3.4221 1.92970 1.18860  0.07870 -0.01250 0.3309        3.41    3.15    3.96
+      LMC2 1.6177 -0.2814 -0.05070 0.04210  0.00440 -2.8298 1.86100 0.41740  0.04210  0.00440 0.1856        2.76    1.68    3.41 
+
+TABLE 2
+ extinction  rv_nominal  rv_bestfit  rv_bestfit_err  redchi2_all  redchi2_uv  worst_point_x  worst_point_chi2frac  redchi2_all_nolargest
+       SMC       3.020       3.028           0.004        5.069       6.122          8.546                 0.536                  2.436
+       LMC       3.410       3.290           0.030       33.552       0.146          0.455                 0.988                  0.434
+      LMC2       2.760       2.753           0.022        1.112       0.103          0.606                 0.493                  0.588 
+
+TABLE 3 written (33 rows)
+
+All tables written to /home/vikram/dust/xMC_revision/results
+[tables finished in 0.1 s]
+
+All done.  Results in results/, figures in figures/.
