@@ -134,8 +134,16 @@ def smc_sightline(name, x_max=None):
         num = lambda c: d[c].astype(float).values
         return dict(name=name, x=num("x"), y=num("axav"), e=num("err"), k=num("k"), unc=num("unc"),
                     band=d.band.astype(str).values, rv_pub=float(rv.rv_pub), rv_err=float(rv.rv_pub_err), n_cut=None)
-    t, h = g24(name, keep_flagged=not CFG["gate1"]["C9_drop_npts0"])
-    R, sR = float(h["RV"]), float(h["RV_UNC"])
+    ext = DATA / "smc_external" / f"{name}.csv"
+    if CFG["data"]["smc_sightlines"] == "data" and ext.exists():
+        # non-calibrating G24 curve from data/ (NPTS = 0 rows already removed at Gate 4); same rules as below
+        t = pd.read_csv(ext, float_precision="round_trip")
+        rv = pd.read_csv(DATA / "smc_external_rv.csv", float_precision="round_trip").set_index("sightline").loc[name]
+        R, sR = float(rv.rv_pub), float(rv.rv_pub_err)
+        t["band"] = None
+    else:
+        t, h = g24(name, keep_flagged=not CFG["gate1"]["C9_drop_npts0"])
+        R, sR = float(h["RV"]), float(h["RV_UNC"])
     y = t.k.values / R + 1.0
     e = t.unc.values / R
     keep = np.abs(e / y) <= CFG["data"]["smc_quality_cut"]

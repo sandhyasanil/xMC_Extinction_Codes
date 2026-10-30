@@ -33,7 +33,7 @@ def fit_k(name, P):
     if ext.exists():                                    # data/ copy written at Gate 4 (gate4_apply.py)
         import pandas as pd
         t = pd.read_csv(ext, float_precision="round_trip")
-        rv = pd.read_csv(F.DATA / "smc_external_rv.csv").set_index("sightline").loc[name]
+        rv = pd.read_csv(F.DATA / "smc_external_rv.csv", float_precision="round_trip").set_index("sightline").loc[name]
         h = {"RV": rv.rv_pub, "RV_UNC": rv.rv_pub_err}
     else:                                               # Star 9 and the pre-Gate-4 path: the G24 FITS
         t, h = g24(name)
