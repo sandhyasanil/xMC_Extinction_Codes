@@ -1,0 +1,10 @@
+Preparing worktree (detached HEAD a5a8671)
+HEAD is now at a5a8671 Updated citations to include orcid, updated docstrings.
+T0: 41 repo data files, 155 external input files; lock files: ['data/smc_bumps/.~lock.azv456_binned10A.csv#']
+wrote /home/vikram/dust/xMC_revision/revision/out/t0_inventory.json and /home/vikram/dust/xMC_revision/revision/environment.txt
+mnras_template.tex: 0/274 macros used; 517 literal numbers outside tables/comments
+=== t0: environment record and data inventory (baseline)
+numbers.json: 871 quantities; numbers.tex: 274 macros; REVISION_REPORT.md rebuilt
+{
+ "t0": "ok (1.6 s)"
+}

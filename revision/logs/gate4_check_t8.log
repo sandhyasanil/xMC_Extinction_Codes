@@ -1,0 +1,17 @@
+t8 numbers: 824 registered; missing: []
+tables written; 0 missing cells: []
+done fig2
+done fig3
+done fig4
+done fig5
+done fig6
+done fig7
+done fig8
+done figs_B
+done fig_perm
+mnras_template.tex: 0/274 macros used; 517 literal numbers outside tables/comments
+=== t8: numbers registry, LaTeX tables, figures, consistency check
+numbers.json: 871 quantities; numbers.tex: 274 macros; REVISION_REPORT.md rebuilt
+{
+ "t8": "ok (24.9 s)"
+}

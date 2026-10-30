@@ -1,0 +1,7 @@
+pipeline check: PASS
+mnras_template.tex: 0/274 macros used; 517 literal numbers outside tables/comments
+=== t1: reproduce the draft numbers (baseline)
+numbers.json: 871 quantities; numbers.tex: 274 macros; REVISION_REPORT.md rebuilt
+{
+ "t1": "ok (7.1 s)"
+}

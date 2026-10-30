@@ -101,3 +101,16 @@ Implementation consequences (they follow from the decisions; recorded so nothing
   `revision`. The revision/ work and the model files + data/ go in separate commits. No push.
 - **Part B**: the agent prepares a FIND/REPLACE package (`revision/PAPER_EDITS.md`, TASK-03 format) using the numbers.tex
   macros, plus the MNRAS items. The agent does not edit the .tex.
+- **Coefficient precision (Gate 4 implementation; set from a test of 4, 5 and 6 significant figures before writing the
+  files).** Model files and Table 1 carry **5 significant figures**: a2..γ rounded, then a1 and b1 rounded from the
+  continuity values. The rule is the fewest significant figures with continuity < 1e-4 (P9) and a maximum change of the curve
+  below 1e-4 relative. With 5: continuity ≤ 1.9e-5, curve ≤ 1.0e-5 relative, ΔR change ≤ 0.0006 pp. (With 4, SMC and
+  LMC continuity fails at 2–3e-4, and SMC fa2 = 1.4e-5 would print as 0.0000 to four decimals.)
+- **Gate 4 data/ (gate4_apply.py)**: data/ now holds the Gate 1 SMC curves (x, A/A(V), err, k, unc, band), the
+  non-calibrating G24 curves for T7 (`smc_external/`), and the G03 arXiv A4 averages. Read back with exact round-trip, the
+  inputs are bit-identical to the FITS-based ones used for every DE run (checked).
+- **σ(R_phot) of the SMC** now comes from `data/smc_published_rv.csv` (the draft's Table 5 values) instead of the FITS
+  header RV_UNC; the two differ by ≤ 1.3 %. This affects only z-scores, Table 5 ± values and the T4.4 draws; registry texts
+  changed by at most 0.1 (listed in the Gate 4 commit). Which of the two equals the published G24 table: UNVERIFIED.
+- Baseline stages (pipeline, T0–T2) now run from a git worktree of a5a8671, so they keep describing the 29 Oct draft
+  (checked identical, provenance excluded).

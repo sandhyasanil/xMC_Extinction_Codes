@@ -1,0 +1,13 @@
+status problems: none
+Table 1 {'cells': 33, 'checked': 33, 'match': 33} mismatches: []
+Table 2 {'cells': 21, 'checked': 18, 'match': 18} mismatches: []
+Table 3 {'cells': 8, 'checked': 8, 'match': 7} mismatches: [{'id': 'N227', 'row': 'Milky Way (CCM)', 'col': 'Reduced chi2', 'draft': '7.4', 'computed': 7.348062326638053}]
+Table 5 {'cells': 264, 'checked': 264, 'match': 264} mismatches: []
+unmapped in scope: 0
+{'OK': 103, 'DEFINITION': 32, 'CONFLICT': 29, 'STALE-v21': 21, 'UNVERIFIED': 8, 'MISLABEL': 4, 'EXTERNAL': 4}
+mnras_template.tex: 0/274 macros used; 517 literal numbers outside tables/comments
+=== t1report: draft-vs-reproduced table
+numbers.json: 871 quantities; numbers.tex: 274 macros; REVISION_REPORT.md rebuilt
+{
+ "t1report": "ok (1.2 s)"
+}

@@ -1,0 +1,11 @@
+SMC: seed 1 dR 3.72% (seeds 3.72-3.73) dR_k 23.2% chi2 2.0068 flags [] | LOO dR 4.81% | draft-on-new dR 4.04%
+LMC: seed 2 dR 3.45% (seeds 3.45-3.47) dR_k 6.9% chi2 0.5140 flags ['coef at bound: b3@hi'] | LOO dR 4.46% | draft-on-new dR 5.18%
+LMC2: seed 1 dR 2.79% (seeds 2.79-2.80) dR_k 21.6% chi2 0.0580 flags [] | LOO dR 4.18% | draft-on-new dR 10.98%
+C5 {'max_abs_dA': 0.030768359652916022, 'dR_change_pp': 0.005057816766362855, 'chi2_ratio': 1.0004955049139381, 'chi2_min_ratio': 1.0000051198298814, 'negligible': False}
+stops: 13 [('LMC', 'loo', 'coef at bound: b3@hi'), ('LMC', 'step2', 'coef at bound: b3@hi'), ('SMC', 'loo', 'coef at bound: fb1@hi'), ('SMC', 'step2', 'coef at bound: fb1@lo')]
+mnras_template.tex: 0/274 macros used; 517 literal numbers outside tables/comments
+=== t3: T3 summary, C5, LOO, bootstrap
+numbers.json: 871 quantities; numbers.tex: 274 macros; REVISION_REPORT.md rebuilt
+{
+ "t3": "ok (3.2 s)"
+}

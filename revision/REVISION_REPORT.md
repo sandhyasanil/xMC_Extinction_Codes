@@ -11,7 +11,7 @@ Notation: ΔR = median over sightlines of |R_fit − R_phot|/R_phot (%). "Draft 
 
 ## 1. Environment and settings
 
-- Code: `xMC_revision` branch `revision`, from Sandhya's main `a5a8671dca07a6e142e058fa40115ded8a8794f5`
+- Code: `xMC_revision` branch `revision`, from Sandhya's main `7b68db0a9556a1b2fe11454b4a1f0415a7a41c14`
   (working tree dirty: True).
 - Python 3.12.2, numpy 1.26.4, scipy 1.13.1,
   astropy 6.1.3, dust_extinction 1.7.
@@ -527,8 +527,8 @@ and a non-negative bump over the family's R(V) range. One coefficient box for al
 | LMC2 | 10.98 | 30.2 | 0.0597 |
 
 **Verification.**
-- Rung 1: with the draft coefficients, the model equals `SMC/LMC/LMC2.ab` to 9.7e-05 (rounding of the
-  tabulated a1, b1). Continuity of the adopted coefficients (derived a1, b1): 4.4e-16.
+- Rung 1: the model files `SMC/LMC/LMC2.py` (Gate 4, 5 significant figures) equal the full-precision adopted curves to
+  1.8e-04 in a(x), b(x). Continuity of the adopted coefficients (derived a1, b1): 4.4e-16.
 - Rung 3: the closed-form R(V) equals a 1-D numerical minimisation to 1.0e-07 (adopted coefficients, both spaces).
 - Rung 4: every step 1 converged. χ² spread across seeds: SMC 0.03 %, LMC
   0.12 %, LMC2 0.10 %.
@@ -624,7 +624,7 @@ k source: SMC = G24 FITS E(x−V)/E(B−V); LMC/LMC2 = the digitised G03 E(x−V
 
 | family | A/A(V) UV | k UV | k opt+NIR | k all | \|z\| A/A(V) UV | \|z\| k UV |
 |---|---|---|---|---|---|---|
-| SMC | 3.7 | 23.2 | 37.4 | 20.7 | 0.55 | 3.45 |
+| SMC | 3.7 | 23.2 | 37.4 | 20.7 | 0.55 | 3.44 |
 | LMC | 3.4 | 6.9 | 1.7 | 6.9 | 0.67 | 1.19 |
 | LMC2 | 2.8 | 21.6 | 5.3 | 13.0 | 0.34 | 2.69 |
 

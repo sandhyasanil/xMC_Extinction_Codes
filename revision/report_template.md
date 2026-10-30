@@ -234,8 +234,8 @@ and a non-negative bump over the family's R(V) range. One coefficient box for al
 | LMC2 | {{t3.variants.main.LMC2.draft_on_new_data.dR|%.2f}} | {{t3.variants.main.LMC2.draft_on_new_data.dR_k|%.1f}} | {{t3.variants.main.LMC2.draft_on_new_data.chi2|.4f}} |
 
 **Verification.**
-- Rung 1: with the draft coefficients, the model equals `SMC/LMC/LMC2.ab` to {{nt.rung_one_identity}} (rounding of the
-  tabulated a1, b1). Continuity of the adopted coefficients (derived a1, b1): {{nt.rung_one_cont}}.
+- Rung 1: the model files `SMC/LMC/LMC2.py` (Gate 4, 5 significant figures) equal the full-precision adopted curves to
+  {{nt.rung_one_identity}} in a(x), b(x). Continuity of the adopted coefficients (derived a1, b1): {{nt.rung_one_cont}}.
 - Rung 3: the closed-form R(V) equals a 1-D numerical minimisation to {{nt.rung_three}} (adopted coefficients, both spaces).
 - Rung 4: every step 1 converged. χ² spread across seeds: SMC {{nt.smc_step_one_spread_pct}} %, LMC
   {{nt.lmc_step_one_spread_pct}} %, LMC2 {{nt.lmctwo_step_one_spread_pct}} %.

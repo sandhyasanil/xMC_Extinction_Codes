@@ -142,7 +142,7 @@ def run():
             missing.append(f"{k}_bootstrap")
     # ---- verification ladder and stop-condition facts (report only)
     v = t3["verification"]
-    add("rung_one_identity", v["rung1_identity_max"], "{:.1e}", "max |model - model files| (draft coefficients)", paper=False)
+    add("rung_one_identity", v["rung1_identity_max"], "{:.1e}", "max |model files - adopted| in a, b (Gate 4 rounding)", paper=False)
     add("rung_one_cont", v["rung1_continuity_max"], "{:.1e}", "max continuity residual, adopted, derived a1 b1", paper=False)
     add("rung_three", v["rung3_max"], "{:.1e}", "max |closed form - numerical| R(V), adopted, both spaces", paper=False)
     for fam, k in FAM.items():

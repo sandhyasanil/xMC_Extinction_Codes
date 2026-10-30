@@ -1,0 +1,9 @@
+SMC {"this_work": {"dR": 0.0372, "dR_k": 0.2323, "stat": 1.9142}, "null": {"dR": 0.0722, "dR_k": 0.1884, "stat": null}, "ccm_mw": {"dR": 0.1006, "dR_k": 0.4295, "stat": 11.3915}, "permutation_median": {"dR": 0.0548, "dR_k": 0.3385, "stat": null}}
+LMC {"this_work": {"dR": 0.0345, "dR_k": 0.0693, "stat": 0.1902}, "null": {"dR": 0.0912, "dR_k": 0.0346, "stat": null}, "ccm_mw": {"dR": 0.1239, "dR_k": 0.2945, "stat": 0.3887}, "permutation_median": {"dR": 0.0372, "dR_k": 0.0709, "stat": null}}
+LMC2 {"this_work": {"dR": 0.0279, "dR_k": 0.2161, "stat": 0.2203}, "null": {"dR": 0.0816, "dR_k": 0.0769, "stat": null}, "ccm_mw": {"dR": 0.1122, "dR_k": 0.3037, "stat": 0.4768}, "permutation_median": {"dR": 0.03, "dR_k": 0.2064, "stat": null}}
+mnras_template.tex: 0/274 macros used; 517 literal numbers outside tables/comments
+=== t5: null model, CCM MW, permutation summary
+numbers.json: 871 quantities; numbers.tex: 274 macros; REVISION_REPORT.md rebuilt
+{
+ "t5": "ok (1.4 s)"
+}

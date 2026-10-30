@@ -1,0 +1,23 @@
+2dfs3030     bump      R_G24  2.72 k-best SMC   SMC:4.18/1.2 LMC:3.32/4.1 LMC2:2.94/3.4 CCM89:2.26/5.1 | A/AV best SMC
+azv456       bump      R_G24  2.39 k-best LMC2  SMC:5.49/55.5 LMC:3.43/10.6 LMC2:2.87/7.8 CCM89:2.60/18.3 | A/AV best LMC2
+mr12-star10  bump      R_G24  3.08 k-best CCM89 SMC:8.00/67648.6 LMC:7.12/9830.7 LMC2:8.00/46222.3 CCM89:8.00/8807.3 | A/AV best CCM89
+mr12-star11  bump      R_G24  2.61 k-best SMC   SMC:3.94/277.1 LMC:2.89/384.2 LMC2:4.93/439.3 CCM89:1.66/417.5 | A/AV best SMC
+azv4         flat/unre R_G24  3.47 k-best LMC2  SMC:6.74/133.5 LMC:3.78/21.2 LMC2:1.90/8.2 CCM89:3.19/50.2 | A/AV best LMC2
+azv70        flat/unre R_G24  3.20 k-best CCM89 SMC:8.00/677.5 LMC:6.05/290.4 LMC2:2.69/2198.4 CCM89:8.00/211.9 | A/AV best CCM89
+azv86        flat/unre R_G24  4.01 k-best SMC   SMC:4.20/0.2 LMC:3.46/2.8 LMC2:3.34/2.2 CCM89:2.51/3.6 | A/AV best SMC
+azv132       flat/unre R_G24  3.38 k-best LMC   SMC:8.00/81.4 LMC:4.41/6.6 LMC2:1.00/52.8 CCM89:4.38/46.9 | A/AV best LMC
+azv289       flat/unre R_G24  2.86 k-best LMC   SMC:8.00/1556.3 LMC:5.91/39.7 LMC2:1.00/2371.2 CCM89:8.00/210.6 | A/AV best LMC
+azv380       flat/unre R_G24  1.83 k-best LMC   SMC:8.00/7164.8 LMC:6.08/84.8 LMC2:1.00/9307.1 CCM89:8.00/170.0 | A/AV best LMC
+azv462       flat/unre R_G24  0.06 k-best LMC   SMC:8.00/275.1 LMC:6.32/1.6 LMC2:8.00/667.2 CCM89:8.00/48.8
+ngc330-110   flat/unre R_G24 -1.00 k-best SMC   SMC:3.88/1.0 LMC:3.52/3.9 LMC2:1.08/2.5 CCM89:2.47/4.7
+ngc330-114   flat/unre R_G24  0.57 k-best SMC   SMC:5.12/0.6 LMC:3.79/2.7 LMC2:3.30/2.1 CCM89:3.17/3.6
+ngc330-116   flat/unre R_G24  0.92 k-best SMC   SMC:8.00/3.6 LMC:4.98/8.2 LMC2:6.53/13.1 CCM89:6.07/9.5
+sk191        flat/unre R_G24  2.12 k-best SMC   SMC:6.15/1.3 LMC:3.95/3.4 LMC2:5.39/2.7 CCM89:3.62/4.2 | A/AV best SMC
+smc5-082923  flat/unre R_G24 -0.49 k-best LMC2  SMC:6.41/0.8 LMC:3.98/0.9 LMC2:1.01/0.4 CCM89:3.51/2.0
+mr12-star09  steep (ex R_G24  2.92 k-best CCM89 SMC:8.00/1011.1 LMC:8.00/1153.1 LMC2:8.00/1138.8 CCM89:8.00/920.9 | A/AV best LMC2
+mnras_template.tex: 0/274 macros used; 517 literal numbers outside tables/comments
+=== t7: external / failure-mode checks
+numbers.json: 871 quantities; numbers.tex: 274 macros; REVISION_REPORT.md rebuilt
+{
+ "t7": "ok (1.7 s)"
+}

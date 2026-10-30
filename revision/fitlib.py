@@ -124,7 +124,16 @@ def published_rv(family):
 
 
 def smc_sightline(name, x_max=None):
-    """G24 forecor curve with the Gate 1 rules. Full x range kept; fits select 3.3 < x <= x_max themselves."""
+    """G24 forecor curve with the Gate 1 rules. Full x range kept; fits select 3.3 < x <= x_max themselves.
+    After Gate 4 the calibrating curves are read from data/smc_sightlines (written by gate4_apply.py from the FITS with
+    these same rules); non-calibrating curves (T7) are always built from the FITS here."""
+    f = DATA / "smc_sightlines" / f"{name}.csv"
+    if CFG["data"]["smc_sightlines"] == "data" and f.exists():
+        d = pd.read_csv(f, keep_default_na=False, float_precision="round_trip")
+        rv = published_rv("SMC").set_index("sightline").loc[name]
+        num = lambda c: d[c].astype(float).values
+        return dict(name=name, x=num("x"), y=num("axav"), e=num("err"), k=num("k"), unc=num("unc"),
+                    band=d.band.astype(str).values, rv_pub=float(rv.rv_pub), rv_err=float(rv.rv_pub_err), n_cut=None)
     t, h = g24(name, keep_flagged=not CFG["gate1"]["C9_drop_npts0"])
     R, sR = float(h["RV"]), float(h["RV_UNC"])
     y = t.k.values / R + 1.0
@@ -174,6 +183,9 @@ def rederive(s, R_new):
 
 
 def g03_average(family):
+    if CFG["data"]["lmc_average"] == "data":
+        d = pd.read_csv(DATA / {"LMC": "lmc_average_g03.csv", "LMC2": "lmc2_average_g03.csv"}[family])
+        return pd.DataFrame({"x": d.x, "y": d.axav, "e_g03": d.err}).sort_values("x").reset_index(drop=True)
     a = pd.read_csv(G03 / "g03_average_curves.csv")
     col = {"LMC": "LMC_Average", "LMC2": "LMC2_Supershell"}[family]
     d = pd.DataFrame({"x": a.x_inv_um, "y": a[f"{col}_AlamAV"], "e_g03": a[f"{col}_err"]}).dropna(subset=["y"])

@@ -32,10 +32,10 @@ gate1:
   C11_x_max: 8.0
 
 data:
-  smc_sightlines: g24_fits          # forecor FITS, rebuilt in revision code (data/ unchanged until Gate 4)
+  smc_sightlines: data              # data/smc_sightlines (written at Gate 4 by gate4_apply.py from the G24 FITS, Gate 1 rules)
   smc_quality_cut: 0.30             # on |err / (A/AV)| with the C10 error
   smc_average: repo                 # data/smc_average_g24.csv
-  lmc_average: g03_arxiv            # Table A4 via revision_inputs/g03_arxiv/tables
+  lmc_average: data                 # data/lmc*_average_g03.csv (G03 arXiv Table A4, written at Gate 4)
 
 # T3 variants. 'main' is the adopted procedure; the rest are comparison-only (DECISIONS 2026-10-30)
 variants:

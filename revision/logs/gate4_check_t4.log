@@ -1,0 +1,9 @@
+SMC {'k_uv': '23.2% |z|=3.44 hits=1', 'k_optnir': '37.4% |z|=2.23 hits=2', 'k_all': '20.7% |z|=3.06 hits=0', 'axav_uv': '3.7% |z|=0.55 hits=0'}
+LMC {'k_uv': '6.9% |z|=1.19 hits=0', 'k_optnir': '1.7% |z|=0.41 hits=0', 'k_all': '6.9% |z|=1.18 hits=0', 'axav_uv': '3.4% |z|=0.67 hits=0'}
+LMC2 {'k_uv': '21.6% |z|=2.69 hits=0', 'k_optnir': '5.3% |z|=0.62 hits=0', 'k_all': '13.0% |z|=1.70 hits=0', 'axav_uv': '2.8% |z|=0.34 hits=0'}
+mnras_template.tex: 0/274 macros used; 517 literal numbers outside tables/comments
+=== t4: R(V) fits in k-space, R_phot Monte Carlo
+numbers.json: 871 quantities; numbers.tex: 274 macros; REVISION_REPORT.md rebuilt
+{
+ "t4": "ok (3.3 s)"
+}

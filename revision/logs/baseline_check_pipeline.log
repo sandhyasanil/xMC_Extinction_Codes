@@ -1,0 +1,6 @@
+mnras_template.tex: 0/274 macros used; 517 literal numbers outside tables/comments
+=== pipeline: Sandhya's reproduce_paper.py (draft coefficients)
+numbers.json: 871 quantities; numbers.tex: 274 macros; REVISION_REPORT.md rebuilt
+{
+ "pipeline": "ok (7.7 s)"
+}

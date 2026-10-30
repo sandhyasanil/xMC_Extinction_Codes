@@ -29,7 +29,14 @@ def ccm_ab(x):
 
 def fit_k(name, P):
     """k-space fits (no R_phot needed): k = R (a - 1) + b, UV 3.3 < x <= 8, NPTS = 0 dropped, weights 1/UNC^2."""
-    t, h = g24(name)
+    ext = F.DATA / "smc_external" / f"{name}.csv"
+    if ext.exists():                                    # data/ copy written at Gate 4 (gate4_apply.py)
+        import pandas as pd
+        t = pd.read_csv(ext, float_precision="round_trip")
+        rv = pd.read_csv(F.DATA / "smc_external_rv.csv").set_index("sightline").loc[name]
+        h = {"RV": rv.rv_pub, "RV_UNC": rv.rv_pub_err}
+    else:                                               # Star 9 and the pre-Gate-4 path: the G24 FITS
+        t, h = g24(name)
     m = (t.x > F.X_MIN) & (t.x <= XM) & (t.unc > 0)
     x, k, w = t.x.values[m], t.k.values[m], 1 / t.unc.values[m] ** 2
     out = {}

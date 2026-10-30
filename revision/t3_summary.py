@@ -242,9 +242,8 @@ def run():
     xg = np.linspace(0.3, 8.7, 2000)
     ident, cont, r3, spread = [], [], [], {}
     for fam in FAMS:
-        pd_ = F.p_from_table1(CFG["draft_table1"][fam])
-        pd_ = pd_ if fam == "SMC" else pd_[[0, 1, 2, 3, 4, 5, 8]]
-        a, b = F.ab_full(xg, pd_, fam)
+        # rung 1 after Gate 4: the model files (5 significant figures) against the full-precision adopted coefficients
+        a, b = F.ab_full(xg, m[fam]["p"], fam)
         am, bm = cls[fam].ab(xg)
         ident.append(max(np.abs(a - am).max(), np.abs(b - bm).max()))
         c = m[fam]["continuity"]

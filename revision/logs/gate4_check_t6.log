@@ -1,0 +1,9 @@
+SMC: chi2_avg 52.771 dR 10.97% bound ['b3@lo', 'fa2@lo', 'fb2@lo'] LOO dR 11.69%
+LMC: chi2_avg 279.721 dR 133.24% bound ['a2@hi', 'b2@lo', 'b3@hi', 'f1@lo', 'gamma@hi']
+LMC2: chi2_avg 1.093 dR 8.03% bound ['a3@hi', 'b3@lo']
+mnras_template.tex: 0/274 macros used; 517 literal numbers outside tables/comments
+=== t6: CCM two-step regression (T6.3)
+numbers.json: 871 quantities; numbers.tex: 274 macros; REVISION_REPORT.md rebuilt
+{
+ "t6": "ok (4.2 s)"
+}

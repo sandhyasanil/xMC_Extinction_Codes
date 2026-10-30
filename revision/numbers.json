@@ -1,13 +1,15 @@
 {
  "provenance": {
-  "git_hash": "a5a8671dca07a6e142e058fa40115ded8a8794f5",
+  "git_hash": "7b68db0a9556a1b2fe11454b4a1f0415a7a41c14",
   "git_dirty": true,
+  "data_root": "repo",
+  "data_root_hash": "7b68db0a9556a1b2fe11454b4a1f0415a7a41c14",
   "python": "3.12.2",
   "numpy": "1.26.4",
   "scipy": "1.13.1",
   "astropy": "6.1.3",
   "dust_extinction": "1.7",
-  "time_utc": "2026-10-30T13:13:59Z"
+  "time_utc": "2026-10-30T13:23:28Z"
  },
  "numbers": {
   "t2_cut_kept_frac_max": {
@@ -1243,7 +1245,7 @@
    "stage": "t8"
   },
   "smc_med_chi_rphot": {
-   "value": 1.914219188905102,
+   "value": 1.9142191890574138,
    "text": "1.91",
    "desc": "SMC median reduced chi2 at R_phot (UV, dof N)",
    "source": "",
@@ -1265,7 +1267,7 @@
    "stage": "t8"
   },
   "smc_max_chi_rphot": {
-   "value": 81.56020079236482,
+   "value": 81.56020076974771,
    "text": "81.6",
    "desc": "SMC largest chi2 at R_phot",
    "source": "",
@@ -1298,7 +1300,7 @@
    "stage": "t8"
   },
   "smc_loo_stat": {
-   "value": 1.9494708306622246,
+   "value": 1.9494708306928241,
    "text": "1.95",
    "desc": "SMC leave-one-out median chi2_rphot",
    "source": "",
@@ -1320,7 +1322,7 @@
    "stage": "t8"
   },
   "smc_draft_dR": {
-   "value": 4.037994926529032,
+   "value": 4.037994931201627,
    "text": "4.0",
    "desc": "SMC Delta_R of the draft coefficients on the adopted data",
    "source": "",
@@ -1342,7 +1344,7 @@
    "stage": "t8"
   },
   "smc_scat_four": {
-   "value": 0.2086887948539808,
+   "value": 0.20868879487527353,
    "text": "0.21",
    "desc": "SMC scatter (16-84 half-width) at x = 4",
    "source": "",
@@ -1353,7 +1355,7 @@
    "stage": "t8"
   },
   "smc_scat_eight": {
-   "value": 0.6749497763794574,
+   "value": 0.6749497770989115,
    "text": "0.67",
    "desc": "SMC scatter (16-84 half-width) at x = 8",
    "source": "",
@@ -2486,9 +2488,9 @@
    "stage": "t8"
   },
   "rung_one_identity": {
-   "value": 9.651100397170542e-05,
-   "text": "9.7e-05",
-   "desc": "max |model - model files| (draft coefficients)",
+   "value": 0.00018492796549551827,
+   "text": "1.8e-04",
+   "desc": "max |model files - adopted| in a, b (Gate 4 rounding)",
    "source": "",
    "draft": null,
    "where": null,
@@ -2651,7 +2653,7 @@
    "stage": "t8"
   },
   "smc_ccmreg_sig_max": {
-   "value": 12.957150462830887,
+   "value": 12.957144802763759,
    "text": "13",
    "desc": "CCM regression: largest |residual|/sigma on the SMC average",
    "source": "",
@@ -2662,7 +2664,7 @@
    "stage": "t8"
   },
   "smc_ccmreg_sig_med": {
-   "value": 5.874031628423226,
+   "value": 5.874032775263137,
    "text": "6",
    "desc": "CCM regression: median |residual|/sigma",
    "source": "",
@@ -2673,7 +2675,7 @@
    "stage": "t8"
   },
   "smc_dR_k_optnir": {
-   "value": 37.44225313364211,
+   "value": 37.44225313712324,
    "text": "37.4",
    "desc": "SMC Delta_R k-space optical+NIR (%)",
    "source": "",
@@ -2684,7 +2686,7 @@
    "stage": "t8"
   },
   "smc_dR_k_all": {
-   "value": 20.675005550770752,
+   "value": 20.675005556190552,
    "text": "20.7",
    "desc": "SMC Delta_R k-space all x (%)",
    "source": "",
@@ -2695,8 +2697,8 @@
    "stage": "t8"
   },
   "smc_z_k_uv": {
-   "value": 3.449109725308018,
-   "text": "3.45",
+   "value": 3.43641110762362,
+   "text": "3.44",
    "desc": "SMC median |R_k - R_phot|/sigma, UV",
    "source": "",
    "draft": null,
@@ -2706,7 +2708,7 @@
    "stage": "t8"
   },
   "smc_z_axav_uv": {
-   "value": 0.5526578298458983,
+   "value": 0.5506231051992232,
    "text": "0.55",
    "desc": "SMC median |R - R_phot|/sigma, A/AV UV",
    "source": "",
@@ -2849,7 +2851,7 @@
    "stage": "t8"
   },
   "smc_med_signed_dev_auv": {
-   "value": -0.3568333041801819,
+   "value": -0.3568333195428042,
    "text": "-0.4",
    "desc": "SMC median signed (R_fit/R_phot - 1), A/AV UV (%)",
    "source": "",
@@ -2970,7 +2972,7 @@
    "stage": "t8"
   },
   "smc_mc_dR": {
-   "value": 5.296534547185083,
+   "value": 5.310154176287712,
    "text": "5.3",
    "desc": "SMC Delta_R, R_phot Monte Carlo median (A/AV)",
    "source": "",
@@ -2981,7 +2983,7 @@
    "stage": "t8"
   },
   "smc_mc_dR_lo": {
-   "value": 4.311184411575572,
+   "value": 4.306008582422624,
    "text": "4.3",
    "desc": "16th percentile",
    "source": "",
@@ -2992,7 +2994,7 @@
    "stage": "t8"
   },
   "smc_mc_dR_hi": {
-   "value": 6.308853940863838,
+   "value": 6.337163188733149,
    "text": "6.3",
    "desc": "84th percentile",
    "source": "",
@@ -3003,7 +3005,7 @@
    "stage": "t8"
   },
   "smc_null_dR": {
-   "value": 7.218543979724146,
+   "value": 7.218543989124737,
    "text": "7.2",
    "desc": "SMC null model Delta_R (A/AV)",
    "source": "",
@@ -3014,7 +3016,7 @@
    "stage": "t8"
   },
   "smc_null_dR_k": {
-   "value": 18.835343770110434,
+   "value": 18.83534378385866,
    "text": "18.8",
    "desc": "SMC null Delta_R k-space (median R_phot of the others)",
    "source": "",
@@ -3025,7 +3027,7 @@
    "stage": "t8"
   },
   "smc_ccm_dR": {
-   "value": 10.061149754478993,
+   "value": 10.061149756240784,
    "text": "10.1",
    "desc": "SMC CCM MW Delta_R (A/AV)",
    "source": "",
@@ -3036,7 +3038,7 @@
    "stage": "t8"
   },
   "smc_ccm_dR_k": {
-   "value": 42.95419951514952,
+   "value": 42.95419951848862,
    "text": "43.0",
    "desc": "SMC CCM MW Delta_R (k)",
    "source": "",
@@ -3047,7 +3049,7 @@
    "stage": "t8"
   },
   "smc_ccm_stat": {
-   "value": 11.391453489150733,
+   "value": 11.391453488693719,
    "text": "11.39",
    "desc": "SMC CCM MW median chi2 at R_phot",
    "source": "",
@@ -3597,7 +3599,7 @@
    "stage": "t8"
   },
   "smc_ccmreg_chi": {
-   "value": 52.771122760546824,
+   "value": 52.77109788819799,
    "text": "53",
    "desc": "CCM-regression SMC chi2 to the average (UV)",
    "source": "",
@@ -3608,7 +3610,7 @@
    "stage": "t8"
   },
   "smc_ccmreg_dR": {
-   "value": 10.974679769068274,
+   "value": 10.974679774677497,
    "text": "11.0",
    "desc": "CCM-regression SMC Delta_R in-sample",
    "source": "",
@@ -3619,7 +3621,7 @@
    "stage": "t8"
   },
   "smc_ccmreg_loo_dR": {
-   "value": 11.691775124986458,
+   "value": 11.691775170582464,
    "text": "11.7",
    "desc": "CCM-regression SMC Delta_R leave-one-out",
    "source": "",
@@ -3630,7 +3632,7 @@
    "stage": "t8"
   },
   "smc_ccmreg_chi_rphot": {
-   "value": 1.8897584737770003,
+   "value": 1.8897582877499404,
    "text": "1.89",
    "desc": "CCM-regression SMC median chi2 at R_phot, in-sample",
    "source": "",
@@ -3641,7 +3643,7 @@
    "stage": "t8"
   },
   "smc_ccmreg_loo_chi_rphot": {
-   "value": 2.0893531407495276,
+   "value": 2.0893531546609054,
    "text": "2.09",
    "desc": "CCM-regression SMC median chi2 at R_phot, LOO",
    "source": "",
@@ -3894,7 +3896,7 @@
    "stage": "t8"
   },
   "azvtwoonefour_slope": {
-   "value": -0.16368518322888884,
+   "value": -0.16368518317538766,
    "text": "-0.164",
    "desc": "azv214 residual slope vs x at R_phot (A/AV per micron^-1)",
    "source": "",
@@ -3905,7 +3907,7 @@
    "stage": "t8"
   },
   "azvtwoonefour_chi": {
-   "value": 81.56020079236482,
+   "value": 81.56020076974771,
    "text": "81.6",
    "desc": "azv214 reduced chi2 at R_phot",
    "source": "",
@@ -3927,7 +3929,7 @@
    "stage": "t8"
   },
   "smcfivethreenineeight_slope": {
-   "value": -0.30135978003463504,
+   "value": -0.301359780214261,
    "text": "-0.301",
    "desc": "smc5-000398 residual slope vs x at R_phot (A/AV per micron^-1)",
    "source": "",
@@ -3938,7 +3940,7 @@
    "stage": "t8"
   },
   "smcfivethreenineeight_chi": {
-   "value": 1.2278693287266873,
+   "value": 1.227869329833329,
    "text": "1.2",
    "desc": "smc5-000398 reduced chi2 at R_phot",
    "source": "",
@@ -4202,7 +4204,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0413_rv_pub": {
-   "value": 2.168514952805742,
+   "value": 2.168514953,
    "text": "2.17",
    "desc": "R_phot",
    "source": "",
@@ -4213,7 +4215,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0413_rv_err": {
-   "value": 0.5400203399002861,
+   "value": 0.5428375,
    "text": "0.54",
    "desc": "sigma R_phot",
    "source": "",
@@ -4235,7 +4237,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0413_dev_uv": {
-   "value": 31.049444431283725,
+   "value": 31.04944441954416,
    "text": "+31.0",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -4268,7 +4270,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0413_dev_k": {
-   "value": 170.26831080853282,
+   "value": 170.26831078432193,
    "text": "+170.3",
    "desc": "dev k UV (%)",
    "source": "",
@@ -4279,7 +4281,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0413_z_k": {
-   "value": 6.83732353572935,
+   "value": 6.801839923694534,
    "text": "+6.8",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
@@ -4312,7 +4314,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0413_chi_fixed": {
-   "value": 5.506682985849002,
+   "value": 5.506682982081567,
    "text": "5.51",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -4334,7 +4336,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0413_rms_fixed": {
-   "value": 1.0197003020835433,
+   "value": 1.0197003017199415,
    "text": "1.020",
    "desc": "RMS at R_phot",
    "source": "",
@@ -4367,7 +4369,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0626_rv_pub": {
-   "value": 2.354570336862178,
+   "value": 2.354570337,
    "text": "2.35",
    "desc": "R_phot",
    "source": "",
@@ -4378,7 +4380,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0626_rv_err": {
-   "value": 0.3657782034844829,
+   "value": 0.36769915,
    "text": "0.37",
    "desc": "sigma R_phot",
    "source": "",
@@ -4400,7 +4402,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0626_dev_uv": {
-   "value": -0.5486649548690603,
+   "value": -0.5486649606903371,
    "text": "-0.5",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -4433,7 +4435,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0626_dev_k": {
-   "value": -8.36673564531929,
+   "value": -8.366735650682934,
    "text": "-8.4",
    "desc": "dev k UV (%)",
    "source": "",
@@ -4444,7 +4446,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0626_z_k": {
-   "value": -0.5385795922001115,
+   "value": -0.5357659265902149,
    "text": "-0.5",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
@@ -4477,7 +4479,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0626_chi_fixed": {
-   "value": 0.6860994701357029,
+   "value": 0.6860994702031977,
    "text": "0.69",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -4499,7 +4501,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0626_rms_fixed": {
-   "value": 0.272260496507146,
+   "value": 0.2722604964947406,
    "text": "0.272",
    "desc": "RMS at R_phot",
    "source": "",
@@ -4532,7 +4534,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0662_rv_pub": {
-   "value": 2.561575070851647,
+   "value": 2.561575071,
    "text": "2.56",
    "desc": "R_phot",
    "source": "",
@@ -4543,7 +4545,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0662_rv_err": {
-   "value": 0.3367684101311431,
+   "value": 0.3373392,
    "text": "0.34",
    "desc": "sigma R_phot",
    "source": "",
@@ -4565,7 +4567,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0662_dev_uv": {
-   "value": -1.634581960610404,
+   "value": -1.6345819663072136,
    "text": "-1.6",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -4598,7 +4600,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0662_dev_k": {
-   "value": -5.332357160422108,
+   "value": -5.332357165904755,
    "text": "-5.3",
    "desc": "dev k UV (%)",
    "source": "",
@@ -4609,7 +4611,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0662_z_k": {
-   "value": -0.4055972223076212,
+   "value": -0.40491093788832805,
    "text": "-0.4",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
@@ -4642,7 +4644,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0662_chi_fixed": {
-   "value": 0.38166012955938416,
+   "value": 0.3816601298303865,
    "text": "0.38",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -4664,7 +4666,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0662_rms_fixed": {
-   "value": 0.21241840037585608,
+   "value": 0.21241840052168887,
    "text": "0.212",
    "desc": "RMS at R_phot",
    "source": "",
@@ -4697,7 +4699,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0699_rv_pub": {
-   "value": 2.521650578950604,
+   "value": 2.521650579,
    "text": "2.52",
    "desc": "R_phot",
    "source": "",
@@ -4708,7 +4710,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0699_rv_err": {
-   "value": 0.4184286618293845,
+   "value": 0.41901702,
    "text": "0.42",
    "desc": "sigma R_phot",
    "source": "",
@@ -4730,7 +4732,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0699_dev_uv": {
-   "value": -3.7211149354164696,
+   "value": -3.72111493730245,
    "text": "-3.7",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -4763,7 +4765,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0699_dev_k": {
-   "value": -20.208779510220264,
+   "value": -20.20877951178328,
    "text": "-20.2",
    "desc": "dev k UV (%)",
    "source": "",
@@ -4774,7 +4776,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0699_z_k": {
-   "value": -1.217877387486685,
+   "value": -1.2161673183769872,
    "text": "-1.2",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
@@ -4807,7 +4809,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0699_chi_fixed": {
-   "value": 0.24635370584105218,
+   "value": 0.24635370593048608,
    "text": "0.25",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -4829,7 +4831,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs0699_rms_fixed": {
-   "value": 0.24574856222938335,
+   "value": 0.2457485622817852,
    "text": "0.246",
    "desc": "RMS at R_phot",
    "source": "",
@@ -4862,7 +4864,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3014_rv_pub": {
-   "value": 2.680722437148046,
+   "value": 2.680722437,
    "text": "2.68",
    "desc": "R_phot",
    "source": "",
@@ -4873,7 +4875,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3014_rv_err": {
-   "value": 0.3712586384993303,
+   "value": 0.37135792,
    "text": "0.37",
    "desc": "sigma R_phot",
    "source": "",
@@ -4895,7 +4897,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3014_dev_uv": {
-   "value": 13.185992043180894,
+   "value": 13.185992049431716,
    "text": "+13.2",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -4928,7 +4930,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3014_dev_k": {
-   "value": 68.78443645162771,
+   "value": 68.78443646094902,
    "text": "+68.8",
    "desc": "dev k UV (%)",
    "source": "",
@@ -4939,7 +4941,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3014_z_k": {
-   "value": 4.966671829315426,
+   "value": 4.9653440038997125,
    "text": "+5.0",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
@@ -4972,7 +4974,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3014_chi_fixed": {
-   "value": 2.838358603150902,
+   "value": 2.8383586050482115,
    "text": "2.84",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -4994,7 +4996,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3014_rms_fixed": {
-   "value": 0.3879148215102851,
+   "value": 0.3879148216668221,
    "text": "0.388",
    "desc": "RMS at R_phot",
    "source": "",
@@ -5027,7 +5029,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3171_rv_pub": {
-   "value": 2.415284781108476,
+   "value": 2.415284781,
    "text": "2.42",
    "desc": "R_phot",
    "source": "",
@@ -5038,7 +5040,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3171_rv_err": {
-   "value": 0.1626738988511006,
+   "value": 0.16327503,
    "text": "0.16",
    "desc": "sigma R_phot",
    "source": "",
@@ -5060,7 +5062,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3171_dev_uv": {
-   "value": 3.722252738675391,
+   "value": 3.722252743333798,
    "text": "+3.7",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -5093,7 +5095,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3171_dev_k": {
-   "value": 23.230392166161074,
+   "value": 23.230392171695623,
    "text": "+23.2",
    "desc": "dev k UV (%)",
    "source": "",
@@ -5104,7 +5106,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3171_z_k": {
-   "value": 3.449109725308018,
+   "value": 3.43641110762362,
    "text": "+3.4",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
@@ -5137,7 +5139,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3171_chi_fixed": {
-   "value": 1.1449575793743572,
+   "value": 1.144957580953983,
    "text": "1.14",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -5159,7 +5161,7 @@
    "stage": "t8"
   },
   "tab5_smc_2dfs3171_rms_fixed": {
-   "value": 0.157979732927469,
+   "value": 0.15797973302645066,
    "text": "0.158",
    "desc": "RMS at R_phot",
    "source": "",
@@ -5192,7 +5194,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv18_rv_pub": {
-   "value": 2.584875626226634,
+   "value": 2.584875626,
    "text": "2.58",
    "desc": "R_phot",
    "source": "",
@@ -5203,7 +5205,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv18_rv_err": {
-   "value": 0.3682475430825534,
+   "value": 0.36973417,
    "text": "0.37",
    "desc": "sigma R_phot",
    "source": "",
@@ -5225,7 +5227,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv18_dev_uv": {
-   "value": 8.600916296578776,
+   "value": 8.600916306100558,
    "text": "+8.6",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -5258,7 +5260,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv18_dev_k": {
-   "value": 51.3902659543388,
+   "value": 51.39026596761222,
    "text": "+51.4",
    "desc": "dev k UV (%)",
    "source": "",
@@ -5269,7 +5271,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv18_z_k": {
-   "value": 3.607286684894335,
+   "value": 3.592782509480749,
    "text": "+3.6",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
@@ -5302,7 +5304,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv18_chi_fixed": {
-   "value": 3.05559490869078,
+   "value": 3.0555949113993672,
    "text": "3.06",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -5324,7 +5326,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv18_rms_fixed": {
-   "value": 0.26922903183452923,
+   "value": 0.2692290320558647,
    "text": "0.269",
    "desc": "RMS at R_phot",
    "source": "",
@@ -5357,7 +5359,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv214_rv_pub": {
-   "value": 2.591856966856049,
+   "value": 2.591856967,
    "text": "2.59",
    "desc": "R_phot",
    "source": "",
@@ -5368,7 +5370,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv214_rv_err": {
-   "value": 0.2467993031219734,
+   "value": 0.2475387,
    "text": "0.25",
    "desc": "sigma R_phot",
    "source": "",
@@ -5390,7 +5392,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv214_dev_uv": {
-   "value": 53.22306224718118,
+   "value": 53.22306223867122,
    "text": "+53.2",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -5423,7 +5425,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv214_dev_k": {
-   "value": 204.3244750161258,
+   "value": 204.3244749992237,
    "text": "+204.3",
    "desc": "dev k UV (%)",
    "source": "",
@@ -5434,8 +5436,8 @@
    "stage": "t8"
   },
   "tab5_smc_azv214_z_k": {
-   "value": 21.457913671985565,
-   "text": "+21.5",
+   "value": 21.393818988923964,
+   "text": "+21.4",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
    "draft": null,
@@ -5467,7 +5469,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv214_chi_fixed": {
-   "value": 81.56020079236482,
+   "value": 81.56020076974771,
    "text": "81.56",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -5489,7 +5491,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv214_rms_fixed": {
-   "value": 0.9590133572111171,
+   "value": 0.9590133570245594,
    "text": "0.959",
    "desc": "RMS at R_phot",
    "source": "",
@@ -5522,7 +5524,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv218_rv_pub": {
-   "value": 4.827420116406192,
+   "value": 4.827420116,
    "text": "4.83",
    "desc": "R_phot",
    "source": "",
@@ -5533,8 +5535,8 @@
    "stage": "t8"
   },
   "tab5_smc_azv218_rv_err": {
-   "value": 0.7872162947469229,
-   "text": "0.79",
+   "value": 0.7961705,
+   "text": "0.80",
    "desc": "sigma R_phot",
    "source": "",
    "draft": null,
@@ -5555,7 +5557,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv218_dev_uv": {
-   "value": -21.43237671080237,
+   "value": -21.43237670419147,
    "text": "-21.4",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -5588,7 +5590,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv218_dev_k": {
-   "value": -79.28500159740692,
+   "value": -79.2850015956639,
    "text": "-79.3",
    "desc": "dev k UV (%)",
    "source": "",
@@ -5599,8 +5601,8 @@
    "stage": "t8"
   },
   "tab5_smc_azv218_z_k": {
-   "value": -4.861967596385496,
-   "text": "-4.9",
+   "value": -4.80728702708779,
+   "text": "-4.8",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
    "draft": null,
@@ -5632,7 +5634,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv218_chi_fixed": {
-   "value": 3.6129468669521585,
+   "value": 3.6129468648965597,
    "text": "3.61",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -5654,7 +5656,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv218_rms_fixed": {
-   "value": 0.5949205110804644,
+   "value": 0.5949205109258867,
    "text": "0.595",
    "desc": "RMS at R_phot",
    "source": "",
@@ -5687,7 +5689,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv23_rv_pub": {
-   "value": 3.170376698511203,
+   "value": 3.170376699,
    "text": "3.17",
    "desc": "R_phot",
    "source": "",
@@ -5698,7 +5700,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv23_rv_err": {
-   "value": 0.2055623189875442,
+   "value": 0.20557855,
    "text": "0.21",
    "desc": "sigma R_phot",
    "source": "",
@@ -5720,7 +5722,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv23_dev_uv": {
-   "value": -0.3568333041801819,
+   "value": -0.3568333195428042,
    "text": "-0.4",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -5753,7 +5755,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv23_dev_k": {
-   "value": 0.8719764959313592,
+   "value": 0.8719764803792884,
    "text": "+0.9",
    "desc": "dev k UV (%)",
    "source": "",
@@ -5764,7 +5766,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv23_z_k": {
-   "value": 0.13448447059588403,
+   "value": 0.13447385028596182,
    "text": "+0.1",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
@@ -5797,7 +5799,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv23_chi_fixed": {
-   "value": 0.571310816560609,
+   "value": 0.5713108171608131,
    "text": "0.57",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -5819,7 +5821,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv23_rms_fixed": {
-   "value": 0.10232548463082838,
+   "value": 0.10232548489199672,
    "text": "0.102",
    "desc": "RMS at R_phot",
    "source": "",
@@ -5852,7 +5854,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv398_rv_pub": {
-   "value": 3.594972190739581,
+   "value": 3.594972191,
    "text": "3.59",
    "desc": "R_phot",
    "source": "",
@@ -5863,7 +5865,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv398_rv_err": {
-   "value": 0.2142364907956197,
+   "value": 0.21448858,
    "text": "0.21",
    "desc": "sigma R_phot",
    "source": "",
@@ -5885,7 +5887,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv398_dev_uv": {
-   "value": -5.655140944251402,
+   "value": -5.655140951085724,
    "text": "-5.7",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -5918,7 +5920,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv398_dev_k": {
-   "value": -25.244596392528194,
+   "value": -25.244596397943464,
    "text": "-25.2",
    "desc": "dev k UV (%)",
    "source": "",
@@ -5929,7 +5931,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv398_z_k": {
-   "value": -4.23614210914993,
+   "value": -4.231163357211164,
    "text": "-4.2",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
@@ -5962,7 +5964,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv398_chi_fixed": {
-   "value": 4.415018486359241,
+   "value": 4.415018490652543,
    "text": "4.42",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -5984,7 +5986,7 @@
    "stage": "t8"
   },
   "tab5_smc_azv398_rms_fixed": {
-   "value": 0.23449675707941534,
+   "value": 0.23449675722025395,
    "text": "0.234",
    "desc": "RMS at R_phot",
    "source": "",
@@ -6017,7 +6019,7 @@
    "stage": "t8"
   },
   "tab5_smc_bbb-smc280_rv_pub": {
-   "value": 5.610533360771799,
+   "value": 5.610533361,
    "text": "5.61",
    "desc": "R_phot",
    "source": "",
@@ -6028,8 +6030,8 @@
    "stage": "t8"
   },
   "tab5_smc_bbb-smc280_rv_err": {
-   "value": 0.7282628733145163,
-   "text": "0.73",
+   "value": 0.73801,
+   "text": "0.74",
    "desc": "sigma R_phot",
    "source": "",
    "draft": null,
@@ -6050,7 +6052,7 @@
    "stage": "t8"
   },
   "tab5_smc_bbb-smc280_dev_uv": {
-   "value": -1.3683175787679303,
+   "value": -1.3683175827796323,
    "text": "-1.4",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -6083,7 +6085,7 @@
    "stage": "t8"
   },
   "tab5_smc_bbb-smc280_dev_k": {
-   "value": -7.137589179198933,
+   "value": -7.1375891829759786,
    "text": "-7.1",
    "desc": "dev k UV (%)",
    "source": "",
@@ -6094,7 +6096,7 @@
    "stage": "t8"
   },
   "tab5_smc_bbb-smc280_z_k": {
-   "value": -0.5498794964395336,
+   "value": -0.5426170679015117,
    "text": "-0.5",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
@@ -6127,7 +6129,7 @@
    "stage": "t8"
   },
   "tab5_smc_bbb-smc280_chi_fixed": {
-   "value": 1.914219188905102,
+   "value": 1.9142191890574138,
    "text": "1.91",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -6149,7 +6151,7 @@
    "stage": "t8"
   },
   "tab5_smc_bbb-smc280_rms_fixed": {
-   "value": 0.15891706910640935,
+   "value": 0.1589170691172772,
    "text": "0.159",
    "desc": "RMS at R_phot",
    "source": "",
@@ -6182,7 +6184,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-000398_rv_pub": {
-   "value": 2.079612389310754,
+   "value": 2.079612389,
    "text": "2.08",
    "desc": "R_phot",
    "source": "",
@@ -6193,8 +6195,8 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-000398_rv_err": {
-   "value": 0.4823019469315452,
-   "text": "0.48",
+   "value": 0.48521778,
+   "text": "0.49",
    "desc": "sigma R_phot",
    "source": "",
    "draft": null,
@@ -6215,7 +6217,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-000398_dev_uv": {
-   "value": 3.6914928108444656,
+   "value": 3.6914928263389823,
    "text": "+3.7",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -6248,7 +6250,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-000398_dev_k": {
-   "value": 12.078348681021623,
+   "value": 12.078348697769359,
    "text": "+12.1",
    "desc": "dev k UV (%)",
    "source": "",
@@ -6259,7 +6261,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-000398_z_k": {
-   "value": 0.5207999619174847,
+   "value": 0.5176703044670613,
    "text": "+0.5",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
@@ -6292,7 +6294,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-000398_chi_fixed": {
-   "value": 1.2278693287266873,
+   "value": 1.227869329833329,
    "text": "1.23",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -6314,7 +6316,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-000398_rms_fixed": {
-   "value": 0.45714981392334825,
+   "value": 0.45714981437281005,
    "text": "0.457",
    "desc": "RMS at R_phot",
    "source": "",
@@ -6347,7 +6349,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-003739_rv_pub": {
-   "value": 5.203909562166519,
+   "value": 5.203909562,
    "text": "5.20",
    "desc": "R_phot",
    "source": "",
@@ -6358,8 +6360,8 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-003739_rv_err": {
-   "value": 0.6472784445610282,
-   "text": "0.65",
+   "value": 0.6559679,
+   "text": "0.66",
    "desc": "sigma R_phot",
    "source": "",
    "draft": null,
@@ -6380,7 +6382,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-003739_dev_uv": {
-   "value": -21.068764879675705,
+   "value": -21.06876487714999,
    "text": "-21.1",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -6413,7 +6415,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-003739_dev_k": {
-   "value": -79.19641963892983,
+   "value": -79.19641963826413,
    "text": "-79.2",
    "desc": "dev k UV (%)",
    "source": "",
@@ -6424,8 +6426,8 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-003739_z_k": {
-   "value": -6.367136259695449,
-   "text": "-6.4",
+   "value": -6.282792274312925,
+   "text": "-6.3",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
    "draft": null,
@@ -6457,7 +6459,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-003739_chi_fixed": {
-   "value": 9.933560118383202,
+   "value": 9.933560116208799,
    "text": "9.93",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -6479,7 +6481,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-003739_rms_fixed": {
-   "value": 0.4972807803978918,
+   "value": 0.4972807803435576,
    "text": "0.497",
    "desc": "RMS at R_phot",
    "source": "",
@@ -6512,7 +6514,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-079264_rv_pub": {
-   "value": 2.003777501888497,
+   "value": 2.003777502,
    "text": "2.00",
    "desc": "R_phot",
    "source": "",
@@ -6523,7 +6525,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-079264_rv_err": {
-   "value": 0.241444295690038,
+   "value": 0.24277903,
    "text": "0.24",
    "desc": "sigma R_phot",
    "source": "",
@@ -6545,7 +6547,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-079264_dev_uv": {
-   "value": 2.449882961987826,
+   "value": 2.449882956286853,
    "text": "+2.4",
    "desc": "dev A/AV UV (%)",
    "source": "",
@@ -6578,7 +6580,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-079264_dev_k": {
-   "value": 20.471058095941117,
+   "value": 20.471058089237324,
    "text": "+20.5",
    "desc": "dev k UV (%)",
    "source": "",
@@ -6589,7 +6591,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-079264_z_k": {
-   "value": 1.6989196425315107,
+   "value": 1.6895794353140323,
    "text": "+1.7",
    "desc": "(R_k - R_phot)/sigma",
    "source": "",
@@ -6622,7 +6624,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-079264_chi_fixed": {
-   "value": 0.619072756208988,
+   "value": 0.6190727557762473,
    "text": "0.62",
    "desc": "chi2 at R_phot",
    "source": "",
@@ -6644,7 +6646,7 @@
    "stage": "t8"
   },
   "tab5_smc_smc5-079264_rms_fixed": {
-   "value": 0.21331025408319812,
+   "value": 0.21331025405417003,
    "text": "0.213",
    "desc": "RMS at R_phot",
    "source": "",

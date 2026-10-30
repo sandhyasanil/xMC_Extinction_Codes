@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import platform
 import re
 import subprocess
@@ -14,7 +15,10 @@ import numpy as np
 import yaml
 
 REV = Path(__file__).resolve().parent
-ROOT = REV.parent
+REPO = REV.parent
+# ROOT = where the model files, scripts/ and data/ are read from. The baseline stages (pipeline, T0-T2) set XMC_ROOT to a
+# worktree of the a5a8671 baseline (make_all.py), so that they keep reproducing the 29 Oct draft after Gate 4 changed data/.
+ROOT = Path(os.environ.get("XMC_ROOT", REPO)).resolve()
 OUT = REV / "out"
 FIG = REV / "figures"
 sys.path.insert(0, str(ROOT))
@@ -25,7 +29,7 @@ CFG = yaml.safe_load((REV / "config.yaml").read_text())
 
 def path_from_cfg(key):
     """Resolve a baseline path from config (relative to the repo root)."""
-    return (ROOT / CFG["baseline"][key]).resolve()
+    return (REPO / CFG["baseline"][key]).resolve()
 
 
 def md5(path, chunk=1 << 20):
@@ -44,10 +48,12 @@ def provenance():
         de_ver = dust_extinction.__version__
     except ImportError:
         de_ver = None
-    git = lambda *a: subprocess.check_output(["git", "-C", str(ROOT), *a], text=True).strip()
+    git = lambda r, *a: subprocess.check_output(["git", "-C", str(r), *a], text=True).strip()
     return {
-        "git_hash": git("rev-parse", "HEAD"),
-        "git_dirty": bool(git("status", "--porcelain")),
+        "git_hash": git(REPO, "rev-parse", "HEAD"),
+        "git_dirty": bool(git(REPO, "status", "--porcelain")),
+        "data_root": "baseline a5a8671 worktree" if ROOT != REPO else "repo",
+        "data_root_hash": git(ROOT, "rev-parse", "HEAD"),
         "python": platform.python_version(),
         "numpy": np.__version__,
         "scipy": scipy.__version__,

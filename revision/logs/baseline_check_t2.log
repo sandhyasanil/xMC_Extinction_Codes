@@ -1,0 +1,15 @@
+--- T2.1+T2.3
+--- T2.2
+--- T2.4
+--- T2.5
+--- T2.6
+--- T2.7
+--- T2.8
+--- T2.9+T2.10
+wrote /home/vikram/dust/xMC_revision/revision/out/t2_audit.json
+mnras_template.tex: 0/274 macros used; 517 literal numbers outside tables/comments
+=== t2: data audit (baseline)
+numbers.json: 871 quantities; numbers.tex: 274 macros; REVISION_REPORT.md rebuilt
+{
+ "t2": "ok (5.5 s)"
+}

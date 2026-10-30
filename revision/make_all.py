@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -19,18 +20,32 @@ from pathlib import Path
 REV = Path(__file__).resolve().parent
 sys.path.insert(0, str(REV))
 
-from lib import OUT, ROOT, macro_name, provenance, write_json  # noqa: E402
+from lib import CFG, OUT, ROOT, macro_name, provenance, write_json  # noqa: E402
 
 
-def _py(script):
+BASELINE = REV / ".baseline_worktree"      # git worktree of the 29 Oct baseline (a5a8671); git-ignored
+
+
+def baseline_env():
+    """T0-T2 and the pipeline describe the 29 Oct draft, so they read model files and data/ from a worktree of the
+    baseline commit (config baseline.sandhya_commit), not from the revised working tree."""
+    if not BASELINE.exists():
+        subprocess.run(["git", "-C", str(ROOT), "worktree", "add", "--detach", str(BASELINE),
+                        CFG["baseline"]["sandhya_commit"]], check=True)
+    return dict(os.environ, XMC_ROOT=str(BASELINE))
+
+
+def _py(script, baseline=False):
     def run():
-        subprocess.run([sys.executable, str(REV / script)], check=True, cwd=REV)
+        subprocess.run([sys.executable, str(REV / script)], check=True, cwd=REV,
+                       env=baseline_env() if baseline else None)
     return run
 
 
 def _pipeline():
-    """Sandhya's reproduce_paper.py on the current coefficients (needed by T1's cross-check)."""
-    subprocess.run([sys.executable, str(ROOT / "reproduce_paper.py")], check=True, cwd=ROOT,
+    """Sandhya's reproduce_paper.py on the draft coefficients and data (needed by T1's cross-check)."""
+    baseline_env()
+    subprocess.run([sys.executable, str(BASELINE / "reproduce_paper.py")], check=True, cwd=BASELINE,
                    stdout=open(REV / "logs" / "reproduce_paper.log", "w"))
 
 
@@ -45,10 +60,10 @@ def _t8():
 
 
 STAGES = {
-    "t0": ("environment record and data inventory", _py("t0_setup.py")),
+    "t0": ("environment record and data inventory (baseline)", _py("t0_setup.py", baseline=True)),
     "pipeline": ("Sandhya's reproduce_paper.py (draft coefficients)", _pipeline),
-    "t2": ("data audit", _py("t2_audit.py")),
-    "t1": ("reproduce the draft numbers", _py("t1_reproduce.py")),
+    "t2": ("data audit (baseline)", _py("t2_audit.py", baseline=True)),
+    "t1": ("reproduce the draft numbers (baseline)", _py("t1_reproduce.py", baseline=True)),
     "t1report": ("draft-vs-reproduced table", _py("t1_report.py")),
     "t3fit": ("T3/T6/T3.8/T5.2 DE runs (resumable; ~2-3 h on 16 cores from scratch)", _fit),
     "t3": ("T3 summary, C5, LOO, bootstrap", _py("t3_summary.py")),
