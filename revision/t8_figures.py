@@ -274,8 +274,8 @@ def figs_B():
     figB("LMC", "figB1_lmc_sightlines")
     pub = F.published_rv("LMC2")
     r = pub[pub.sightline == "Sk 69 256"].iloc[0]
-    from data_io import digitised_raw          # Sk -69 256 is not in data/ (excluded); Sandhya's digitised curve
-    d = digitised_raw("LMC2", "Sk 69 256")
+    import pandas as pd                        # Sk -69 256 (excluded): digitised E(x-V)/E(B-V), kept for this panel only
+    d = pd.read_csv(F.DATA / "reference" / "lmc2_Sk_69_256_digitised_k.csv", float_precision="round_trip")
     R0 = float(r.rv_pub)
     ref = dict(name="Sk 69 256", x=d.x.values, y=d.k.values / R0 + 1, e=None, k=d.k.values, unc=None, band=None,
                rv_pub=R0, rv_err=float(r.rv_pub_err), n_cut=0)
