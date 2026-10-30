@@ -3,29 +3,38 @@
 Task: `/home/vikram/dust/task-04-revision.md` (approved 2026-10-30). Plan: `/home/vikram/dust/xMC_Extinction_revision_plan.md`.
 Earlier history (task-01 to 03, and task-04 set-up before T0): `xMC_autocal/xMC_Extinction_v2/xMC_Extinction/docs/`.
 
-## Status (2026-10-30, evening): T3–T8 built and run; bootstrap/permutation running; waiting at Gate 3
+## Status (2026-10-30, night): all gates passed; paper edit package ready; local commits only, nothing pushed
 
-Regenerate everything: `python revision/make_all.py` (the `t3fit` stage reruns only missing DE runs). The report is
-`revision/REVISION_REPORT.md`. Nothing is committed or pushed.
+Regenerate: `python revision/make_all.py`. The baseline stages use a worktree of a5a8671, and `t3fit` reruns only missing
+runs. The report is `revision/REVISION_REPORT.md`. Branch `revision` holds local commits only.
 
-### Gate 1 (decided 2026-10-30, recommended option each time; docs/DECISIONS.md)
-C1 exclude Star 9 · C2 K/H out of the full-curve χ² · C6 scatter weights · C7 omit Sk −69 206 · C9 drop NPTS = 0 ·
-C10 measurement-only errors · C11 x ≤ 8 · C8 email drafted (`revision/C8_email_draft.md`), not sent.
+### Decisions (all in docs/DECISIONS.md)
+- Gate 1: C1 exclude Star 9 · C2 K/H out of the full-curve χ² · C6 scatter weights · C7 omit Sk −69 206 · C9 drop NPTS = 0 ·
+  C10 measurement-only errors · C11 x ≤ 8.
+- Gate 3: LMC b3 at its bound kept and reported · C3 calibrated interpolation · C4 adopted method · C5 keep 9 parameters ·
+  scatter over all calibrating sightlines · bootstrap includes all replicates.
+- Gate 4: model files and data/ updated (5 significant figures), committed separately.
 
-### T3–T8 (new code: fitlib.py, adopt.py, t3_fit.py, t3_summary.py, t4_kspace.py, t5_null.py, t6_ccm.py, t7_external.py,
-t8_numbers.py, t8_tables.py, t8_figures.py, t8_check.py, t9_oldnew.yaml, README_template.md)
-- 55 step-1 and 215 step-2/LOO runs, all converged. 1200 bootstrap/permutation runs in progress (`logs/t3_resample.log`).
-- Adopted ΔR (A/A(V), UV): SMC 3.72 %, LMC 3.45 %, LMC2 2.79 %. Leave-one-out: 4.8, 4.5, 4.2 %.
-- k-space ΔR: 23.2, 6.9, 21.6 %. The null in k-space (median R_phot of the others) does better: 18.8, 3.5, 7.7 %.
-- **Stop: the LMC adopted b3 is at its bound (4.0).** ΔR is flat along the a3–b3 valley; options are in report §10.
-- C5: fails P7 on ΔA (0.031 > 0.01) only; this equals the seed-to-seed spread.
-- T6.3 CCM regression (code rebuilt): SMC χ²_avg 53, ΔR 11 % in-sample and 11.7 % LOO.
-- T7: k-space fits for every external curve (5 have R_G24 outside [1, 8]).
-- Tables `revision/tables/*.tex`, figures `revision/figures/*.pdf`, numbers.tex, proposed README `revision/README_proposed.md`.
+### Results (adopted)
+- ΔR (A/A(V), UV), in-sample / leave-one-out:
+  - SMC 3.7 / 4.8 %;
+  - LMC 3.4 / 4.5 %;
+  - LMC2 2.8 / 4.2 %.
+- Permutation p (A/A(V)): 0.13 / 0.44 / 0.24.
+- k-space ΔR: 23 / 6.9 / 22 %, against a constant-R null of 19 / 3.5 / 7.7 %.
+- SMC median χ² at R_phot: 1.91 (8 of 15 below 2); CCM MW: 11.4.
 
-### Waiting on Vikram (Gate 3)
-LMC b3 stop; C3 (presenting R(V) recovery); C4 (SMC method); C5 (7 vs 9 parameters); the Table 4 scatter definition
-(all calibrating sightlines, or without AzV 214 and SMC 5-398 as in the draft).
+### Part B
+- `revision/PAPER_EDITS.md`: 54 FIND/REPLACE edits using the macros.
+- `revision/t9_edits_check.py`: all 51 non-FLAG edits apply cleanly and the preview compiles (19 pages, abstract 240 words).
+  The only LaTeX errors are already in the draft (`\iint`).
+
+### Next (human)
+1. Vikram reviews the report and the edits.
+2. Send the reply to Sandhya (environment and file mismatch), the Gate 1–4 summary, and the C8 email to Gordon
+   (`revision/C8_email_draft.md`).
+3. With Vikram's OK, push `revision` and open the PR to Sandhya's repo.
+4. Sandhya applies the edits, rewrites the prose, and makes the release; then the Zenodo DOI goes into E47.
 
 ### T0
 - Working copy `xMC_revision/` is a clone of Sandhya's main at `a5a8671`, on branch `revision`.

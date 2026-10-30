@@ -114,3 +114,14 @@ Implementation consequences (they follow from the decisions; recorded so nothing
   changed by at most 0.1 (listed in the Gate 4 commit). Which of the two equals the published G24 table: UNVERIFIED.
 - Baseline stages (pipeline, T0–T2) now run from a git worktree of a5a8671, so they keep describing the 29 Oct draft
   (checked identical, provenance excluded).
+
+## 2026-10-30: Part B edit package (PAPER_EDITS.md): content choices, for the authors to accept or change
+- All numbers are macros. Literal numbers kept in the proposed text are definitions (3.3, 8, nominal R(V), R(V) ranges)
+  or published external values (G03 0.030 / 0.097, dust_extinction 0.100 / 0.150, G03 bump centres, LMC2 widths).
+- **Appendix A (trade-off method) is replaced by "Robustness of the calibration".** The trade-off numbers came from the
+  pre-revision data and were not recomputed.
+- **The "≈170 sightlines" claim (Summary item 6) is dropped**: it was computed on the pre-revision data. The authors can
+  re-run `xMC_autocal` F2 on the new data if they want it back.
+- Not added without verification (FLAGs): the Brands et al. (2023) caveat, G24 x0 = 4.59, G03 R(V) of AzV 456
+  (2.05 ± 0.17, from the plan), the published ApJ G03 Table 4.
+- Table 1 = the model-file values exactly (5 significant figures, `gate4_apply.coef_tuples`).

@@ -37,14 +37,14 @@ class T:
         return self.n[key]["value"] if key in self.n else None
 
 
-def sci(text):
-    """'1.2e-05' -> '$1.2\\times10^{-5}$' for the tiny SMC cubic terms."""
+def sci(text, sig=2):
+    """'1.2e-05' -> '$1.2\\times10^{-5}$' for the tiny SMC cubic terms, keeping `sig` significant figures."""
     try:
         v = float(text)
     except ValueError:
         return text
     if v != 0 and abs(v) < 1e-3:
-        m, e = f"{v:.1e}".split("e")
+        m, e = f"{v:.{sig - 1}e}".split("e")
         return f"${m}\\times10^{{{int(e)}}}$"
     return text
 
@@ -54,7 +54,8 @@ def table1(t):
     head = ["$a_1$", "$a_2$", "$a_3$", "$f_{a1}$", "$f_{a2}$", "$b_1$", "$b_2$", "$b_3$", "$f_{b1}$", "$f_{b2}$", r"$\gamma$"]
     rows = []
     for fam, k in FAM.items():
-        cells = [sci(t(f"{k}_{n}")) for n in names]
+        cells = [sci(t(f"{k}_{n}"), sig=len(t(f"{k}_{n}").split("e")[0].replace("-", "").replace(".", "").lstrip("0")))
+                 for n in names]
         rows.append(f"{fam} & " + " & ".join(cells) + r" \\")
         lo = [t(f"tab1_{k}_{n}_p16") for n in names]
         hi = [t(f"tab1_{k}_{n}_p84") for n in names]
@@ -208,7 +209,7 @@ over """ + t("n_perm") + r""" recalibrations with the photometric $R(V)$ permute
 $\Delta_R$ ($p$). Last column: median $\chi^2$ (SMC) or RMS (LMC, LMC2) at the photometric $R(V)$, this work / CCM.}
 \label{tab:null}
 \centering
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{lrrrrrrr}
 \toprule
 Family & This work & Leave-one-out & Null & CCM MW & Permutation & $p$ & Fit at $R_{\rm phot}$ \\
 \midrule

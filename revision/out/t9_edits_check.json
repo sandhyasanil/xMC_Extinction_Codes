@@ -1,0 +1,16 @@
+{
+ "n_edits": 54,
+ "n_applied": 51,
+ "problems": [],
+ "latex_errors": [
+  "LaTeX Error: Command \\idotsint already defined.",
+  "LaTeX Error: Command \\iiiint already defined.",
+  "LaTeX Error: Command \\iiint already defined.",
+  "LaTeX Error: Command \\iint already defined."
+ ],
+ "undefined_refs": [],
+ "undefined_cites": [],
+ "abstract_words": 240,
+ "pdf_pages": 19,
+ "bibtex_warnings": 0
+}

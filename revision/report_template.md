@@ -416,3 +416,25 @@ bootstrap quantity. §2.3 lists every draft number.
 ## 12. Consistency check (T8.6)
 
 <<T8_CHECK>>
+
+## 13. Part B: the manuscript edit package
+
+`revision/PAPER_EDITS.md` holds {{t9e.n_edits}} edits in the TASK-03 FIND/REPLACE format. Every number in them is a
+`numbers.tex` macro, and the tables are `\input` from `tables/`. `python revision/t9_edits_check.py` applies all edits to a
+scratch copy of the draft (`paper_preview/`, git-ignored) and compiles it:
+- edits applied: {{t9e.n_applied}} (the rest are FLAG notes); FIND problems: {{t9e.problems}};
+- undefined references: {{t9e.undefined_refs}}; undefined citations: {{t9e.undefined_cites}};
+- LaTeX errors: {{t9e.latex_errors}}. The `\iint`-family errors are already in the 29 Oct draft (txfonts loaded with amsmath);
+- abstract: {{t9e.abstract_words}} words with the macros expanded (MNRAS limit 250); preview: {{t9e.pdf_pages}} pages.
+
+Items left for the authors, marked FLAG or TODO in the edits:
+- the ApJ G03 Table 4;
+- the Brands et al. (2023) caveat;
+- the G24 x0 = 4.59 sentence;
+- G03's R(V) for AzV 456;
+- the residual feature at x ≈ 5.4 in Fig. 8;
+- funding;
+- the Zenodo DOI;
+- the bibliography entries;
+- the MNRAS keyword check;
+- stripping the `%% VK` / `%% SS` comments.

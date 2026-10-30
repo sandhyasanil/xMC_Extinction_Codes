@@ -79,11 +79,12 @@ def run():
     m = t3["variants"]["main"]
     for fam, k in FAM.items():
         r = m[fam]
-        a, b, g = r["table1"]["a"], r["table1"]["b"], r["table1"]["gamma"]
+        from gate4_apply import coef_tuples        # Table 1 = exactly the model-file values (5 significant figures)
+        a, b, g = coef_tuples(fam)
         for i in range(5):
-            add(f"{k}_a{i + 1}", a[i], "{:.4f}", f"{fam} a{i + 1}", paper=False)
-            add(f"{k}_b{i + 1}", b[i], "{:.4f}", f"{fam} b{i + 1}", paper=False)
-        add(f"{k}_gamma", g, "{:.4f}", f"{fam} gamma", paper=False)
+            add(f"{k}_a{i + 1}", a[i], "{:.5g}", f"{fam} a{i + 1}", paper=False)
+            add(f"{k}_b{i + 1}", b[i], "{:.5g}", f"{fam} b{i + 1}", paper=False)
+        add(f"{k}_gamma", g, "{:.5g}", f"{fam} gamma", paper=False)
         bp = r["bump"]
         add(f"{k}_fwhm", bp["fwhm"], "{:.2f}", f"{fam} bump FWHM = 2 sqrt(gamma)")
         add(f"{k}_bump_term", bp["bump_term"], "{:.3f}", f"{fam} bump term (a3 + b3/R)/gamma at nominal R")
@@ -140,6 +141,62 @@ def run():
                 add(f"{k}_env_{tag}_pct", 100 * env["max_rel_halfwidth"], "{:.0f}", f"{fam} bootstrap 16-84 half-width, max over x, at R = {Rk[1:]} (%)")
         else:
             missing.append(f"{k}_bootstrap")
+    # ---- quantities the manuscript text needs (Part B edits)
+    from _common import ccm_optical_nir
+    for fam, k in FAM.items():
+        xf, yf, ef = F.average(fam, "main", full=True)
+        mo = xf <= 3.3
+        a, b = ccm_optical_nir(xf[mo])
+        r2 = ((yf[mo] - a - b / CFG["families"][fam]["rv_nominal"]) / ef[mo]) ** 2
+        drop = np.isin(np.round(xf[mo], 3), np.round(CFG["gate1"]["C2_full_chi2_drop"].get(fam, []), 3))
+        add(f"{k}_ccm_optnir_chi", float(r2[~drop].sum() / (np.sum(~drop) - 1)), "{:.2f}",
+            f"{fam}: CCM optical-NIR reduced chi2 to the average (x <= 3.3, C2 points out, dof N-1)")
+        if drop.any():
+            add(f"{k}_ccm_optnir_chi_printed", float(r2.sum() / (len(r2) - 1)), "{:.1f}",
+                f"{fam}: same with the C2 point as printed")
+        sc = m[fam]["scatter"]
+        med = np.array(sc["median"], float)
+        g = np.array(sc["grid"])
+        add(f"{k}_resid_med_min", float(np.nanmin(med)), "{:+.2f}", f"{fam} median residual at R_phot, minimum over x")
+        add(f"{k}_resid_med_max", float(np.nanmax(med)), "{:+.2f}", f"{fam} median residual at R_phot, maximum over x")
+    import SMC as _S
+    from fitlib import OPT_BREAK
+    cont = []
+    for fam, mod in (("SMC", "SMC"), ("LMC", "LMC"), ("LMC2", "LMC2")):
+        cls = getattr(__import__(mod), f"{mod}Extinction")
+        ca, cb = cls._uv(np.array([OPT_BREAK]))
+        cont.append(max(abs(ca[0] - F.A_BREAK), abs(cb[0] - F.B_BREAK)))
+    add("cont_tab_max", float(max(cont)), "{:.0e}", "continuity at x = 3.3 with the tabulated (model-file) coefficients")
+    q = m["SMC"]["coefficients"]
+    xx, RR = np.linspace(5.9, 8, 200), np.linspace(*CFG["families"]["SMC"]["rv_range"], 37)
+    add("smc_cubic_max", float(np.max(np.abs((q["fa2"] + q["fb2"] / RR[:, None]) * (xx - 5.9) ** 3))), "{:.0e}",
+        "largest contribution of the SMC cubic far-UV terms to A/A(V)")
+    pl = F.published_rv("LMC")
+    pl = pl[~pl.sightline.isin(CFG["exclude"].get("LMC", []) + CFG["gate1"]["C7_lmc_omit"])]
+    add("lmc_rv_span_over_sig", float((pl.rv_pub.max() - pl.rv_pub.min()) / pl.rv_pub_err.median()), "{:.1f}",
+        "LMC R(V) span of the sample in units of the median photometric error")
+    import t7_external as T7
+    add("smc_n_sightlines_gtwofour", len(F.published_rv("SMC")) + len(T7.NONCAL), "{:d}",
+        "SMC sightlines in G24 (16 steep + 16 others)")
+    pub = F.published_rv("SMC").set_index("sightline")
+    add("smc_n_steep", len(pub), "{:d}", "G24 steep SMC sightlines (before C1)")
+    add("star_nine_rv", float(pub.loc["mr12-star09", "rv_pub"]), "{:.2f}", "MR12 Star 9 photometric R(V)")
+    add("star_nine_rv_err", float(pub.loc["mr12-star09", "rv_pub_err"]), "{:.2f}", "its uncertainty")
+    add("azvtwoonefour_rv_pub", float(pub.loc["azv214", "rv_pub"]), "{:.2f}", "AzV 214 photometric R(V)")
+    add("azvtwoonefour_rv_err", float(pub.loc["azv214", "rv_pub_err"]), "{:.2f}", "its uncertainty")
+    if t2:
+        add("lmc_n_gzero", len(t2["T2.4"]["g03_lmc_average"]), "{:d}", "G03 LMC average sample size")
+        sk = [r for r in t2["T2.8"]["LMC"]["per_sightline"] if r["sightline"] == "Sk 69 206"][0]
+        add("sk_twozerosix_offset", sk["mean_axav"], "{:.1f}", "Sk -69 206: mean digitised minus G03 FM90 (A/AV, x > 3)")
+    add("lmctwo_n_gzero", len(F.published_rv("LMC2")), "{:d}", "G03 LMC2 sample size (incl. Sk -69 256)")
+    add("seed_tie_pp", CFG["optimiser"]["seed_tie_pp"], "{:g}", "P4 tie tolerance (percentage points)")
+    fr = []
+    for fam in FAM:
+        q = F.published_rv(fam)
+        q = q[~q.sightline.isin(CFG["exclude"].get(fam, []) + (CFG["gate1"]["C7_lmc_omit"] if fam == "LMC" else []))]
+        fr += list(q.rv_pub_err / q.rv_pub)
+    add("rv_frac_err_min", 100 * min(fr), "{:.0f}", "smallest sigma(R_phot)/R_phot over the calibrating sightlines (%)")
+    add("rv_frac_err_max", 100 * max(fr), "{:.0f}", "largest sigma(R_phot)/R_phot (%)")
     # ---- verification ladder and stop-condition facts (report only)
     v = t3["verification"]
     add("rung_one_identity", v["rung1_identity_max"], "{:.1e}", "max |model files - adopted| in a, b (Gate 4 rounding)", paper=False)
@@ -227,7 +284,7 @@ def run():
     for mname, fr in az["fits"].items():
         kk = {"SMC": "smc", "LMC": "lmc", "LMC2": "lmctwo", "CCM89": "ccm"}[mname]
         add(f"azv_{kk}_rv", fr["rv_fit"], "{:.2f}", f"AzV 456 best-fit R(V), {mname}")
-        add(f"azv_{kk}_rv_err", fr["sig"], "{:.2f}", f"its error, {mname}")
+        add(f"azv_{kk}_rv_err", fr["sig"], "{:.3f}", f"its error, {mname}")
         add(f"azv_{kk}_chi", fr["chi2"], "{:.1f}", f"AzV 456 reduced chi2, {mname}")
     nc = [r for r in t7["noncal"] if r["name"] != "mr12-star09"]
     for mname in ("SMC", "LMC", "LMC2", "CCM89"):

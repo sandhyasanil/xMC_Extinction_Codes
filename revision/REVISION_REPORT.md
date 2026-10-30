@@ -727,7 +727,7 @@ four sightlines in Sandhya's bumps folder; the flat / unreliable split is UNVERI
 | mr12-star09 | steep (excluded, C1) | 2.92 ± 1.90 | CCM89 | SMC: 8.00 / 1011.1 LMC: 8.00 / 1153.1 LMC2: 8.00 / 1138.8 CCM89: 8.00 / 920.9 | LMC2 |
 
 **T7.2, AzV 456** (unbinned, Gate 1 data rules). G24 R(V) = 2.39 ± 0.10; G03 2.05 ± 0.17.
-- LMC2: R = 2.25 ± 0.00, χ² 5.1.
+- LMC2: R = 2.25 ± 0.003, χ² 5.1.
 - LMC: R = 2.84, χ² 14.8.
 - CCM: R = 2.48, χ² 16.7.
 - SMC: R = 3.02, χ² 30.0.
@@ -840,5 +840,27 @@ bootstrap quantity. §2.3 lists every draft number.
 ## 12. Consistency check (T8.6)
 
 - Manuscript checked: `/home/vikram/dust/revision_inputs/draft_20261030/mnras_template.tex`
-- Macros in numbers.tex: 274; used in the manuscript: 0
+- Macros in numbers.tex: 285; used in the manuscript: 0
 - Literal numbers outside tables and comments: 517 (listed in `out/t8_check.json` with line numbers)
+
+## 13. Part B: the manuscript edit package
+
+`revision/PAPER_EDITS.md` holds 54 edits in the TASK-03 FIND/REPLACE format. Every number in them is a
+`numbers.tex` macro, and the tables are `\input` from `tables/`. `python revision/t9_edits_check.py` applies all edits to a
+scratch copy of the draft (`paper_preview/`, git-ignored) and compiles it:
+- edits applied: 51 (the rest are FLAG notes); FIND problems: none;
+- undefined references: none; undefined citations: none;
+- LaTeX errors: ['LaTeX Error: Command \\idotsint already defined.', 'LaTeX Error: Command \\iiiint already defined.', 'LaTeX Error: Command \\iiint already defined.', 'LaTeX Error: Command \\iint already defined.']. The `\iint`-family errors are already in the 29 Oct draft (txfonts loaded with amsmath);
+- abstract: 240 words with the macros expanded (MNRAS limit 250); preview: 19 pages.
+
+Items left for the authors, marked FLAG or TODO in the edits:
+- the ApJ G03 Table 4;
+- the Brands et al. (2023) caveat;
+- the G24 x0 = 4.59 sentence;
+- G03's R(V) for AzV 456;
+- the residual feature at x ≈ 5.4 in Fig. 8;
+- funding;
+- the Zenodo DOI;
+- the bibliography entries;
+- the MNRAS keyword check;
+- stripping the `%% VK` / `%% SS` comments.

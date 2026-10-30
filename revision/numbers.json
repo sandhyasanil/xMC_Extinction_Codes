@@ -1,15 +1,15 @@
 {
  "provenance": {
-  "git_hash": "7b68db0a9556a1b2fe11454b4a1f0415a7a41c14",
+  "git_hash": "d4c6de1d2e2c9aa851bef91705229a0c51d13883",
   "git_dirty": true,
   "data_root": "repo",
-  "data_root_hash": "7b68db0a9556a1b2fe11454b4a1f0415a7a41c14",
+  "data_root_hash": "d4c6de1d2e2c9aa851bef91705229a0c51d13883",
   "python": "3.12.2",
   "numpy": "1.26.4",
   "scipy": "1.13.1",
   "astropy": "6.1.3",
   "dust_extinction": "1.7",
-  "time_utc": "2026-10-30T13:23:28Z"
+  "time_utc": "2026-10-30T13:37:36Z"
  },
  "numbers": {
   "t2_cut_kept_frac_max": {
@@ -882,8 +882,8 @@
    "stage": "t8"
   },
   "smc_a1": {
-   "value": 0.779820728116358,
-   "text": "0.7798",
+   "value": 0.77982,
+   "text": "0.77982",
    "desc": "SMC a1",
    "source": "",
    "draft": null,
@@ -893,8 +893,8 @@
    "stage": "t8"
   },
   "smc_b1": {
-   "value": -4.315892895670258,
-   "text": "-4.3159",
+   "value": -4.3158,
+   "text": "-4.3158",
    "desc": "SMC b1",
    "source": "",
    "draft": null,
@@ -904,8 +904,8 @@
    "stage": "t8"
   },
   "smc_a2": {
-   "value": -0.03433557595569625,
-   "text": "-0.0343",
+   "value": -0.034336,
+   "text": "-0.034336",
    "desc": "SMC a2",
    "source": "",
    "draft": null,
@@ -915,8 +915,8 @@
    "stage": "t8"
   },
   "smc_b2": {
-   "value": 2.371031676718904,
-   "text": "2.3710",
+   "value": 2.371,
+   "text": "2.371",
    "desc": "SMC b2",
    "source": "",
    "draft": null,
@@ -926,8 +926,8 @@
    "stage": "t8"
   },
   "smc_a3": {
-   "value": -0.007851477269651852,
-   "text": "-0.0079",
+   "value": -0.0078515,
+   "text": "-0.0078515",
    "desc": "SMC a3",
    "source": "",
    "draft": null,
@@ -937,8 +937,8 @@
    "stage": "t8"
   },
   "smc_b3": {
-   "value": 0.04520259647109437,
-   "text": "0.0452",
+   "value": 0.045203,
+   "text": "0.045203",
    "desc": "SMC b3",
    "source": "",
    "draft": null,
@@ -948,8 +948,8 @@
    "stage": "t8"
   },
   "smc_a4": {
-   "value": -0.09452048671834318,
-   "text": "-0.0945",
+   "value": -0.09452,
+   "text": "-0.09452",
    "desc": "SMC a4",
    "source": "",
    "draft": null,
@@ -959,8 +959,8 @@
    "stage": "t8"
   },
   "smc_b4": {
-   "value": 0.4694402887304717,
-   "text": "0.4694",
+   "value": 0.46944,
+   "text": "0.46944",
    "desc": "SMC b4",
    "source": "",
    "draft": null,
@@ -970,8 +970,8 @@
    "stage": "t8"
   },
   "smc_a5": {
-   "value": 1.4420511971530536e-05,
-   "text": "0.0000",
+   "value": 1.4421e-05,
+   "text": "1.4421e-05",
    "desc": "SMC a5",
    "source": "",
    "draft": null,
@@ -981,8 +981,8 @@
    "stage": "t8"
   },
   "smc_b5": {
-   "value": 4.408984013027018e-05,
-   "text": "0.0000",
+   "value": 4.409e-05,
+   "text": "4.409e-05",
    "desc": "SMC b5",
    "source": "",
    "draft": null,
@@ -992,8 +992,8 @@
    "stage": "t8"
   },
   "smc_gamma": {
-   "value": 0.08236142864396934,
-   "text": "0.0824",
+   "value": 0.082361,
+   "text": "0.082361",
    "desc": "SMC gamma",
    "source": "",
    "draft": null,
@@ -1410,7 +1410,7 @@
    "stage": "t8"
   },
   "lmc_a1": {
-   "value": 2.7467828697138863,
+   "value": 2.7468,
    "text": "2.7468",
    "desc": "LMC a1",
    "source": "",
@@ -1421,7 +1421,7 @@
    "stage": "t8"
   },
   "lmc_b1": {
-   "value": -7.874505674465318,
+   "value": -7.8745,
    "text": "-7.8745",
    "desc": "LMC b1",
    "source": "",
@@ -1432,8 +1432,8 @@
    "stage": "t8"
   },
   "lmc_a2": {
-   "value": -0.514955221856753,
-   "text": "-0.5150",
+   "value": -0.51496,
+   "text": "-0.51496",
    "desc": "LMC a2",
    "source": "",
    "draft": null,
@@ -1443,7 +1443,7 @@
    "stage": "t8"
   },
   "lmc_b2": {
-   "value": 2.8704934000163322,
+   "value": 2.8705,
    "text": "2.8705",
    "desc": "LMC b2",
    "source": "",
@@ -1454,8 +1454,8 @@
    "stage": "t8"
   },
   "lmc_a3": {
-   "value": -0.7958808924759924,
-   "text": "-0.7959",
+   "value": -0.79588,
+   "text": "-0.79588",
    "desc": "LMC a3",
    "source": "",
    "draft": null,
@@ -1465,7 +1465,7 @@
    "stage": "t8"
   },
   "lmc_b3": {
-   "value": 3.998316845410365,
+   "value": 3.9983,
    "text": "3.9983",
    "desc": "LMC b3",
    "source": "",
@@ -1476,8 +1476,8 @@
    "stage": "t8"
   },
   "lmc_a4": {
-   "value": 0.16752295914737791,
-   "text": "0.1675",
+   "value": 0.16752,
+   "text": "0.16752",
    "desc": "LMC a4",
    "source": "",
    "draft": null,
@@ -1487,8 +1487,8 @@
    "stage": "t8"
   },
   "lmc_b4": {
-   "value": 0.16752295914737791,
-   "text": "0.1675",
+   "value": 0.16752,
+   "text": "0.16752",
    "desc": "LMC b4",
    "source": "",
    "draft": null,
@@ -1498,8 +1498,8 @@
    "stage": "t8"
   },
   "lmc_a5": {
-   "value": -0.057523576218984684,
-   "text": "-0.0575",
+   "value": -0.057524,
+   "text": "-0.057524",
    "desc": "LMC a5",
    "source": "",
    "draft": null,
@@ -1509,8 +1509,8 @@
    "stage": "t8"
   },
   "lmc_b5": {
-   "value": -0.057523576218984684,
-   "text": "-0.0575",
+   "value": -0.057524,
+   "text": "-0.057524",
    "desc": "LMC b5",
    "source": "",
    "draft": null,
@@ -1520,8 +1520,8 @@
    "stage": "t8"
   },
   "lmc_gamma": {
-   "value": 0.37536018103324253,
-   "text": "0.3754",
+   "value": 0.37536,
+   "text": "0.37536",
    "desc": "LMC gamma",
    "source": "",
    "draft": null,
@@ -1949,8 +1949,8 @@
    "stage": "t8"
   },
   "lmctwo_a1": {
-   "value": 0.2730218809341681,
-   "text": "0.2730",
+   "value": 0.27302,
+   "text": "0.27302",
    "desc": "LMC2 a1",
    "source": "",
    "draft": null,
@@ -1960,7 +1960,7 @@
    "stage": "t8"
   },
   "lmctwo_b1": {
-   "value": 0.9200902453760123,
+   "value": 0.9201,
    "text": "0.9201",
    "desc": "LMC2 b1",
    "source": "",
@@ -1971,8 +1971,8 @@
    "stage": "t8"
   },
   "lmctwo_a2": {
-   "value": 0.09428678180297245,
-   "text": "0.0943",
+   "value": 0.094287,
+   "text": "0.094287",
    "desc": "LMC2 a2",
    "source": "",
    "draft": null,
@@ -1982,8 +1982,8 @@
    "stage": "t8"
   },
   "lmctwo_b2": {
-   "value": 0.8124435203747937,
-   "text": "0.8124",
+   "value": 0.81244,
+   "text": "0.81244",
    "desc": "LMC2 b2",
    "source": "",
    "draft": null,
@@ -1993,7 +1993,7 @@
    "stage": "t8"
   },
   "lmctwo_a3": {
-   "value": 0.14560337630364062,
+   "value": 0.1456,
    "text": "0.1456",
    "desc": "LMC2 a3",
    "source": "",
@@ -2004,8 +2004,8 @@
    "stage": "t8"
   },
   "lmctwo_b3": {
-   "value": -0.12546382715289717,
-   "text": "-0.1255",
+   "value": -0.12546,
+   "text": "-0.12546",
    "desc": "LMC2 b3",
    "source": "",
    "draft": null,
@@ -2015,8 +2015,8 @@
    "stage": "t8"
   },
   "lmctwo_a4": {
-   "value": 0.13231913921266092,
-   "text": "0.1323",
+   "value": 0.13232,
+   "text": "0.13232",
    "desc": "LMC2 a4",
    "source": "",
    "draft": null,
@@ -2026,8 +2026,8 @@
    "stage": "t8"
   },
   "lmctwo_b4": {
-   "value": 0.13231913921266092,
-   "text": "0.1323",
+   "value": 0.13232,
+   "text": "0.13232",
    "desc": "LMC2 b4",
    "source": "",
    "draft": null,
@@ -2037,8 +2037,8 @@
    "stage": "t8"
   },
   "lmctwo_a5": {
-   "value": -0.03742665853245136,
-   "text": "-0.0374",
+   "value": -0.037427,
+   "text": "-0.037427",
    "desc": "LMC2 a5",
    "source": "",
    "draft": null,
@@ -2048,8 +2048,8 @@
    "stage": "t8"
   },
   "lmctwo_b5": {
-   "value": -0.03742665853245136,
-   "text": "-0.0374",
+   "value": -0.037427,
+   "text": "-0.037427",
    "desc": "LMC2 b5",
    "source": "",
    "draft": null,
@@ -2059,8 +2059,8 @@
    "stage": "t8"
   },
   "lmctwo_gamma": {
-   "value": 0.1787436753612207,
-   "text": "0.1787",
+   "value": 0.17874,
+   "text": "0.17874",
    "desc": "LMC2 gamma",
    "source": "",
    "draft": null,
@@ -2480,6 +2480,292 @@
    "value": 7.771485317581344,
    "text": "8",
    "desc": "LMC2 bootstrap 16-84 half-width, max over x, at R = 3.41 (%)",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "smc_ccm_optnir_chi": {
+   "value": 1.030137111568008,
+   "text": "1.03",
+   "desc": "SMC: CCM optical-NIR reduced chi2 to the average (x <= 3.3, C2 points out, dof N-1)",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "smc_resid_med_min": {
+   "value": -0.12607443120868744,
+   "text": "-0.13",
+   "desc": "SMC median residual at R_phot, minimum over x",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "smc_resid_med_max": {
+   "value": 0.20022878100907482,
+   "text": "+0.20",
+   "desc": "SMC median residual at R_phot, maximum over x",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "lmc_ccm_optnir_chi": {
+   "value": 1.6194326265839365,
+   "text": "1.62",
+   "desc": "LMC: CCM optical-NIR reduced chi2 to the average (x <= 3.3, C2 points out, dof N-1)",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "lmc_ccm_optnir_chi_printed": {
+   "value": 8.00486616149273,
+   "text": "8.0",
+   "desc": "LMC: same with the C2 point as printed",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "lmc_resid_med_min": {
+   "value": -0.09963176336071866,
+   "text": "-0.10",
+   "desc": "LMC median residual at R_phot, minimum over x",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "lmc_resid_med_max": {
+   "value": 0.17336364569455442,
+   "text": "+0.17",
+   "desc": "LMC median residual at R_phot, maximum over x",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "lmctwo_ccm_optnir_chi": {
+   "value": 0.8864570799297942,
+   "text": "0.89",
+   "desc": "LMC2: CCM optical-NIR reduced chi2 to the average (x <= 3.3, C2 points out, dof N-1)",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "lmctwo_ccm_optnir_chi_printed": {
+   "value": 3.5899854528865367,
+   "text": "3.6",
+   "desc": "LMC2: same with the C2 point as printed",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "lmctwo_resid_med_min": {
+   "value": -0.037736024700675164,
+   "text": "-0.04",
+   "desc": "LMC2 median residual at R_phot, minimum over x",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "lmctwo_resid_med_max": {
+   "value": 0.20744191958868002,
+   "text": "+0.21",
+   "desc": "LMC2 median residual at R_phot, maximum over x",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "cont_tab_max": {
+   "value": 1.9467934811778775e-05,
+   "text": "2e-05",
+   "desc": "continuity at x = 3.3 with the tabulated (model-file) coefficients",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "smc_cubic_max": {
+   "value": 0.0003377063660915601,
+   "text": "3e-04",
+   "desc": "largest contribution of the SMC cubic far-UV terms to A/A(V)",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "lmc_rv_span_over_sig": {
+   "value": 3.8571428571428577,
+   "text": "3.9",
+   "desc": "LMC R(V) span of the sample in units of the median photometric error",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "smc_n_sightlines_gtwofour": {
+   "value": 32,
+   "text": "32",
+   "desc": "SMC sightlines in G24 (16 steep + 16 others)",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "smc_n_steep": {
+   "value": 16,
+   "text": "16",
+   "desc": "G24 steep SMC sightlines (before C1)",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "star_nine_rv": {
+   "value": 2.918237406,
+   "text": "2.92",
+   "desc": "MR12 Star 9 photometric R(V)",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "star_nine_rv_err": {
+   "value": 1.9015195,
+   "text": "1.90",
+   "desc": "its uncertainty",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "azvtwoonefour_rv_pub": {
+   "value": 2.591856967,
+   "text": "2.59",
+   "desc": "AzV 214 photometric R(V)",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "azvtwoonefour_rv_err": {
+   "value": 0.2475387,
+   "text": "0.25",
+   "desc": "its uncertainty",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "lmc_n_gzero": {
+   "value": 10,
+   "text": "10",
+   "desc": "G03 LMC average sample size",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "sk_twozerosix_offset": {
+   "value": 0.9855186030722806,
+   "text": "1.0",
+   "desc": "Sk -69 206: mean digitised minus G03 FM90 (A/AV, x > 3)",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "lmctwo_n_gzero": {
+   "value": 9,
+   "text": "9",
+   "desc": "G03 LMC2 sample size (incl. Sk -69 256)",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "seed_tie_pp": {
+   "value": 0.01,
+   "text": "0.01",
+   "desc": "P4 tie tolerance (percentage points)",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "rv_frac_err_min": {
+   "value": 3.614457831325301,
+   "text": "4",
+   "desc": "smallest sigma(R_phot)/R_phot over the calibrating sightlines (%)",
+   "source": "",
+   "draft": null,
+   "where": null,
+   "note": "",
+   "paper": true,
+   "stage": "t8"
+  },
+  "rv_frac_err_max": {
+   "value": 25.03268419934202,
+   "text": "25",
+   "desc": "largest sigma(R_phot)/R_phot (%)",
    "source": "",
    "draft": null,
    "where": null,
@@ -3710,7 +3996,7 @@
   },
   "azv_smc_rv_err": {
    "value": 0.003070447779700255,
-   "text": "0.00",
+   "text": "0.003",
    "desc": "its error, SMC",
    "source": "",
    "draft": null,
@@ -3743,7 +4029,7 @@
   },
   "azv_lmc_rv_err": {
    "value": 0.0019597387040908086,
-   "text": "0.00",
+   "text": "0.002",
    "desc": "its error, LMC",
    "source": "",
    "draft": null,
@@ -3776,7 +4062,7 @@
   },
   "azv_lmctwo_rv_err": {
    "value": 0.0026789990831923576,
-   "text": "0.00",
+   "text": "0.003",
    "desc": "its error, LMC2",
    "source": "",
    "draft": null,
@@ -3809,7 +4095,7 @@
   },
   "azv_ccm_rv_err": {
    "value": 0.0020982814035945536,
-   "text": "0.00",
+   "text": "0.002",
    "desc": "its error, CCM89",
    "source": "",
    "draft": null,
