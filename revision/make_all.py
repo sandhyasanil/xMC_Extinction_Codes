@@ -104,6 +104,9 @@ def main():
     ap.add_argument("--stage", choices=ORDER)
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--skip", nargs="*", default=[], choices=ORDER, help="stages to skip (reported as SKIPPED)")
+    ap.add_argument("--release", action="store_true",
+                    help="skip the stages that need the private inputs in ../revision_inputs (the T0-T2 baseline audit "
+                         "of the 29 Oct draft and the t9 edit check); their committed outputs in out/ are used")
     a = ap.parse_args()
     if a.list:
         for s in ORDER:
@@ -111,6 +114,8 @@ def main():
         return
     (REV / "logs").mkdir(exist_ok=True)
     todo = [a.stage] if a.stage else ORDER
+    if a.release:
+        a.skip = list(a.skip) + ["t0", "pipeline", "t2", "t1", "t1report", "t9"]
     status = {}
     for s in todo:
         desc, fn = STAGES[s]

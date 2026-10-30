@@ -7,6 +7,7 @@ data/ after this script:
   smc_external/<name>.csv     x, k, unc                    (the 16 non-calibrating G24 curves, NPTS = 0 dropped; T7)
   smc_external_rv.csv         sightline, rv_pub, rv_pub_err (G24 header RV, RV_UNC)
   lmc_average_g03.csv, lmc2_average_g03.csv  x, axav, err  (G03 arXiv A4; fixes the repo typo at 5.875, adds 8.375)
+  smc_npts0_counts.csv        sightline, n_rows, n_npts0   (C9 provenance)
 Run once, from revision/: python gate4_apply.py. It refuses to run if config already reads the data from data/."""
 from __future__ import annotations
 
@@ -50,8 +51,19 @@ def write_model(fam):
     return A, B, g
 
 
+def write_npts0_counts():
+    """Provenance of C9: rows per G24 curve and how many were NPTS = 0 (removed). Read by t8_numbers.py, so that a clean
+    clone does not need the G24 download."""
+    rows = []
+    for n in F.published_rv("SMC").sightline:
+        t, _ = g24(n, keep_flagged=True)
+        rows.append(dict(sightline=n, n_rows=len(t), n_npts0=int((t.npts <= 0).sum())))
+    pd.DataFrame(rows).to_csv(REPO / "data" / "smc_npts0_counts.csv", index=False)
+
+
 def write_data():
     out = REPO / "data"
+    write_npts0_counts()
     for s in F.sightlines("SMC", names=set(F.published_rv("SMC").sightline)):
         pd.DataFrame(dict(x=s["x"], axav=s["y"], err=s["e"], k=s["k"], unc=s["unc"], band=s["band"])).to_csv(
             out / "smc_sightlines" / f"{s['name']}.csv", index=False, float_format="%.17g")

@@ -1,16 +1,16 @@
 {
  "stage": "t8",
  "provenance": {
-  "git_hash": "d4c6de1d2e2c9aa851bef91705229a0c51d13883",
+  "git_hash": "6d4dd9edfa28fab225cb8bd981f228eb11397f35",
   "git_dirty": true,
   "data_root": "repo",
-  "data_root_hash": "d4c6de1d2e2c9aa851bef91705229a0c51d13883",
+  "data_root_hash": "6d4dd9edfa28fab225cb8bd981f228eb11397f35",
   "python": "3.12.2",
   "numpy": "1.26.4",
   "scipy": "1.13.1",
   "astropy": "6.1.3",
   "dust_extinction": "1.7",
-  "time_utc": "2026-10-30T13:37:13Z"
+  "time_utc": "2026-10-30T14:14:39Z"
  },
  "numbers": {
   "n_seeds": {

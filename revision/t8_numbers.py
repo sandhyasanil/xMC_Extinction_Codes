@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 
 import numpy as np
+import pandas as pd
 
 import fitlib as F
 from lib import CFG, OUT, Registry
@@ -56,10 +57,8 @@ def run():
     for fam in FAM:
         add(f"{FAM[fam]}_n_cal", len(F.sightlines(fam)), "{:d}", f"{fam} calibrating sightlines")
     add("smc_n_rv_gt_fourpteight", int(sum(s["rv_pub"] > 4.8 for s in S)), "{:d}", "SMC sightlines with R_phot > 4.8")
-    from data_io import g24
-    n0 = [int((g24(s["name"], keep_flagged=True)[0].npts <= 0).sum()) for s in S]
-    ntot = [len(g24(s["name"], keep_flagged=True)[0]) for s in S]
-    add("smc_npts_zero_pct", 100 * np.sum(n0) / np.sum(ntot), pc, "G24 NPTS = 0 rows dropped (% of points)")
+    cnt = pd.read_csv(F.DATA / "smc_npts0_counts.csv").set_index("sightline").loc[[s["name"] for s in S]]
+    add("smc_npts_zero_pct", 100 * cnt.n_npts0.sum() / cnt.n_rows.sum(), pc, "G24 NPTS = 0 rows dropped (% of points)")
     if t2:
         d8 = t2["T2.8"]
         for fam in ("LMC", "LMC2"):
