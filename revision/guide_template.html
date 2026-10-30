@@ -140,8 +140,7 @@ footer { max-width: 1120px; margin: 4rem auto 0; padding-top: 1rem; border-top: 
 <h2>What is in the zip</h2>
 <div class="tablewrap"><table class="items">
 <tr><th>Item</th><th>What it is</th></tr>
-<tr><td><code>xMC_Extinction/</code></td><td>Your repository on branch <code>revision</code>: your <code>main</code> at <code>a5a8671</code> plus the revision commits. It has the new model files, the regenerated <code>data/</code>, all revision code and results in <code>revision/</code>, and the logs in <code>docs/</code>.</td></tr>
-<tr><td><code>xMC_Extinction_revision.bundle</code></td><td>The same commits as a git bundle. You can merge them into your GitHub repository yourself (<a href="#ownership">Taking it over</a>); nobody needs to push to your repo.</td></tr>
+<tr><td><code>xMC_Extinction/</code></td><td>Your repository as a git clone on branch <code>revision</code>: your <code>main</code> at <code>a5a8671</code> plus the revision commits. It has the new model files, the regenerated <code>data/</code>, all revision code and results in <code>revision/</code>, and the logs in <code>docs/</code>. Its <code>origin</code> points to your GitHub repository, so you can push from it yourself (<a href="#ownership">Taking it over</a>).</td></tr>
 <tr><td><code>GUIDE_FOR_SANDHYA.html</code></td><td>This page. A copy is also in <code>xMC_Extinction/revision/</code>.</td></tr>
 <tr><td><code>background/</code></td><td>The revision plan (<code>xMC_Extinction_revision_plan.md</code>: tasks T0–T9, the Part B text suggestions, the Part C decisions) and the task prompt (<code>task-04-revision.md</code>: the settings P1–P9 fixed before any fit, the gates and stop conditions).</td></tr>
 </table></div>
@@ -484,12 +483,14 @@ EOF</pre></div>
 <h2>Taking it over</h2>
 <ol class="steps">
 <li><p><b>Read <code>docs/DECISIONS.md</code></b> and tell Vikram where you disagree. These are joint decisions, and changing one is cheap (<a href="#change">see above</a>).</p></li>
-<li><p><b>Merge the work into your GitHub repository.</b> The bundle contains branch <code>revision</code> on top of your <code>a5a8671</code>:</p>
-<div class="codeblock"><pre>cd path/to/your/xMC_Extinction          # your clone of github.com/sandhyasanil/xMC_Extinction
-git bundle verify path/to/xMC_Extinction_revision.bundle
-git fetch path/to/xMC_Extinction_revision.bundle revision:revision
-git checkout revision
+<li><p><b>Put the work on your GitHub.</b> The clone in the zip has branch <code>revision</code> on top of your <code>a5a8671</code>, and its <code>origin</code> is your repository. Either push from it directly:</p>
+<div class="codeblock"><pre>cd xMC_Extinction
+git remote -v                            # origin = github.com/sandhyasanil/xMC_Extinction
 git push -u origin revision              # then open a pull request revision -&gt; main on GitHub</pre></div>
+<p>or bring the branch into the clone you already work in:</p>
+<div class="codeblock"><pre>cd path/to/your/xMC_Extinction
+git fetch path/to/zip/xMC_Extinction revision:revision
+git checkout revision</pre></div>
 <p>Merging the pull request is your call. If your <code>main</code> has moved since <code>a5a8671</code>, merge or rebase as usual.</p></li>
 <li><p><b>Reproduce</b> (<a href="#run">15 minutes</a>) and work through the <a href="#exercises">exercises</a>.</p></li>
 <li><p><b>Apply the paper edits</b> and rewrite the prose in your words.</p></li>
