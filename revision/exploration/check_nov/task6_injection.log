@@ -1,0 +1,11 @@
+exploration_injection/SMC_step1_seed2.json: obj=1.9721 chi2=1.9721 nit=181 ok=True bound=[] t=18s
+exploration_injection/SMC_step1_seed5.json: obj=1.9717 chi2=1.9717 nit=211 ok=True bound=[] t=21s
+exploration_injection/SMC_step1_seed4.json: obj=1.972 chi2=1.9720 nit=236 ok=True bound=[] t=23s
+exploration_injection/SMC_step1_seed3.json: obj=1.9715 chi2=1.9715 nit=242 ok=True bound=[] t=24s
+exploration_injection/SMC_step1_seed1.json: obj=1.972 chi2=1.9720 nit=249 ok=True bound=[] t=24s
+exploration_injection/SMC_step2_seed1.json: obj=0.060031 chi2=2.0680 nit=405 ok=True bound=[] t=71s
+exploration_injection/SMC_step2_seed5.json: obj=0.105 chi2=2.0681 nit=450 ok=True bound=[] t=77s
+exploration_injection/SMC_step2_seed3.json: obj=0.060014 chi2=2.0684 nit=448 ok=True bound=[] t=80s
+exploration_injection/SMC_step2_seed2.json: obj=0.060019 chi2=2.0643 nit=482 ok=True bound=[] t=83s
+exploration_injection/SMC_step2_seed4.json: obj=0.060003 chi2=2.0656 nit=489 ok=True bound=[] t=86s
+{"adopted_seed": 1, "dR": 6.003083512641549, "dR_k": 38.74758377615112, "seed_range_dR": [6.000328886617856, 10.500205961643916], "flags": [], "null_synth": [11.864089766233876, 18.83534378385866], "real": [3.722252738675391, 23.230392166161074], "amp": [0.9786965168836211, 0.15299315117062814], "corr_A_R": -0.10051433784683829, "n_cut": 1}

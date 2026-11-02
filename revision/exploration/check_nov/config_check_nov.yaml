@@ -1,0 +1,23 @@
+# check_nov (2026-11-02): settings for the verification-and-exploration scripts in this folder.
+# Exploration only: nothing here changes revision/config.yaml, numbers.*, tables/ or runs/main/.
+# Fixed before any of these scripts was run.
+
+fm07:
+  x_center: 4.167            # 2400 A, = config t6_ccm.regression_x (the Fig. 3 wavelength)
+  half_width: 0.05           # micron^-1; the Fig. 3 window (t8_figures.fig3): mean of k over |x - 4.167| <= 0.05,
+                             # inverse-variance (1/UNC^2) for the SMC, plain mean for LMC/LMC2 (digitised, no errors)
+  perm_rep_for_panels: 0     # the first perm-stage replicate (file *_perm_seed1_rep000.json; every perm run uses DE seed 1)
+
+azv456:
+  name: azv456
+  uv: [3.3, 8.0]             # 3.3 < x <= 8 (C11), as Table 4
+  full: [0.0, 8.0]           # every point with x <= 8: G24 BANDEXT K, H, J, V, B, U + UV
+  drop_nonpositive_unc: true # as t7_external.fit_k
+
+injection:                   # task 6 (optional): zero-information injection test
+  variant: exploration_injection   # in-memory variant; runs land in revision/runs/exploration_injection/SMC/ (as asked)
+  family: SMC
+  rng_seed: 20261102         # amplitudes, noise and the R_phot assignment (one generator, fixed order of draws)
+  amplitude_draw: normal     # A_i ~ N(mean, sd) of the 15 real UV amplitudes (weighted LS amplitude of k_j on <k>)
+  x_range: [3.3, 8.0]        # synthetic points on each real sightline's own UV grid, 3.3 < x <= 8
+  procs: 10

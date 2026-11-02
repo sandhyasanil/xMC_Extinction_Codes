@@ -1,0 +1,9 @@
+SMC n=15 <k>=4.291 r: a_true=+0.806 a_perm=+0.832 b_repair=+0.168 c_true=+0.262 c_perm=+0.001 | FVE: a_true=+0.643 a_perm=+0.687 b_repair=-0.475
+    200 perms: r_a median +0.820 (16-84 +0.762..+0.914); frac r_a >= true 0.600; r_b median -0.019; r_c median +0.081; FVE_a median +0.669
+    points in window: {'2dfs0413': 13, '2dfs0626': 13, '2dfs0662': 13, '2dfs0699': 13, '2dfs3014': 13, '2dfs3171': 13, 'azv18': 11, 'azv214': 11, 'azv218': 13, 'azv23': 13, 'azv398': 11, 'bbb-smc280': 11, 'smc5-000398': 13, 'smc5-003739': 13, 'smc5-079264': 13}
+LMC n=9 <k>=4.989 r: a_true=+0.461 a_perm=+0.503 b_repair=+0.133 c_true=+0.063 c_perm=-0.028 | FVE: a_true=+0.212 a_perm=+0.249 b_repair=-0.083
+    200 perms: r_a median +0.475 (16-84 +0.226..+0.702); frac r_a >= true 0.515; r_b median +0.049; r_c median -0.032; FVE_a median +0.225
+    points in window: {'Sk 66 19': 2, 'Sk 66 88': 3, 'Sk 67 2': 2, 'Sk 68 23': 2, 'Sk 68 26': 3, 'Sk 68 129': 2, 'Sk 69 108': 2, 'Sk 69 210': 2, 'Sk 69 213': 1}
+LMC2 n=8 <k>=4.436 r: a_true=+0.836 a_perm=+0.898 b_repair=+0.261 c_true=+0.055 c_perm=+0.118 | FVE: a_true=+0.654 a_perm=+0.804 b_repair=-0.549
+    200 perms: r_a median +0.885 (16-84 +0.820..+0.939); frac r_a >= true 0.755; r_b median -0.132; r_c median +0.090; FVE_a median +0.780
+    points in window: {'Sk 68 140': 2, 'Sk 68 155': 3, 'Sk 69 228': 2, 'Sk 69 265': 2, 'Sk 69 270': 2, 'Sk 69 279': 2, 'Sk 69 280': 2, 'Sk 70 116': 2}

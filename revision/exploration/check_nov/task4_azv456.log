@@ -1,0 +1,21 @@
+Table 4 space reproduced to 0.0e+00; points cut by 30 %: 1
+== table4_space: ranking ['LMC2', 'LMC', 'CCM89', 'SMC']
+   SMC    R 3.024 chi2_red 29.97 hit False sig 0.0031
+   LMC    R 2.841 chi2_red 14.79 hit False sig 0.0020
+   LMC2   R 2.250 chi2_red 5.09 hit False sig 0.0027
+   CCM89  R 2.483 chi2_red 16.66 hit False sig 0.0021
+== k_uv: ranking ['LMC2', 'LMC', 'CCM89', 'SMC']
+   SMC    R 5.488 chi2_red 55.55 hit False sig 0.0139 sig_scaled 0.103 worst x 7.099 (1 %) opt/NIR n 0 chi2 share 0.0 %
+   LMC    R 3.435 chi2_red 10.57 hit False sig 0.0037 sig_scaled 0.012 worst x 4.537 (1 %) opt/NIR n 0 chi2 share 0.0 %
+   LMC2   R 2.871 chi2_red 7.78 hit False sig 0.0239 sig_scaled 0.067 worst x 4.662 (1 %) opt/NIR n 0 chi2 share 0.0 %
+   CCM89  R 2.598 chi2_red 18.27 hit False sig 0.0065 sig_scaled 0.028 worst x 4.537 (2 %) opt/NIR n 0 chi2 share 0.0 %
+== k_full: ranking ['LMC2', 'LMC', 'CCM89', 'SMC']
+   SMC    R 5.385 chi2_red 57.48 hit False sig 0.0136 sig_scaled 0.103 worst x 0.617 (1 %) opt/NIR n 6 chi2 share 4.0 %
+   LMC    R 3.432 chi2_red 10.90 hit False sig 0.0037 sig_scaled 0.012 worst x 4.537 (1 %) opt/NIR n 6 chi2 share 3.8 %
+   LMC2   R 2.833 chi2_red 7.94 hit False sig 0.0228 sig_scaled 0.064 worst x 1.835 (2 %) opt/NIR n 6 chi2 share 2.8 %
+   CCM89  R 2.598 chi2_red 18.31 hit False sig 0.0065 sig_scaled 0.028 worst x 4.537 (2 %) opt/NIR n 6 chi2 share 1.1 %
+== k_optnir_only_extra: ranking ['CCM89', 'SMC', 'LMC', 'LMC2']
+   SMC    R 2.480 chi2_red 27.89 hit False sig 0.0735 sig_scaled 0.388 worst x 1.835 (97 %) opt/NIR n 6 chi2 share 100.0 %
+   LMC    R 2.480 chi2_red 27.89 hit False sig 0.0735 sig_scaled 0.388 worst x 1.835 (97 %) opt/NIR n 6 chi2 share 100.0 %
+   LMC2   R 2.480 chi2_red 27.89 hit False sig 0.0735 sig_scaled 0.388 worst x 1.835 (97 %) opt/NIR n 6 chi2 share 100.0 %
+   CCM89  R 2.480 chi2_red 27.89 hit False sig 0.0735 sig_scaled 0.388 worst x 1.835 (97 %) opt/NIR n 6 chi2 share 100.0 %
