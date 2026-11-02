@@ -1,15 +1,15 @@
 {
  "provenance": {
-  "git_hash": "7b68db0a9556a1b2fe11454b4a1f0415a7a41c14",
+  "git_hash": "ad14789bc2f54fedb89e7b61f5be5a0dd2193d82",
   "git_dirty": true,
   "data_root": "repo",
-  "data_root_hash": "7b68db0a9556a1b2fe11454b4a1f0415a7a41c14",
+  "data_root_hash": "ad14789bc2f54fedb89e7b61f5be5a0dd2193d82",
   "python": "3.12.2",
   "numpy": "1.26.4",
   "scipy": "1.13.1",
   "astropy": "6.1.3",
   "dust_extinction": "1.7",
-  "time_utc": "2026-10-30T13:22:51Z"
+  "time_utc": "2026-11-02T18:38:25Z"
  },
  "families": {
   "SMC": {

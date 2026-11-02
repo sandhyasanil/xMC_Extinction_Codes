@@ -71,7 +71,7 @@ family  n  median_chi2_fixed  median_chi2_fitted  median_chi2_mw_fixed  median_c
   LMC2  8                NaN                 NaN                   NaN                    NaN             0.355              0.188                0.481                 0.340
 
 wrote /home/vikram/dust/xMC_revision/revision/.baseline_worktree/figures/fixed_rv_chi2.png
-[fixed_rv finished in 1.6 s]
+[fixed_rv finished in 1.3 s]
 
 ========================================================================
 STAGE: recovery -- Where does the R(V) signal come from: full vs UV-only vs optical-only.
@@ -118,7 +118,7 @@ family  n  median_abs_d_all  n_within10_d_all  median_abs_d_uv  n_within10_d_uv 
   LMC2  8             10.28                 4            10.28                4              6.00                 6               10.74                   4               -8.28
 
 wrote /home/vikram/dust/xMC_revision/revision/.baseline_worktree/figures/rv_recovery.pdf
-[recovery finished in 1.6 s]
+[recovery finished in 1.5 s]
 
 ========================================================================
 STAGE: residuals -- Residual of each sightline from the model, as a function of wavelength.
@@ -137,7 +137,7 @@ scatter (84th-16th percentile) at selected wavenumbers:
 STAGE: curves -- Figure of the three prescriptions with their average-curve data.
 ========================================================================
 wrote /home/vikram/dust/xMC_revision/revision/.baseline_worktree/figures/average_curves.png
-[curves finished in 0.8 s]
+[curves finished in 0.7 s]
 
 ========================================================================
 STAGE: tables -- Write every table as CSV and LaTeX.

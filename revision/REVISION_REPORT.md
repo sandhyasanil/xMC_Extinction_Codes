@@ -11,7 +11,7 @@ Notation: ΔR = median over sightlines of |R_fit − R_phot|/R_phot (%). "Draft 
 
 ## 1. Environment and settings
 
-- Code: `xMC_revision` branch `revision`, from Sandhya's main `7b68db0a9556a1b2fe11454b4a1f0415a7a41c14`
+- Code: `xMC_revision` branch `revision`, from Sandhya's main `ad14789bc2f54fedb89e7b61f5be5a0dd2193d82`
   (working tree dirty: True).
 - Python 3.12.2, numpy 1.26.4, scipy 1.13.1,
   astropy 6.1.3, dust_extinction 1.7.
@@ -645,6 +645,23 @@ R(V) bound hits, k-space UV: SMC ['azv218']; LMC none; LMC2 none.
 
 Null in k-space: the median R_phot of the other sightlines (1 + k̄/R carries no R(V) in k-space; DECISIONS 2026-10-30).
 Permutation: R_phot shuffled, A/A(V) re-derived, step 2 rerun (200 per family); p = (1 + #{ΔR_perm ≤ ΔR}) / (N + 1).
+Counts behind p (n = permutations at or below the real ΔR, A/A(V) / k; N): SMC 26 / 29 of
+200; LMC 87 / 95 of 200; LMC2 47 /
+109 of 200.
+
+**C13, zero-information injection (SMC; DECISIONS 2026-11-02).** 100 synthetic sets (generator seeds
+[1, 100]): k_i = A_i⟨k⟩ + noise, real R_phot assigned at random; step 2 with DE seeds 1–5 and P4,
+step 1 reused from main. Records: `runs/injection/SMC/`; summary `out/t5_injection.json`.
+- ΔR over the sets, median [16–84]: A/A(V) 6.9 [4.6, 10.0] %; k 32.9
+  [21.3, 48.9] %. Real SMC: 3.7 / 23.2 %.
+- Sets with ΔR(A/A(V)) at or below the real value: 7 (0.07); in k:
+  0.22.
+- Flags: sets with any flag 4; not converged 0; coefficient at a bound
+  1; R(V) bound hit in A/A(V) 3, in k 41; generator
+  failures 0; md5 mismatches 0.
+- Sensitivity, unflagged sets only (report only): 58 sets, median ΔR
+  0.0700 (A/A(V), fraction), fraction at or below the real value
+  0.12.
 
 ## 7. T6: leave-one-out, and the CCM two-step regression (SMC)
 
@@ -700,6 +717,13 @@ The Fig. 4 caption contradiction: the draft calls the CCM-method curve "almost e
 The SMC average's UV errors are 0.009–0.036 in A/A(V), so residuals that look small on the
 plot reach 13σ (median 6σ; Fig. 4, lower panels).
 
+**C14, Fig. 3 reference line** (DECISIONS 2026-11-02). A/A(V) = 1 + ⟨k⟩/R with ⟨k⟩ the mean window k(2400 Å) of the
+calibrating sightlines: ⟨k⟩ = 4.29 / 4.99 / 4.44 (SMC / LMC / LMC2). Variance
+of the Fig. 3 points explained by this fixed line: 64 / 21 / 65 %.
+
+**Scatter growth** (Summary (v)): half 16–84 width at x = 8 over x = 4: SMC 3.2, LMC 5.5,
+LMC2 2.3.
+
 ## 8. T7: external and failure-mode checks
 
 **T7.1.** The 16 G24 SMC curves not in the calibration set, plus Star 9. k-space fits, UV, weights 1/UNC². Entries are
@@ -726,11 +750,22 @@ four sightlines in Sandhya's bumps folder; the flat / unreliable split is UNVERI
 | smc5-082923 | flat/unreliable (UNVERIFIED) | -0.49 ± -0.40 | LMC2 | SMC: 6.41 / 0.8 LMC: 3.98 / 0.9 LMC2: 1.01 / 0.4 CCM89: 3.51 / 2.0 | n/a: R_G24 = -0.49 outside [1, 8] |
 | mr12-star09 | steep (excluded, C1) | 2.92 ± 1.90 | CCM89 | SMC: 8.00 / 1011.1 LMC: 8.00 / 1153.1 LMC2: 8.00 / 1138.8 CCM89: 8.00 / 920.9 | LMC2 |
 
-**T7.2, AzV 456** (unbinned, Gate 1 data rules). G24 R(V) = 2.39 ± 0.10; G03 2.05 ± 0.17.
-- LMC2: R = 2.25 ± 0.003, χ² 5.1.
-- LMC: R = 2.84, χ² 14.8.
-- CCM: R = 2.48, χ² 16.7.
-- SMC: R = 3.02, χ² 30.0.
+**T7.2, AzV 456 (C12, DECISIONS 2026-11-02; Table 4, Fig. 8).** k-space, weights 1/UNC², no 30 % cut. G24 R(V) =
+2.39 ± 0.10; G03 2.05 ± 0.17 (UNVERIFIED). (a) R(V) known: χ²_ν of the UV at R_G24
+(732 points, dof N). (b) R(V) unknown, UV: R ± σ [σ√χ²_ν], χ²_ν (dof N − 1). (c) as (b), full curve
+(738 points).
+
+| curve | (a) χ²_ν | (b) R | (b) χ²_ν | (b) R/R_G24 − 1 | (c) R | (c) χ²_ν |
+|---|---|---|---|---|---|---|
+| LMC2 | 8.3 | 2.871 ± 0.024 [0.067] | 7.8 | +20 % | 2.833 ± 0.023 [0.064] | 7.9 |
+| LMC | 118.1 | 3.435 ± 0.004 [0.012] | 10.6 | +44 % | 3.432 ± 0.004 [0.012] | 10.9 |
+| CCM | 19.7 | 2.598 ± 0.007 [0.028] | 18.3 | +9 % | 2.598 ± 0.007 [0.028] | 18.3 |
+| SMC | 123.8 | 5.488 ± 0.014 [0.103] | 55.5 | +130 % | 5.385 ± 0.014 [0.103] | 57.5 |
+
+- Ranking by χ²_ν: (a) LMC2, CCM, LMC, SMC; (b) LMC2, LMC, CCM, SMC; (c) LMC2, LMC, CCM, SMC. Same ranking (a) and (b):
+  no; same best curve: yes.
+- Superseded (A/A(V) built with R_G24, R refitted; report only, no macro): LMC2 R = 2.25, χ² 5.1;
+  LMC 2.84, 14.8; CCM 2.48, 16.7; SMC 3.02, 30.0.
 
 **T7.3, known failures.**
 - AzV 214: χ² at R_phot 81.6, R_fit 3.97, residual slope -0.164 per µm⁻¹.
@@ -815,6 +850,11 @@ bootstrap quantity. §2.3 lists every draft number.
 - C11: x ≤ 8.
 - C8: email drafted (`C8_email_draft.md`), not sent.
 
+**Made on 2 Nov** (Vikram; branch `check-nov`; `docs/DECISIONS.md`):
+- C12: the AzV 456 example without R_phot in the data: (a) R(V) known, (b) R(V) unknown in k-space (UV), (c) full curve (§8).
+- C13: zero-information injection distribution, 100 sets, for one or two sentences in Appendix A (§6).
+- C14: Fig. 3 reference line 1 + ⟨k⟩/R and its variance explained (§7).
+
 **Needed now (Gate 3 and the LMC stop):**
 
 | # | Decision | Numbers |
@@ -840,7 +880,7 @@ bootstrap quantity. §2.3 lists every draft number.
 ## 12. Consistency check (T8.6)
 
 - Manuscript checked: `/home/vikram/dust/revision_inputs/draft_20261030/mnras_template.tex`
-- Macros in numbers.tex: 285; used in the manuscript: 0
+- Macros in numbers.tex: 357; used in the manuscript: 0
 - Literal numbers outside tables and comments: 517 (listed in `out/t8_check.json` with line numbers)
 
 ## 13. Part B: the manuscript edit package
