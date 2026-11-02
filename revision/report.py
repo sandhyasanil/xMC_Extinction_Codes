@@ -16,7 +16,7 @@ from lib import CFG, OUT, REV
 
 SRC = {"t0": "t0_inventory.json", "t1": "t1_values.json", "t1r": "t1_report.json", "t2": "t2_audit.json",
        "t3": "t3_summary.json", "t4": "t4_kspace.json", "t5": "t5_null.json", "t6": "t6_ccm.json", "t7": "t7_external.json",
-       "t8c": "t8_check.json", "t9e": "t9_edits_check.json"}
+       "t8c": "t8_check.json", "t9e": "t9_edits_check.json", "t5i": "t5_injection.json"}
 
 
 def load():
@@ -76,7 +76,7 @@ def render(text, data):
         try:
             return fmt(get(data, path.strip()), spec.strip())
         except (KeyError, StopIteration):
-            if path.strip().startswith("nt."):
+            if path.strip().startswith(("nt.", "t5i.")):
                 return "**pending**"          # registry value not yet computed (e.g. bootstrap still running)
             raise
     return re.sub(r"\{\{(.+?)\}\}", sub, text)

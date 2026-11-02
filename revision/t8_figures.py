@@ -82,15 +82,12 @@ def fig2():
 def fig3():
     t6 = load("t6_ccm.json")["families"]
     xr = CFG["t6_ccm"]["regression_x"]
+    st = CFG["c14_fig3_ref"]["style"]
     fig, axs = plt.subplots(1, 3, figsize=(W2, 0.36 * W2), sharey=True)
     for ax, fam in zip(axs, FAMS):
-        S = F.sightlines(fam)
-        u, y = [], []
-        for s in S:
-            m = np.abs(s["x"] - xr) <= 0.05
-            if m.any():
-                u.append(1 / s["rv_pub"])
-                y.append(s["y"][m].mean() if s["e"] is None else np.average(s["y"][m], weights=1 / s["e"][m] ** 2))
+        ref = t6[fam]["fig3_reference"]          # window means (C14 settings = the former Fig. 3 window)
+        u = [1 / r["rv_pub"] for r in ref["points"]]
+        y = [r["y"] for r in ref["points"]]
         ax.plot(u, y, MRK[fam], color=COL[fam], ms=4, label="sightlines")
         lo, hi = CFG["families"][fam]["rv_range"]
         uu = np.linspace(1 / 8, 1 / 1.5, 50)
@@ -101,6 +98,7 @@ def fig3():
         reg = np.array(t6[fam]["regression"])
         i = np.argmin(np.abs(reg[:, 0] - xr))
         ax.plot(uu, reg[i, 1] + reg[i, 2] * uu, color=COL[fam], ls="--", lw=0.8, label="per-$x$ regression")
+        ax.plot(uu, 1 + ref["kbar"] * uu, color=st["color"], ls=st["ls"], lw=st["lw"], label=st["label"])   # C14
         ax.set_title(fam, fontsize=8)
         ax.set_xlabel(r"$1/R(V)$")
     axs[0].set_ylabel(r"$A(2400\,\mathrm{\AA})/A(V)$")
@@ -211,25 +209,30 @@ def fig7():
 
 # ---------------------------------------------------------------- Fig 8: AzV 456 worked example
 def fig8():
-    t7 = load("t7_external.json")["azv456"]
-    b = t7["binned"]
-    xb, yb, eb = map(np.array, (b["x"], b["y"], b["e"]))
+    """C12: AzV 456 in E(x-V)/E(B-V) with the (b) best-fit curves (k = R (a - 1) + b, UV fit), residuals in the same units."""
+    c = load("t7_external.json")["azv456_c12"]
+    b = c["binned_k"]
+    xb, kb, eb = map(np.array, (b["x"], b["y"], b["e"]))
     fig, axs = plt.subplots(2, 1, figsize=(W1, 1.05 * W1), sharex=True, gridspec_kw=dict(height_ratios=[2.2, 1]))
     x = np.linspace(3.3, 8.7, 400)
     sty = {"SMC": ("-.", COL["SMC"]), "LMC": ("--", COL["LMC"]), "LMC2": ("-", COL["LMC2"]), "CCM89": (":", "#7d3c98")}
+    from t7_external import ccm_ab
+
+    def kmod(name, xx, R):
+        aa, bb = ccm_ab(xx) if name == "CCM89" else F.ab_full(xx, P(name), name)
+        return R * (aa - 1) + bb
+
     m = xb > 3.3
-    axs[0].errorbar(xb[m], yb[m], yerr=eb[m], fmt="o", ms=1.8, color="0.55", elinewidth=0.3)
-    for name, fr in t7["fits"].items():
-        R = fr["rv_fit"]
-        y = ccm89(x, R) if name == "CCM89" else curve(name, x, R)
+    axs[0].errorbar(xb[m], kb[m], yerr=eb[m], fmt="o", ms=1.8, color="0.55", elinewidth=0.3)
+    for name in sorted(c["fits"], key=lambda q: c["fits"][q]["uv"]["chi2"]):
+        R = c["fits"][name]["uv"]["rv_fit"]
         lab = ("Milky Way (CCM)" if name == "CCM89" else name) + f", $R(V)={R:.2f}$"
-        axs[0].plot(x, y, ls=sty[name][0], color=sty[name][1], label=lab)
-        yb_m = ccm89(xb[m], R) if name == "CCM89" else curve(name, xb[m], R)
-        axs[1].plot(xb[m], yb[m] - yb_m, ls=sty[name][0], color=sty[name][1], lw=0.8)
+        axs[0].plot(x, kmod(name, x, R), ls=sty[name][0], color=sty[name][1], label=lab)
+        axs[1].plot(xb[m], kb[m] - kmod(name, xb[m], R), ls=sty[name][0], color=sty[name][1], lw=0.8)
     for ax in axs:
         shade_beyond(ax)
     axs[1].axhline(0, color="k", lw=0.5)
-    axs[0].set_ylabel(YL)
+    axs[0].set_ylabel(r"$E(x-V)/E(B-V)$")
     axs[1].set_ylabel("residual")
     axs[1].set_xlabel(XL)
     axs[1].set_xlim(3.3, 8.7)

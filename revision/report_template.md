@@ -325,6 +325,23 @@ R(V) bound hits, k-space UV: SMC {{t4.families.SMC.summary.k_uv.hits}}; LMC {{t4
 
 Null in k-space: the median R_phot of the other sightlines (1 + k̄/R carries no R(V) in k-space; DECISIONS 2026-10-30).
 Permutation: R_phot shuffled, A/A(V) re-derived, step 2 rerun ({{nt.n_perm}} per family); p = (1 + #{ΔR_perm ≤ ΔR}) / (N + 1).
+Counts behind p (n = permutations at or below the real ΔR, A/A(V) / k; N): SMC {{nt.smc_perm_n_le}} / {{nt.smc_perm_n_le_k}} of
+{{nt.smc_perm_n}}; LMC {{nt.lmc_perm_n_le}} / {{nt.lmc_perm_n_le_k}} of {{nt.lmc_perm_n}}; LMC2 {{nt.lmctwo_perm_n_le}} /
+{{nt.lmctwo_perm_n_le_k}} of {{nt.lmctwo_perm_n}}.
+
+**C13, zero-information injection (SMC; DECISIONS 2026-11-02).** {{nt.inj_n_sets}} synthetic sets (generator seeds
+{{t5i.settings.generator_seeds}}): k_i = A_i⟨k⟩ + noise, real R_phot assigned at random; step 2 with DE seeds 1–5 and P4,
+step 1 reused from main. Records: `runs/injection/SMC/`; summary `out/t5_injection.json`.
+- ΔR over the sets, median [16–84]: A/A(V) {{nt.inj_dR_med}} [{{nt.inj_dR_lo}}, {{nt.inj_dR_hi}}] %; k {{nt.inj_dR_k_med}}
+  [{{nt.inj_dR_k_lo}}, {{nt.inj_dR_k_hi}}] %. Real SMC: {{nt.smc_dR}} / {{nt.smc_dR_k}} %.
+- Sets with ΔR(A/A(V)) at or below the real value: {{nt.inj_n_le_real}} ({{nt.inj_frac_le_real}}); in k:
+  {{nt.inj_frac_le_real_k}}.
+- Flags: sets with any flag {{nt.inj_n_sets_flagged}}; not converged {{nt.inj_n_not_converged}}; coefficient at a bound
+  {{nt.inj_n_coef_at_bound}}; R(V) bound hit in A/A(V) {{nt.inj_n_rv_hit_axav}}, in k {{nt.inj_n_rv_hit_k}}; generator
+  failures {{nt.inj_n_failed}}; md5 mismatches {{t5i.n_md5_mismatch}}.
+- Sensitivity, unflagged sets only (report only): {{t5i.sensitivity_unflagged.n}} sets, median ΔR
+  {{t5i.sensitivity_unflagged.dR.median|.4f}} (A/A(V), fraction), fraction at or below the real value
+  {{t5i.sensitivity_unflagged.frac_le_real|.2f}}.
 
 ## 7. T6: leave-one-out, and the CCM two-step regression (SMC)
 
@@ -349,6 +366,13 @@ The Fig. 4 caption contradiction: the draft calls the CCM-method curve "almost e
 The SMC average's UV errors are {{nt.smc_avg_err_min}}–{{nt.smc_avg_err_max}} in A/A(V), so residuals that look small on the
 plot reach {{nt.smc_ccmreg_sig_max}}σ (median {{nt.smc_ccmreg_sig_med}}σ; Fig. 4, lower panels).
 
+**C14, Fig. 3 reference line** (DECISIONS 2026-11-02). A/A(V) = 1 + ⟨k⟩/R with ⟨k⟩ the mean window k(2400 Å) of the
+calibrating sightlines: ⟨k⟩ = {{nt.smc_fig3_kbar}} / {{nt.lmc_fig3_kbar}} / {{nt.lmctwo_fig3_kbar}} (SMC / LMC / LMC2). Variance
+of the Fig. 3 points explained by this fixed line: {{nt.smc_fig3_fve_pct}} / {{nt.lmc_fig3_fve_pct}} / {{nt.lmctwo_fig3_fve_pct}} %.
+
+**Scatter growth** (Summary (v)): half 16–84 width at x = 8 over x = 4: SMC {{nt.smc_scat_growth}}, LMC {{nt.lmc_scat_growth}},
+LMC2 {{nt.lmctwo_scat_growth}}.
+
 ## 8. T7: external and failure-mode checks
 
 **T7.1.** The 16 G24 SMC curves not in the calibration set, plus Star 9. k-space fits, UV, weights 1/UNC². Entries are
@@ -359,11 +383,22 @@ four sightlines in Sandhya's bumps folder; the flat / unreliable split is UNVERI
 |---|---|---|---|---|---|
 <<T7_EXT>>
 
-**T7.2, AzV 456** (unbinned, Gate 1 data rules). G24 R(V) = {{nt.azv_rv_gtwofour}} ± {{nt.azv_rv_gtwofour_err}}; G03 2.05 ± 0.17.
-- LMC2: R = {{nt.azv_lmctwo_rv}} ± {{nt.azv_lmctwo_rv_err}}, χ² {{nt.azv_lmctwo_chi}}.
-- LMC: R = {{nt.azv_lmc_rv}}, χ² {{nt.azv_lmc_chi}}.
-- CCM: R = {{nt.azv_ccm_rv}}, χ² {{nt.azv_ccm_chi}}.
-- SMC: R = {{nt.azv_smc_rv}}, χ² {{nt.azv_smc_chi}}.
+**T7.2, AzV 456 (C12, DECISIONS 2026-11-02; Table 4, Fig. 8).** k-space, weights 1/UNC², no 30 % cut. G24 R(V) =
+{{nt.azv_rv_gtwofour}} ± {{nt.azv_rv_gtwofour_err}}; G03 2.05 ± 0.17 (UNVERIFIED). (a) R(V) known: χ²_ν of the UV at R_G24
+({{nt.azv_n_uv}} points, dof N). (b) R(V) unknown, UV: R ± σ [σ√χ²_ν], χ²_ν (dof N − 1). (c) as (b), full curve
+({{nt.azv_n_full}} points).
+
+| curve | (a) χ²_ν | (b) R | (b) χ²_ν | (b) R/R_G24 − 1 | (c) R | (c) χ²_ν |
+|---|---|---|---|---|---|---|
+| LMC2 | {{nt.azv_lmctwo_chi_fixed}} | {{nt.azv_lmctwo_rv_kuv}} ± {{nt.azv_lmctwo_rv_kuv_err}} [{{nt.azv_lmctwo_rv_kuv_err_sc}}] | {{nt.azv_lmctwo_chi_kuv}} | {{nt.azv_lmctwo_dev_kuv_pct}} % | {{nt.azv_lmctwo_rv_kfull}} ± {{nt.azv_lmctwo_rv_kfull_err}} [{{nt.azv_lmctwo_rv_kfull_err_sc}}] | {{nt.azv_lmctwo_chi_kfull}} |
+| LMC | {{nt.azv_lmc_chi_fixed}} | {{nt.azv_lmc_rv_kuv}} ± {{nt.azv_lmc_rv_kuv_err}} [{{nt.azv_lmc_rv_kuv_err_sc}}] | {{nt.azv_lmc_chi_kuv}} | {{nt.azv_lmc_dev_kuv_pct}} % | {{nt.azv_lmc_rv_kfull}} ± {{nt.azv_lmc_rv_kfull_err}} [{{nt.azv_lmc_rv_kfull_err_sc}}] | {{nt.azv_lmc_chi_kfull}} |
+| CCM | {{nt.azv_ccm_chi_fixed}} | {{nt.azv_ccm_rv_kuv}} ± {{nt.azv_ccm_rv_kuv_err}} [{{nt.azv_ccm_rv_kuv_err_sc}}] | {{nt.azv_ccm_chi_kuv}} | {{nt.azv_ccm_dev_kuv_pct}} % | {{nt.azv_ccm_rv_kfull}} ± {{nt.azv_ccm_rv_kfull_err}} [{{nt.azv_ccm_rv_kfull_err_sc}}] | {{nt.azv_ccm_chi_kfull}} |
+| SMC | {{nt.azv_smc_chi_fixed}} | {{nt.azv_smc_rv_kuv}} ± {{nt.azv_smc_rv_kuv_err}} [{{nt.azv_smc_rv_kuv_err_sc}}] | {{nt.azv_smc_chi_kuv}} | {{nt.azv_smc_dev_kuv_pct}} % | {{nt.azv_smc_rv_kfull}} ± {{nt.azv_smc_rv_kfull_err}} [{{nt.azv_smc_rv_kfull_err_sc}}] | {{nt.azv_smc_chi_kfull}} |
+
+- Ranking by χ²_ν: (a) {{nt.azv_rank_a}}; (b) {{nt.azv_rank_b}}; (c) {{nt.azv_rank_c}}. Same ranking (a) and (b):
+  {{nt.azv_same_rank_ab}}; same best curve: {{nt.azv_same_best_ab}}.
+- Superseded (A/A(V) built with R_G24, R refitted; report only, no macro): LMC2 R = {{nt.azv_lmctwo_rv}}, χ² {{nt.azv_lmctwo_chi}};
+  LMC {{nt.azv_lmc_rv}}, {{nt.azv_lmc_chi}}; CCM {{nt.azv_ccm_rv}}, {{nt.azv_ccm_chi}}; SMC {{nt.azv_smc_rv}}, {{nt.azv_smc_chi}}.
 
 **T7.3, known failures.**
 - AzV 214: χ² at R_phot {{nt.azvtwoonefour_chi}}, R_fit {{nt.azvtwoonefour_rv_fit}}, residual slope {{nt.azvtwoonefour_slope}} per µm⁻¹.
@@ -390,6 +425,11 @@ bootstrap quantity. §2.3 lists every draft number.
 - C10: measurement-only errors.
 - C11: x ≤ 8.
 - C8: email drafted (`C8_email_draft.md`), not sent.
+
+**Made on 2 Nov** (Vikram; branch `check-nov`; `docs/DECISIONS.md`):
+- C12: the AzV 456 example without R_phot in the data: (a) R(V) known, (b) R(V) unknown in k-space (UV), (c) full curve (§8).
+- C13: zero-information injection distribution, 100 sets, for one or two sentences in Appendix A (§6).
+- C14: Fig. 3 reference line 1 + ⟨k⟩/R and its variance explained (§7).
 
 **Needed now (Gate 3 and the LMC stop):**
 

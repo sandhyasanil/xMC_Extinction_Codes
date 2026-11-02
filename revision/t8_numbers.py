@@ -131,6 +131,8 @@ def run():
         sc = r["scatter"]
         add(f"{k}_scat_four", sc["halfwidth_x4"], "{:.2f}", f"{fam} scatter (16-84 half-width) at x = 4")
         add(f"{k}_scat_eight", sc["halfwidth_x8"], "{:.2f}", f"{fam} scatter (16-84 half-width) at x = 8")
+        add(f"{k}_scat_growth", sc["halfwidth_x8"] / sc["halfwidth_x4"], "{:.1f}",
+            f"{fam} scatter growth: half 16-84 width at x = 8 over x = 4 (unrounded widths)")
         bs = r.get("bootstrap")
         if bs:
             add(f"{k}_boot_n_bound", bs["n_coef_at_bound"], "{:d}", f"{fam} bootstrap replicates with a coefficient at a bound")
@@ -252,6 +254,15 @@ def run():
             add(f"{k}_perm_p", P["dR"]["p_value"], "{:.3f}", f"{fam} permutation p-value (A/AV)")
             add(f"{k}_perm_dR_k", 100 * P["dR_k"]["median"], pc, f"{fam} permutation median Delta_R (k)")
             add(f"{k}_perm_p_k", P["dR_k"]["p_value"], "{:.3f}", f"{fam} permutation p-value (k)")
+            # p = (1 + n)/(N + 1) (t5_null.permutation, unchanged); n and N recomputed from the stored values and checked
+            nle = int(np.sum(np.array(P["values"]) <= m[fam]["dR"]))
+            nle_k = int(np.sum(np.array(P["values_k"]) <= m[fam]["dR_k"]))
+            for nn, pv in ((nle, P["dR"]["p_value"]), (nle_k, P["dR_k"]["p_value"])):
+                if abs((1 + nn) / (P["n"] + 1) - pv) > 1e-12:
+                    raise SystemExit(f"{fam}: (1 + n)/(N + 1) = {(1 + nn) / (P['n'] + 1)} != stored p {pv}")
+            add(f"{k}_perm_n", P["n"], "{:d}", f"{fam} permutation replicates N (p = (1 + n)/(N + 1))")
+            add(f"{k}_perm_n_le", nle, "{:d}", f"{fam} permutations with Delta_R (A/AV) at or below the real value, n")
+            add(f"{k}_perm_n_le_k", nle_k, "{:d}", f"{fam} permutations with Delta_R (k) at or below the real value, n")
         else:
             missing.append(f"{k}_permutation")
     # ---- T3.6, T3.7 (C5), C6
@@ -273,6 +284,11 @@ def run():
     add("smc_ccmreg_loo_dR", 100 * c["loo_dR"], pc, "CCM-regression SMC Delta_R leave-one-out")
     add("smc_ccmreg_chi_rphot", c["median_chi2_rphot"], "{:.2f}", "CCM-regression SMC median chi2 at R_phot, in-sample")
     add("smc_ccmreg_loo_chi_rphot", c["loo_median_chi2_rphot"], "{:.2f}", "CCM-regression SMC median chi2 at R_phot, LOO")
+    for fam, k in FAM.items():                     # C14: Fig. 3 reference line 1 + <k>/R
+        f3 = t6["families"][fam]["fig3_reference"]
+        add(f"{k}_fig3_kbar", f3["kbar"], "{:.2f}", f"{fam} Fig. 3: mean k(2400 A) of the calibrating sightlines, <k>")
+        add(f"{k}_fig3_fve_pct", 100 * f3["fve"], "{:.0f}", f"{fam} Fig. 3: variance of A(2400)/A(V) explained by 1 + <k>/R (%)")
+        add(f"{k}_fig3_n", f3["n"], "{:d}", f"{fam} Fig. 3: sightlines with points in the window", paper=False)
     for fam in ("LMC", "LMC2"):
         add(f"{FAM[fam]}_ccmreg_chi", t6["families"][fam]["chi2_avg"], "{:.0f}" if t6["families"][fam]["chi2_avg"] > 10 else "{:.2f}",
             f"CCM-regression {fam} chi2 to the average (UV)")
@@ -280,11 +296,33 @@ def run():
     az = t7["azv456"]
     add("azv_rv_gtwofour", az["rv_g24"], "{:.2f}", "AzV 456 G24 R(V)")
     add("azv_rv_gtwofour_err", az["rv_g24_err"], "{:.2f}", "its error")
-    for mname, fr in az["fits"].items():
-        kk = {"SMC": "smc", "LMC": "lmc", "LMC2": "lmctwo", "CCM89": "ccm"}[mname]
-        add(f"azv_{kk}_rv", fr["rv_fit"], "{:.2f}", f"AzV 456 best-fit R(V), {mname}")
-        add(f"azv_{kk}_rv_err", fr["sig"], "{:.3f}", f"its error, {mname}")
-        add(f"azv_{kk}_chi", fr["chi2"], "{:.1f}", f"AzV 456 reduced chi2, {mname}")
+    KK = {"SMC": "smc", "LMC": "lmc", "LMC2": "lmctwo", "CCM89": "ccm"}
+    for mname, fr in az["fits"].items():          # superseded by C12 (A/A(V) built with R_G24, R refitted): report only
+        kk = KK[mname]
+        add(f"azv_{kk}_rv", fr["rv_fit"], "{:.2f}", f"AzV 456 best-fit R(V), {mname} (A/AV with R_G24; superseded by C12)", paper=False)
+        add(f"azv_{kk}_rv_err", fr["sig"], "{:.3f}", f"its error, {mname} (superseded by C12)", paper=False)
+        add(f"azv_{kk}_chi", fr["chi2"], "{:.1f}", f"AzV 456 reduced chi2, {mname} (A/AV R free; superseded by C12)", paper=False)
+    c12 = t7["azv456_c12"]                         # C12: Table 4 (tables/table3_azv456.tex), Sec. 6.2, Fig. 8
+    add("azv_n_uv", c12["n_uv"], "{:d}", "AzV 456 UV points (3.3 < x <= 8) in the C12 fits")
+    add("azv_n_full", c12["n_full"], "{:d}", "AzV 456 points with x <= 8 (full curve, C12)")
+    add("azv_n_optnir", len(c12["x_optnir"]), "{:d}", "AzV 456 optical/NIR band points in the full-curve fit")
+    for mname, fr in c12["fits"].items():
+        kk = KK[mname]
+        add(f"azv_{kk}_chi_fixed", fr["chi2_fixed"], "{:.1f}", f"C12 (a) AzV 456 {mname}: reduced chi2 of the UV at R_G24 (no free parameter)")
+        for lab, tag in (("uv", "kuv"), ("full", "kfull")):
+            f = fr[lab]
+            add(f"azv_{kk}_rv_{tag}", f["rv_fit"], "{:.3f}", f"C12 AzV 456 {mname}: best-fit R(V), k-space, {lab}")
+            add(f"azv_{kk}_rv_{tag}_err", f["sig"], "{:.3f}", f"its formal error ({lab})")
+            add(f"azv_{kk}_rv_{tag}_err_sc", f["sig_scaled"], "{:.3f}", f"its error scaled by sqrt(chi2_red) ({lab})")
+            add(f"azv_{kk}_chi_{tag}", f["chi2"], "{:.1f}", f"C12 AzV 456 {mname}: reduced chi2 (dof N - 1), k-space, {lab}")
+            add(f"azv_{kk}_dev_{tag}_pct", 100 * f["dev_g24"], "{:+.0f}", f"C12 AzV 456 {mname}: (R_fit/R_G24 - 1), {lab} (%)")
+            add(f"azv_{kk}_z_{tag}", f["z_g24"], "{:+.1f}", f"C12 AzV 456 {mname}: (R_fit - R_G24)/sigma_G24, {lab}")
+            add(f"azv_{kk}_hit_{tag}", "yes" if f["hit"] else "no", "{}", f"C12 {mname} {lab}: R(V) bound hit", paper=False)
+    nice_ = {"SMC": "SMC", "LMC": "LMC", "LMC2": "LMC2", "CCM89": "CCM"}
+    for r in ("a", "b", "c"):
+        add(f"azv_rank_{r}", ", ".join(nice_[q] for q in c12[f"ranking_{r}"]), "{}", f"C12 ranking by reduced chi2, case ({r})", paper=False)
+    add("azv_same_rank_ab", "yes" if c12["same_ranking_ab"] else "no", "{}", "C12: ranking (a) = ranking (b)", paper=False)
+    add("azv_same_best_ab", "yes" if c12["ranking_a"][0] == c12["ranking_b"][0] else "no", "{}", "C12: same best curve in (a) and (b)", paper=False)
     nc = [r for r in t7["noncal"] if r["name"] != "mr12-star09"]
     for mname in ("SMC", "LMC", "LMC2", "CCM89"):
         kk = {"SMC": "smc", "LMC": "lmc", "LMC2": "lmctwo", "CCM89": "ccm"}[mname]
@@ -297,6 +335,25 @@ def run():
         ps = {p["name"]: p for p in m["SMC"]["per_sightline"]}
         add(f"{kk}_chi", ps[n]["chi2_rphot"], "{:.1f}", f"{n} reduced chi2 at R_phot")
         add(f"{kk}_rv_fit", ps[n]["rv_fit"], "{:.2f}", f"{n} best-fit R(V)")
+    # ---- C13: zero-information injection distribution (Appendix A)
+    inj = load("t5_injection.json")
+    if inj:
+        add("inj_n_sets", inj["n_sets"], "{:d}", "C13: synthetic zero-information SMC sets")
+        add("inj_n_de_seeds", len(CFG["optimiser"]["seeds"]), "{:d}", "C13: DE seeds per set (P4)", paper=False)
+        for q, lab in (("dR", "A/AV"), ("dR_k", "k")):
+            tag = "dR" if q == "dR" else "dR_k"
+            d = inj[q]
+            add(f"inj_{tag}_med", 100 * d["median"], pc, f"C13: median Delta_R over the sets ({lab}, %)")
+            add(f"inj_{tag}_lo", 100 * d["p16"], pc, f"C13: 16th percentile of Delta_R over the sets ({lab}, %)")
+            add(f"inj_{tag}_hi", 100 * d["p84"], pc, f"C13: 84th percentile of Delta_R over the sets ({lab}, %)")
+        add("inj_frac_le_real", inj["frac_le_real"], "{:.2f}", "C13: fraction of sets with Delta_R (A/AV) <= the real SMC value")
+        add("inj_n_le_real", inj["n_le_real"], "{:d}", "C13: number of sets with Delta_R (A/AV) <= the real SMC value")
+        add("inj_frac_le_real_k", inj["frac_le_real_k"], "{:.2f}", "C13: fraction of sets with Delta_R (k) <= the real SMC value", paper=False)
+        for kk, v in inj["flags"].items():
+            add(f"inj_{kk}", v, "{:d}", f"C13 flags: {kk}", paper=False)
+        add("inj_n_failed", len(inj["failed"]), "{:d}", "C13: sets with a generator failure", paper=False)
+    else:
+        missing.append("inj (C13: out/t5_injection.json)")
     # ---- table-only entries (paper=False): Table 1 bootstrap ranges, Table 5 per sightline
     for fam, k in FAM.items():
         bs = m[fam].get("bootstrap")
