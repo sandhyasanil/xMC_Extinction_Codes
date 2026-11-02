@@ -171,6 +171,8 @@ def bootstrap(fam, p_adopt):
 def run():
     out = dict(provenance=provenance(), variants={}, stops=[])
     for var, vc in CFG["variants"].items():
+        if vc.get("kind") == "injection":     # C13 synthetic sets: summarised by t5_injection.py
+            continue
         for fam in vc["families"]:
             s1 = adopt.step1(fam, var)
             s2 = adopt.step2(fam, var)

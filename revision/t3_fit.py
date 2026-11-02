@@ -3,6 +3,7 @@
     python t3_fit.py --phase step1            # step 1, every family x variant, seeds 1-5
     python t3_fit.py --phase step2            # step 2 + leave-one-out (needs step 1)
     python t3_fit.py --phase resample         # bootstrap (T3.8) + permutation (T5.2), adopted variant only (needs step 2)
+    python t3_fit.py --phase inject           # C13 injection sets (variant 'injection'; needs main step 1)
     python t3_fit.py --phase all
 
 Stages:
@@ -11,6 +12,8 @@ Stages:
   loo   : step 2 without one sightline (seeds 1-5; adopted per P4 in the summary)
   boot  : step 2 on a bootstrap resample of sightlines (seed 1; rng 2026)
   perm  : step 2 with R_phot permuted and A/A(V) re-derived from k (seed 1; rng 2026; DECISIONS 2026-10-30)
+  inj   : step 2 on a synthetic zero-information SMC set (C13; variant 'injection', rep = generator seed, DE seeds 1-5;
+          step 1 reused from the variant named in step1_from; generator in t5_injection.py)
 One JSON per run in runs/<variant>/<family>/. An existing finished record is not rerun (resume); delete it to rerun.
 """
 from __future__ import annotations
@@ -48,9 +51,10 @@ def path_of(j):
 
 
 def chi2_min(family, variant):
+    src = CFG["variants"][variant].get("step1_from", variant)      # C13: the injection variant reuses main's step 1
     recs = []
     for s in OPT["seeds"]:
-        f = RUNS / variant / family / f"{family}_step1_seed{s}.json"
+        f = RUNS / src / family / f"{family}_step1_seed{s}.json"
         if not f.exists():
             raise SystemExit(f"step 1 missing: {f}")
         recs.append(json.loads(f.read_text()))
@@ -70,7 +74,7 @@ def replicate(family, kind, rep, n):
 
 def run_job(j):
     out = path_of(j)
-    if out.exists() and json.loads(out.read_text()).get("status") == "done":
+    if out.exists() and json.loads(out.read_text()).get("status") in ("done", "failed_generator"):
         return f"skip {out.name}"
     t0 = time.time()
     fam, var = j["family"], j["variant"]
@@ -101,9 +105,18 @@ def run_job(j):
             rvs = [s["rv_pub"] for s in S]
             S = [F.rederive(s, rvs[perm[i]]) for i, s in enumerate(S)]
             rec["permutation"] = perm
+        elif j["stage"] == "inj":
+            import t5_injection as INJ
+            S, meta = INJ.synthetic_set(j["rep"])
+            rec["synthetic"] = meta
+            if S is None:                     # generator failure (C13): recorded, no redraw
+                rec.update(status="failed_generator", success=False, FLAG=meta["failure"], runtime_s=time.time() - t0)
+                write_json(out, rec)
+                return f"{out.parent.parent.name}/{out.name}: GENERATOR FAILED ({meta['failure']})"
         c2min, c2seed, c2seeds, c2ok = chi2_min(fam, var)
         cap = OPT["chi2_tolerance"] * c2min
-        rec.update(chi2_min=c2min, chi2_min_seed=c2seed, chi2_step1_seeds=c2seeds, step1_success=c2ok, chi2_cap=cap)
+        rec.update(chi2_min=c2min, chi2_min_seed=c2seed, chi2_step1_seeds=c2seeds, step1_success=c2ok, chi2_cap=cap,
+                   chi2_min_from=CFG["variants"][var].get("step1_from", var))
         cons.append(NonlinearConstraint(lambda q: F.chi2avg(avg, to_p(q), fam), -np.inf, cap))
         P = F.Pack(S, vc["x_max"], "axav")
         obj = lambda q: P.dR(to_p(q), fam)
@@ -141,6 +154,12 @@ def run_job(j):
 def jobs(phase):
     J = []
     for var, vc in CFG["variants"].items():
+        if vc.get("kind") == "injection":     # C13: only the inject phase, never step 1 / step 2 on the real data
+            if phase == "inject":
+                import t5_injection as INJ
+                J += [dict(family=fam, variant=var, stage="inj", seed=s, rep=g)
+                      for fam in vc["families"] for g in INJ.gen_seeds() for s in OPT["seeds"]]
+            continue
         for fam in vc["families"]:
             base = dict(family=fam, variant=var)
             if phase == "step1":
@@ -159,10 +178,10 @@ def jobs(phase):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=["step1", "step2", "resample", "all"], required=True)
+    ap.add_argument("--phase", choices=["step1", "step2", "resample", "inject", "all"], required=True)
     ap.add_argument("--procs", type=int, default=16)
     a = ap.parse_args()
-    for ph in (["step1", "step2", "resample"] if a.phase == "all" else [a.phase]):
+    for ph in (["step1", "step2", "resample", "inject"] if a.phase == "all" else [a.phase]):
         J = jobs(ph)
         print(f"=== {ph}: {len(J)} runs on {a.procs} processes", flush=True)
         with Pool(a.procs) as pool:
