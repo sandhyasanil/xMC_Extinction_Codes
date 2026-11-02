@@ -104,23 +104,37 @@ Extinction & Nominal $R(V)$ & Best-fit $R(V)$ & $\chi^2_{\text{all}}$ (dof) & $\
 
 
 def table3(t):
-    order = sorted(["lmctwo", "lmc", "ccm", "smc"], key=lambda k: t.v(f"azv_{k}_chi") or 1e9)
+    """Table 4 of the paper (AzV 456; C12, DECISIONS 2026-11-02). Rows in order of the (b) reduced chi2."""
+    K = ["lmctwo", "lmc", "ccm", "smc"]
+    order = sorted(K, key=lambda k: t.v(f"azv_{k}_chi_kuv") or 1e9)
     lab = {"lmctwo": "LMC2 (this work)", "lmc": "LMC (this work)", "smc": "SMC (this work)", "ccm": "Milky Way (CCM)"}
-    rows = [f"{lab[k]} & {t(f'azv_{k}_rv')} $\\pm$ {t(f'azv_{k}_rv_err')} & {t(f'azv_{k}_chi')} \\\\" for k in order]
-    return (r"""\begin{table}
-\caption{Best-fit $R(V)$ (statistical error) and reduced $\chi^2$ from fitting each curve to the UV ($3.3 < x \le """ + t("x_max")
-            + r"""\,\mu\mathrm{m}^{-1}$) extinction of AzV~456. G24 give $R(V) = """ + t("azv_rv_gtwofour") + r" \pm "
-            + t("azv_rv_gtwofour_err") + r"""$.}
+    dag = lambda k, g: r"$^{\dagger}$" if t.v(f"azv_{k}_hit_{g}") == "yes" else ""
+    cell = lambda k, g: (f"{t(f'azv_{k}_rv_{g}')}{dag(k, g)} & {t(f'azv_{k}_rv_{g}_err')} & {t(f'azv_{k}_rv_{g}_err_sc')} & "
+                         f"{t(f'azv_{k}_chi_{g}')}")
+    rows = [f"{lab[k]} & {t(f'azv_{k}_chi_fixed')} & {cell(k, 'kuv')} & {cell(k, 'kfull')} \\\\" for k in order]
+    hits = any(t.v(f"azv_{k}_hit_{g}") == "yes" for k in K for g in ("kuv", "kfull"))
+    hit_note = (r"A dagger marks a fit at an $R(V)$ bound (" + t("rv_lo") + " or " + t("rv_hi") + ")." if hits else
+                r"No fit reaches an $R(V)$ bound (" + t("rv_lo") + " or " + t("rv_hi") + ").")
+    return (r"""\begin{table*}
+\caption{Each curve fitted to the extinction of AzV~456 in $E(\lambda-V)/E(B-V)$, weighted by the G24 uncertainties.
+(a) $R(V)$ known: reduced $\chi^2$ of the UV ($3.3 < x \le """ + t("x_max") + r"""\,\mu\mathrm{m}^{-1}$, """ + t("azv_n_uv")
+            + r""" points) at the photometric $R(V) = """ + t("azv_rv_gtwofour") + r" \pm " + t("azv_rv_gtwofour_err")
+            + r"""$ of G24, with no free parameter. (b) $R(V)$ unknown: best-fit $R(V)$ from the UV, its statistical error
+$\sigma$, the error scaled by $\sqrt{\chi^2_\nu}$, and the reduced $\chi^2_\nu$ ($N - 1$ degrees of
+freedom). (c) As (b) for the full curve, $x \le """ + t("x_max") + r"""\,\mu\mathrm{m}^{-1}$ (the G24 $JHK$ and $UBV$ points
+and the UV; """ + t("azv_n_full") + r""" points). Rows are in order of $\chi^2_\nu$ in (b). """ + hit_note + r"""}
 \label{tab:example_fit}
 \centering
-\begin{tabular}{lll}
+\begin{tabular}{lrrrrrrrrr}
 \toprule
-Curve & Best-fit $R(V)$ & Reduced $\chi^2$ \\
+& (a) $R(V)$ known & \multicolumn{4}{c}{(b) $R(V)$ unknown, UV} & \multicolumn{4}{c}{(c) $R(V)$ unknown, full curve} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Curve & $\chi^2_\nu$ & $R(V)$ & $\sigma$ & $\sigma\sqrt{\chi^2_\nu}$ & $\chi^2_\nu$ & $R(V)$ & $\sigma$ & $\sigma\sqrt{\chi^2_\nu}$ & $\chi^2_\nu$ \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular}
-\end{table}
+\end{table*}
 """)
 
 

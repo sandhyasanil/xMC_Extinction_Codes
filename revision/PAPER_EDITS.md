@@ -409,11 +409,12 @@ Half the 16th--84th percentile range of the residuals (Fig.~\ref{fig:residual}) 
 ### E37 · Sec 6.2
 - **ACTION:** REPLACE
 - **FIND:** `For the sightline AzV 456, we find that the LMC2 extinction curve returns an $R(V)$ value of 2.37, which is the closest to the photometric value of 2.39 and has the lowest reduced $\chi^2$ of 1.6, standing out as the best-fit extinction curve.`
-- **WHY:** New coefficients. The fit uses the unbinned curve with the calibration's data rules. **Check** the next
-  sentences about a residual feature at x ≈ 5.4 against the new Fig. 8. Plan B6 also suggests quoting G03's
-  R(V) = 2.05 ± 0.17 for AzV 456; verify it in G03 before adding.
+- **WHY:** New coefficients, and C12 (DECISIONS 2026-11-02): the example no longer builds A/A(V) with the photometric
+  R(V) and then refits R(V) in that space. Table 4: (a) R(V) known, (b) R(V) unknown (k-space, UV), (c) full curve.
+  **Check** the next sentences about a residual feature at x ≈ 5.4 against the new Fig. 8 (now in E(λ−V)/E(B−V)).
+  Plan B6 also suggests quoting G03's R(V) = 2.05 ± 0.17 for AzV 456; verify it in G03 before adding.
 ```latex
-For the sightline AzV~456, the LMC2 curve gives the lowest reduced $\chi^2$, \AzvLmctwoChi, with $R(V) = \AzvLmctwoRv \pm \AzvLmctwoRvErr$ (statistical), against the photometric $\AzvRvGtwofour \pm \AzvRvGtwofourErr$ of \citet{Gordon24}, and stands out as the best-fitting curve.
+For the sightline AzV~456 we compare the curves in two ways (Table~\ref{tab:example_fit}). With $R(V)$ known, at the photometric $\AzvRvGtwofour \pm \AzvRvGtwofourErr$ of \citet{Gordon24}, the LMC2 curve fits the UV best, with a reduced $\chi^2$ of \AzvLmctwoChiFixed. With $R(V)$ unknown and fitted to $E(\lambda-V)/E(B-V)$ in the UV, LMC2 again fits best ($\chi^2_\nu = \AzvLmctwoChiKuv$), at $R(V) = \AzvLmctwoRvKuv \pm \AzvLmctwoRvKuvErrSc$, which differs from the photometric value by \AzvLmctwoDevKuvPct\ per cent.
 ```
 
 ### E38 · Table 3
@@ -429,12 +430,13 @@ For the sightline AzV~456, the LMC2 curve gives the lowest reduced $\chi^2$, \Az
 - **ACTION:** REPLACE ENV
 - **ENV:** `figure`
 - **FIND:** `\includegraphics[scale = 0.6]{worked_example_azv456.pdf}`
-- **WHY:** Regenerated. The fit is to the unbinned data; the points are binned only for display.
+- **WHY:** Regenerated (C12: now in E(λ−V)/E(B−V), with the case (b) fits). The fit is to the unbinned data; the points
+  are binned only for display.
 ```latex
 \begin{figure}
     \centering
     \includegraphics[width=\columnwidth]{fig8_azv456.pdf}
-    \caption{Upper panel: the extinction of AzV~456 (grey; binned to 10\,\AA\ for display, the fits use the unbinned data) with the best-fitting SMC (dash-dot), LMC (dashed), LMC2 (solid) and Milky Way (dotted) curves. Lower panel: residuals. The shaded region $x > 8\,\mu\mathrm{m}^{-1}$ is beyond the calibrated range.}
+    \caption{Upper panel: the reddening $E(\lambda-V)/E(B-V)$ of AzV~456 (grey; binned to 10\,\AA\ for display, the fits use the unbinned data) with the SMC (dash-dot), LMC (dashed), LMC2 (solid) and Milky Way (dotted) curves at the $R(V)$ that best fits the UV (Table~\ref{tab:example_fit}, case b). Lower panel: residuals, data minus curve, in the same units. The shaded region $x > 8\,\mu\mathrm{m}^{-1}$ is beyond the calibrated range.}
     \label{fig:example1}
 \end{figure}
 ```
