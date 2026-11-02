@@ -88,6 +88,31 @@ def evaluate(S, p, family):
     return rows
 
 
+def fig3_reference(S, family):
+    """C14 (DECISIONS 2026-11-02; config c14_fig3_ref): the Fig. 3 points and the line A/A(V) = 1 + <k>/R
+    ("no R(V) dependence"). Per sightline, the window mean (|x - x_c| <= half_width) of k (1/UNC^2-weighted for the SMC,
+    plain mean for LMC/LMC2) and of A/A(V) with the same weights (= 1 + k_win/R_phot exactly). <k> = unweighted mean of
+    k_win over the sightlines; FVE = 1 - sum (y - 1 - <k>/R)^2 / sum (y - mean y)^2 (fixed line, so FVE can be negative)."""
+    c = CFG["c14_fig3_ref"]
+    mode = c["window_mean"][family]
+    rows, empty = [], []
+    for s in S:
+        m = np.abs(s["x"] - c["x_center"]) <= c["half_width"]
+        if not m.any():
+            empty.append(s["name"])
+            continue
+        w = 1 / s["unc"][m] ** 2 if mode == "inverse_unc_squared" else np.ones(m.sum())
+        rows.append(dict(name=s["name"], rv_pub=s["rv_pub"], n=int(m.sum()), k_win=float(np.sum(w * s["k"][m]) / w.sum()),
+                         y=float(np.sum(w * s["y"][m]) / w.sum())))
+    R = np.array([r["rv_pub"] for r in rows])
+    y = np.array([r["y"] for r in rows])
+    kbar = float(np.mean([r["k_win"] for r in rows]))
+    fve = float(1 - np.sum((y - 1 - kbar / R) ** 2) / np.sum((y - y.mean()) ** 2))
+    ident = float(np.max(np.abs(y - 1 - np.array([r["k_win"] for r in rows]) / R)))
+    return dict(settings=c, kbar=kbar, fve=fve, n=len(rows), no_points_in_window=empty, y_vs_k_identity_max=ident,
+                corr_y_invR=float(np.corrcoef(1 / R, y)[0, 1]), points=rows)
+
+
 def run():
     t0 = time.time()
     out = dict(settings=C, provenance=provenance(), families={})
@@ -120,7 +145,10 @@ def run():
             rec["avg_resid_over_err"] = dict(x=x, r=(y - (aa + bb / CFG["families"][fam]["rv_nominal"])) / e)
         else:
             rec["median_rms_rphot"] = float(np.median([r["rms"] for r in rows]))
+        rec["fig3_reference"] = fig3_reference(S, fam)
         out["families"][fam] = rec
+        print(f"  C14 {fam}: <k> {rec['fig3_reference']['kbar']:.3f} FVE {rec['fig3_reference']['fve']:.3f} "
+              f"n {rec['fig3_reference']['n']} identity {rec['fig3_reference']['y_vs_k_identity_max']:.1e}")
         print(f"{fam}: chi2_avg {rec['chi2_avg']:.3f} dR {100 * rec['dR']:.2f}% bound {info['coef_at_bound']}"
               + (f" LOO dR {100 * rec['loo_dR']:.2f}%" if fam == "SMC" else ""))
     out["runtime_s"] = time.time() - t0
