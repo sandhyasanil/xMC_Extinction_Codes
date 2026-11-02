@@ -130,6 +130,8 @@ def main():
             continue
         t0 = time.time()
         print(f"=== {s}: {desc}")
+        if s == "t9":
+            merge_numbers()       # the edit check compiles with numbers.tex, so it must hold this run's macros
         fn()
         status[s] = f"ok ({time.time() - t0:.1f} s)"
     n, nm = merge_numbers()

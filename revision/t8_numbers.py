@@ -352,6 +352,15 @@ def run():
         for kk, v in inj["flags"].items():
             add(f"inj_{kk}", v, "{:d}", f"C13 flags: {kk}", paper=False)
         add("inj_n_failed", len(inj["failed"]), "{:d}", "C13: sets with a generator failure", paper=False)
+        add("inj_n_within_ten_auv_med", inj["within_ten"]["axav"]["median"], "{:.0f}",
+            "C13: median over the sets of sightlines with |R_fit/R - 1| <= 10 % (A/AV UV), of 15")
+        add("inj_n_within_ten_kuv_med", inj["within_ten"]["k"]["median"], "{:.0f}",
+            "C13: median over the sets of sightlines with |R_fit/R - 1| <= 10 % (k UV), of 15")
+        su = inj["sensitivity_unflagged"]
+        if su:
+            add("inj_unflagged_n", su["n"], "{:d}", "C13 sensitivity: sets without any flag (report only)", paper=False)
+            add("inj_unflagged_dR_med", 100 * su["dR"]["median"], pc, "C13 sensitivity: median Delta_R, unflagged sets", paper=False)
+            add("inj_unflagged_frac_le_real", su["frac_le_real"], "{:.2f}", "C13 sensitivity: fraction <= real, unflagged sets", paper=False)
     else:
         missing.append("inj (C13: out/t5_injection.json)")
     # ---- table-only entries (paper=False): Table 1 bootstrap ranges, Table 5 per sightline
