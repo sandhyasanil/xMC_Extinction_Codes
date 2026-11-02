@@ -45,6 +45,25 @@ runs. The report is `revision/REVISION_REPORT.md`. Branch `revision` holds local
 3. With Vikram's OK, push `revision` and open the PR to Sandhya's repo.
 4. Sandhya applies the edits, rewrites the prose, and makes the release; then the Zenodo DOI goes into E47.
 
+## Status (2026-11-03, night): C12–C14 and Part 4 done on branch `check-nov`; Part 5 (paper edits) NOT started
+Branch `check-nov` (from `revision`), local commits only. `revision` and `main` untouched. `python revision/make_all.py`
+reproduces everything from the stored runs (71 s).
+- **C12 (AzV 456, Table 4 = `tables/table3_azv456.tex`, Fig. 8 in E(λ−V)/E(B−V)).**
+  - (a) R(V) known, χ²_ν at R_G24: LMC2 8.3, CCM 19.7, LMC 118.1, SMC 123.8.
+  - (b) R(V) unknown, k-space UV: LMC2 R 2.871 ± 0.024 [0.067], χ²_ν 7.8 (+20 % from R_G24); LMC 3.435, 10.6; CCM 2.598,
+    18.3; SMC 5.488, 55.5. (c) full curve: same ranking as (b).
+  - Best curve the same in (a) and (b); the order of LMC and CCM is not. No R(V) bound hit.
+  - The old A/A(V) R-free AzV macros are retired (report-only in numbers.json). PAPER_EDITS.md E37/E39 use the C12 macros.
+- **C13 (injection, 100 sets × 5 DE seeds, all converged).** ΔR median [16–84]: A/A(V) 6.9 [4.6, 10.0] %, k 32.9
+  [21.3, 48.9] %. Sets at or below the real SMC 3.7 %: 7 of 100. Flags: 4 sets (1 coefficient at a bound, 3 A/A(V) R hits);
+  41 sets with a k-space R hit. Kept in the numbers, as pre-declared.
+- **C14 (Fig. 3).** ⟨k⟩ 4.29 / 4.99 / 4.44; variance explained by 1 + ⟨k⟩/R: 64 / 21 / 65 %.
+- **Part 4.** p counts n (A/A(V)) 26 / 87 / 47 of N = 200 (k: 29 / 95 / 109). Scatter growth x = 8 / x = 4: 3.2 / 5.5 / 2.3.
+  The Sec. 5.6 k-space macros were already registered.
+- **Fix:** make_all.py now merges numbers.tex before the t9 edit check (before, the preview used the previous run's macros).
+- **Part 5 not done:** the task gave `<PATH>` for Sandhya's .tex; no new .tex is on disk (only the Nov 2 PDF).
+  Next: get her .tex → set `baseline.draft_tex`, `t8_check.py`, write `revision/PAPER_EDITS_nov.md`, `t9_edits_check.py`.
+
 ## 2026-11-02: check_nov (verification and exploration; report `revision/exploration/check_nov/REPORT.md`)
 Run on `revision` at 0083c46, pinned environment; nothing in the pipeline changed. Committed on branch `check-nov`.
 - **Permutation stage:** does exactly what DECISIONS says (all 600 stored perm records reproduced). The Table 3 caption calls
