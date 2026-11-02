@@ -45,6 +45,21 @@ runs. The report is `revision/REVISION_REPORT.md`. Branch `revision` holds local
 3. With Vikram's OK, push `revision` and open the PR to Sandhya's repo.
 4. Sandhya applies the edits, rewrites the prose, and makes the release; then the Zenodo DOI goes into E47.
 
+## 2026-11-02: check_nov (verification and exploration; report `revision/exploration/check_nov/REPORT.md`)
+Run on `revision` at 0083c46, pinned environment; nothing in the pipeline changed. Committed on branch `check-nov`.
+- **Permutation stage:** does exactly what DECISIONS says (all 600 stored perm records reproduced). The Table 3 caption calls
+  p a "fraction"; the code computes (1 + n)/(N + 1).
+- **Null model:** the A/A(V) null returns R_phot × (amplitude ratio) exactly, so its ΔR measures the spread in UV amplitude,
+  not an R(V)-free baseline. Only the k-space null (median R_phot of the others) is information-free.
+- **AzV 456:** Table 4 / Fig. 8 are A/A(V) fits built with R_G24 = 2.39. In k-space LMC2 still ranks first, but at
+  R = 2.87 (UV), not 2.25.
+- **FM07-style figure:** the A(2400)/A(V)–1/R correlation is reproduced by permuted labels; the line 1 + ⟨k⟩/R alone explains
+  64 / 21 / 65 % of the variance.
+- **Nov 2 draft (PDF only):** stale Sec. 6.3.2 LOO numbers, Sec. 5.6 still in A/A(V), Summary (ii)/(iv)/(v) issues,
+  Fig. 7 caption, abstract "E(B−V)". A real T8.6 check needs the .tex.
+- **Injection (one realisation):** a zero-information SMC set gives ΔR 6.0 % (A/A(V)) and 38.7 % (k).
+- Follow-up: decisions C12 (AzV 456 inverse example), C13 (injection distribution), C14 (Fig. 3 reference line).
+
 ### T0
 - Working copy `xMC_revision/` is a clone of Sandhya's main at `a5a8671`, on branch `revision`.
 - Created `revision/`: `config.yaml` (P1–P9), `lib.py`, `data_io.py`, `make_all.py`, `report.py` + `report_template.md`,
