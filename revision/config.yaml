@@ -44,6 +44,8 @@ variants:
   x87:        {families: [SMC, LMC, LMC2], x_max: 8.7}               # T3.6
   unweighted: {families: [LMC, LMC2], avg_weight: none}             # C6 alternative
   g03err:     {families: [LMC, LMC2], avg_weight: g03}              # C6 alternative (task-01 baseline)
+  injection:  {families: [SMC], kind: injection, step1_from: main}  # C13 (2026-11-02): synthetic zero-information sets;
+                                                                 # runs only in the 'inject' phase; settings in c13_injection
 
 # Draft (29 Oct) Table 1, as in SMC.py/LMC.py/LMC2.py @ a5a8671: (a1,a2,a3,fa1,fa2), (b1,b2,b3,fb1,fb2), gamma
 draft_table1:
@@ -160,3 +162,41 @@ t8_scatter:
   width: 0.15                       # bin width
   report_x: [4.0, 8.0]
   statistic: 16-84 percentile half-width across all calibrating sightlines of the per-sightline median residual at R_phot
+
+# ---------------------------------------------------------------- 2026-11-02 (branch check-nov): C12-C14, logged in DECISIONS first
+# C12: AzV 456 inverse example (Sec. 6.2, Table 4 = tables/table3_azv456.tex, Fig. 8). t7_external.azv456_c12
+c12_azv456:
+  sightline: azv456
+  rv_fixed: g24                     # (a) R(V) known: R_G24 from data/smc_external_rv.csv (2.388; printed 2.39)
+  uv: [3.3, 8.0]                    # (a), (b): 3.3 < x <= 8 (C11)
+  full: [0.0, 8.0]                  # (c): every point with x <= 8 (G24 bands K, H, J, V, B, U + the UV spectrum)
+  space: k                          # k = E(x-V)/E(B-V) = R (a - 1) + b, closed form, R in rv_fit.bounds
+  weights: inverse_unc_squared      # 1/UNC^2; UNC > 0 required (NPTS = 0 rows already dropped in data/, C9)
+  quality_cut: none                 # the 30 % cut is defined on A/A(V) and needs R_phot (as T7.1)
+  dof_fixed: 0                      # (a): no free parameter, reduced chi2 = chi2 / (N - 0)
+  dof_fit: 1                        # (b), (c): chi2 / (N - 1)
+  sigma_scaled: sqrt_chi2_red       # sigma_scaled = sigma_formal * sqrt(chi2_red)
+  display_bin: t7_external.bin10    # Fig. 8: 10 A plain-mean bins, display only
+
+# C13: zero-information injection distribution (Appendix A). Generator = check_nov task 6. Variant 'injection' above.
+c13_injection:
+  family: SMC
+  generator_seeds: [1, 100]         # inclusive range; one synthetic set per seed, numpy default_rng(seed)
+  draw_order: [amplitudes, noise_per_sightline, permutation]
+  amplitude_draw: normal            # A_i ~ N(mean, sd ddof=1) of the 15 real UV amplitudes (weighted LS of k_j on <k>)
+  x_range: [3.3, 8.0]               # synthetic points on each real sightline's own UV grid, 3.3 < x <= 8
+  on_failure: record                # non-positive amplitude or undefined <k>: the set is recorded as failed, no redraw
+  de_seeds: optimiser.seeds         # 1-5, P2/P3/P5 settings, P4 adoption
+  step1: reuse main                 # SMC step 1 uses only the average
+  real_reference: t3_summary main SMC dR (unrounded)
+  percentiles: [16, 84]
+  keep_flagged_sets: true           # all sets enter the registered numbers; flags counted and reported
+
+# C14: Fig. 3 reference line A/A(V) = 1 + <k>/R ("no R(V) dependence")
+c14_fig3_ref:
+  x_center: 4.167                   # = t6_ccm.regression_x (2400 A)
+  half_width: 0.05                  # Fig. 3 window (micron^-1)
+  window_mean: {SMC: inverse_unc_squared, LMC: plain, LMC2: plain}
+  kbar: unweighted mean over the calibrating sightlines of the window k
+  fve: 1 - sum (y - 1 - kbar/R)^2 / sum (y - ybar)^2   # y = window A/A(V) of each sightline; line fixed, can be negative
+  style: {color: "0.5", ls: ":", lw: 1.0, label: "no $R(V)$ dependence"}

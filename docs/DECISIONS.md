@@ -125,3 +125,69 @@ Implementation consequences (they follow from the decisions; recorded so nothing
 - Not added without verification (FLAGs): the Brands et al. (2023) caveat, G24 x0 = 4.59, G03 R(V) of AzV 456
   (2.05 ± 0.17, from the plan), the published ApJ G03 Table 4.
 - Table 1 = the model-file values exactly (5 significant figures, `gate4_apply.coef_tuples`).
+
+## 2026-11-02: C12–C14 (Vikram, task "check_nov follow-up"; logged BEFORE any run; settings in config.yaml)
+Branch `check-nov` (from `revision`). Context: `revision/exploration/check_nov/REPORT.md` §2, §4 and §6.
+
+### C12: the AzV 456 inverse example (Sec. 6.2, Table 4, Fig. 8)
+- **Decision.** The Sec. 6.2 example must no longer build A/A(V) with the photometric R(V) and then refit R(V) in that
+  space (circular: the data already contain R_G24 through the normalisation).
+- **Table 4** (file `tables/table3_azv456.tex`; Table 4 in the paper's numbering) gives, for each of SMC, LMC, LMC2 and CCM MW:
+  - (a) "R(V) known": reduced χ² of the UV (3.3 < x ≤ 8) at the fixed G24 R(V) (2.388 from `data/smc_external_rv.csv`,
+    printed 2.39), no free parameter, dof N. At fixed R the χ² is the same in A/A(V) and in k-space.
+  - (b) "R(V) unknown": the k-space fit k = R(a − 1) + b to the UV. Best-fit R, formal σ = 1/√Σw(a − 1)², σ·√χ²_red,
+    χ²_red (dof N − 1), R-bound flag.
+  - (c) the same as (b) for the full curve: every point with x ≤ 8 (G24 band points K, H, J, V, B, U plus the UV spectrum).
+  - The current A/A(V) R-free column is dropped.
+- **Data rule** (same as T7.1, DECISIONS 2026-10-30): `data/smc_external/azv456.csv` (NPTS = 0 rows already dropped), UNC > 0,
+  weights 1/UNC², no 30 % cut (it is defined on A/A(V) and needs R_phot). (a) uses the same points as (b), so the two rankings
+  compare like with like. R(V) bounds [1, 8]; hit within 1e-3.
+- **Fig. 8**: data in E(x−V)/E(B−V) (10 Å plain-mean bins for display only; fits on the unbinned data), the four (b) best-fit
+  curves, residuals (data − model) in the same units below, x > 8 shaded.
+- **Implementation**: a new function in `t7_external.py`; output under `azv456_c12` in `out/t7_external.json`. The old
+  A/A(V) R-free values stay in numbers.json as report-only entries (paper=False, no macro), so they cannot stay in the paper by
+  accident. `PAPER_EDITS.md` E37 (Sec. 6.2) and E39 (Fig. 8 caption) are rewritten with the C12 macros so that the 30 Oct
+  package still compiles.
+- **Expected** (check_nov task 4, same data and closed form): (a) not computed before; (b) LMC2 2.87, LMC 3.44, CCM 2.60,
+  SMC 5.49; (c) LMC2 2.83, LMC 3.43, CCM 2.60, SMC 5.39; ranking LMC2 < LMC < CCM < SMC in (b) and (c); no bound hit.
+  Known caveat for (c): the V point (k = 0.044 ± 0.0014) dominates the optical/NIR χ².
+
+### C13: zero-information injection distribution (Appendix A)
+- **Pre-declared use:** the result goes into Appendix A as one or two sentences, **whatever it is**.
+- **Generator** (= check_nov task 6, `exploration/check_nov/task6_injection.py`), one synthetic SMC set per generator seed:
+  sightline i keeps real sightline i's UV grid (3.3 < x ≤ 8) and UNC; k_i = A_i⟨k⟩ + N(0, UNC_i), with ⟨k⟩ the unweighted
+  mean of the 15 real curves (t5_null.kbar_on); A_i ~ N(mean, sd) of the 15 real UV amplitudes (weighted least-squares
+  amplitude of k_j on ⟨k⟩, sd with ddof = 1); R_i = the 15 real R_phot (with their σ) in a random order. A/A(V) = k/R_i + 1,
+  err = UNC/R_i, then the 30 % cut, as the calibration data rules. Draw order from `default_rng(seed)`: the 15 amplitudes,
+  the noise sightline by sightline, then the permutation. A non-positive amplitude or an undefined ⟨k⟩ is recorded as a
+  failure for that set; no redraw.
+- **Runs:** generator seeds 1–100. Each set: step 2 with the pipeline DE settings (P2, P3, P5), DE seeds 1–5, adoption by P4.
+  Step 1 is not rerun: the SMC step 1 uses only the average, so the stored `main` step-1 χ²_min (and cap 1.05 χ²_min) is reused.
+- **A real variant** in config.yaml (`variants.injection`, kind injection, step-1 from main; settings in `c13_injection`).
+  `t3_fit.py` gets an `inject` phase (part of `--phase all`), and `make_all.py` a `t5inj` summary stage that reads the stored
+  runs. Records: `runs/injection/SMC/SMC_inj_seed{s}_rep{g:03d}.json`; each stores the generator metadata and an md5 of the
+  synthetic arrays, which the summary recomputes from the generator and checks. `fitlib.py` is not changed.
+- **Registered:** over the 100 sets, the median and 16–84 % range of ΔR in A/A(V) and in k-space (of the P4-adopted seed,
+  ΔR against the assigned R), and the fraction of sets with ΔR(A/A(V)) ≤ the real SMC ΔR (unrounded value of \SmcDR, as for
+  the permutation p).
+- **Flags** (not converged, coefficient at a bound, R(V) bound hits in A/A(V) or k) are counted and reported. All 100 sets are
+  kept in the registered numbers whatever their flags (as the bootstrap and permutation, Gate 3). A sensitivity number without
+  flagged sets goes in the report only.
+- **Expected answer** (stated before running): from the one check_nov realisation (6.0 % / 38.7 %) and the permutation
+  distribution (5.5 [3.9, 6.4] % in A/A(V), 33.9 [23.7, 42.7] % in k), a median ΔR of about 5–6 % in A/A(V) and 30–40 % in k,
+  and a fraction at or below 3.7 % of about 0.05–0.15.
+
+### C14: Fig. 3 reference line
+- **Decision.** Each Fig. 3 panel gets the line A/A(V) = 1 + ⟨k⟩/R (dotted grey, label "no R(V) dependence").
+- ⟨k⟩: the unweighted mean, over the family's calibrating sightlines, of each sightline's k in the Fig. 3 window
+  (|x − 4.167| ≤ 0.05 µm⁻¹; 1/UNC²-weighted mean for the SMC, plain mean for LMC/LMC2), as check_nov task 2. Since
+  A/A(V) = k/R + 1 is linear in k, each sightline's window value of A/A(V) is exactly 1 + k_win/R_phot (the Fig. 3 points).
+- **Registered per family:** ⟨k⟩ and the variance of the Fig. 3 points explained by the line,
+  FVE = 1 − Σ(y − 1 − ⟨k⟩/R)² / Σ(y − ȳ)². The line is fixed, not fitted, so FVE can be negative.
+- **Expected** (check_nov task 2): FVE 0.643 / 0.212 / 0.654; ⟨k⟩ 4.29 / 4.99 / 4.44.
+
+### Part 4 (no decisions; registry only)
+- Permutation p: code unchanged ((1 + n)/(N + 1)); n (number of permutations with ΔR at or below the real value, A/A(V) and k)
+  and N registered per family.
+- Sec. 5.6 k-space quantities and the Summary (v) scatter-growth factor (half 16–84 width at x = 8 over x = 4, from the
+  unrounded widths) registered if missing.
