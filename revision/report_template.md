@@ -464,7 +464,8 @@ bootstrap quantity. §2.3 lists every draft number.
 `revision/PAPER_EDITS.md`, applies to the 29 Oct draft (`baseline.draft_tex_20261030`) and is kept for the record. Every number
 in the edits is a `numbers.tex` macro, and the tables are `\input` from `tables/`. `python revision/t9_edits_check.py` applies all
 edits to a scratch copy of the draft (`paper_preview/`, git-ignored), compiles it next to the unedited draft, and reports:
-- edits applied: {{t9e.n_applied}} (the rest are FLAG notes); FIND problems: {{t9e.problems}};
+- edits applied: {{t9e.n_applied}} (the rest are FLAG notes or already in the draft: {{t9e.already_applied}}); FIND problems:
+  {{t9e.problems}};
 - undefined control sequences: {{t9e.undefined_cs}}; undefined references: {{t9e.undefined_refs}}; undefined citations:
   {{t9e.undefined_cites}};
 - in the unedited draft, undefined control sequences: {{t9e.unedited_draft.undefined_cs}} (removed by the edits:

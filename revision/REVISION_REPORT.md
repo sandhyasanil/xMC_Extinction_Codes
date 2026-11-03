@@ -11,7 +11,7 @@ Notation: ΔR = median over sightlines of |R_fit − R_phot|/R_phot (%). "Draft 
 
 ## 1. Environment and settings
 
-- Code: `xMC_revision` branch `revision`, from Sandhya's main `1d7e0097159d3d4d90312a5a52f480599a5b0857`
+- Code: `xMC_revision` branch `revision`, from Sandhya's main `ad14789bc2f54fedb89e7b61f5be5a0dd2193d82`
   (working tree dirty: True).
 - Python 3.12.2, numpy 1.26.4, scipy 1.13.1,
   astropy 6.1.3, dust_extinction 1.7.
@@ -892,7 +892,8 @@ bootstrap quantity. §2.3 lists every draft number.
 `revision/PAPER_EDITS.md`, applies to the 29 Oct draft (`baseline.draft_tex_20261030`) and is kept for the record. Every number
 in the edits is a `numbers.tex` macro, and the tables are `\input` from `tables/`. `python revision/t9_edits_check.py` applies all
 edits to a scratch copy of the draft (`paper_preview/`, git-ignored), compiles it next to the unedited draft, and reports:
-- edits applied: 23 (the rest are FLAG notes); FIND problems: none;
+- edits applied: 23 (the rest are FLAG notes or already in the draft: none); FIND problems:
+  none;
 - undefined control sequences: none; undefined references: none; undefined citations:
   none;
 - in the unedited draft, undefined control sequences: ['AzvLmctwoChi', 'AzvLmctwoRv', 'AzvLmctwoRvErr'] (removed by the edits:

@@ -6,6 +6,7 @@
  "support_dir": "/home/vikram/dust/revision_inputs/draft_20261030",
  "n_edits": 26,
  "n_applied": 23,
+ "already_applied": [],
  "problems": [],
  "latex_errors": [
   "LaTeX Error: Command \\idotsint already defined.",
