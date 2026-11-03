@@ -116,7 +116,7 @@ footer { max-width: 1120px; margin: 4rem auto 0; padding-top: 1rem; border-top: 
   <div class="eyebrow">xMC_Extinction · MNRAS revision · for Sandhya</div>
   <h1>The revision, from data to manuscript</h1>
   <p class="lede">This guide explains everything that changed since the 29 October draft: what we found, what we decided and why, how the new procedure works, and how you can reproduce, check and change any number yourself. The code is yours. Every decision is written down so that you can question it, change it and rerun.</p>
-  <p class="meta">Generated from commit <code>ad14789</code> of branch <code>revision</code> on 03 November 2026. Every result quoted on this page is filled in from <code>revision/numbers.json</code> when the page is built.</p>
+  <p class="meta">Generated from commit <code>1d7e009</code> of branch <code>revision</code> on 03 November 2026. Every result quoted on this page is filled in from <code>revision/numbers.json</code> when the page is built.</p>
 </header>
 
 <div class="wrap">
@@ -459,7 +459,7 @@ EOF</pre></div>
 <h2>The paper edits</h2>
 <p><code>revision/PAPER_EDITS.md</code> has 54 edits for <code>mnras_template.tex</code>, in the same FIND/REPLACE format as the TASK-03 package. Every number in them is a macro, and the tables are <code>\input</code> from <code>revision/tables/</code>. The prose is only a proposal: rewrite it in your own words and keep the macros. The edits cover:</p>
 <ul>
-<li>the MNRAS abstract (240 words; the limit is 250) and the Data Availability section;</li>
+<li>the MNRAS abstract (241 words; the limit is 250) and the Data Availability section;</li>
 <li>the data section with C1–C11;</li>
 <li>a rewritten Section 4: one procedure, its settings, the LMC b<sub>3</sub>;</li>
 <li>Section 5.5 with the k-space, null and permutation results (C3);</li>
@@ -471,7 +471,7 @@ EOF</pre></div>
 <p>To apply them:</p>
 <ol>
 <li>Copy <code>revision/numbers.tex</code> next to your .tex, <code>revision/tables/</code> to <code>tables/</code>, and <code>revision/figures/*.pdf</code> to <code>figs/</code>.</li>
-<li>Apply the edits by hand, in paper order. Or let the checker do it on a copy first: set <code>baseline.draft_tex</code> in <code>config.yaml</code> to your .tex (relative to the repo root; <code>mnras.cls</code>, <code>mnras.bst</code>, the .bib and <code>figs/</code> must be in the same folder), then run <code>python revision/t9_edits_check.py</code>. It never touches your file. It writes an edited, compiled copy to <code>revision/paper_preview/paper.pdf</code> and reports any FIND that does not match. On our copy of the draft all 51 edits applied, and the result compiled with no undefined macros or references.</li>
+<li>Apply the edits by hand, in paper order. Or let the checker do it on a copy first: set <code>baseline.draft_tex</code> in <code>config.yaml</code> to your .tex (relative to the repo root; <code>mnras.cls</code>, <code>mnras.bst</code>, the .bib and <code>figs/</code> must be in the same folder), then run <code>python revision/t9_edits_check.py</code>. It never touches your file. It writes an edited, compiled copy to <code>revision/paper_preview/paper.pdf</code> and reports any FIND that does not match. On our copy of the draft all 23 edits applied, and the result compiled with no undefined macros or references.</li>
 <li>When you are done, run <code>python revision/t8_check.py your.tex</code> to see the literal numbers that remain.</li>
 </ol>
 <div class="callout warn"><span class="tag">Left for you to check</span>
@@ -529,7 +529,7 @@ git checkout revision</pre></div>
 </main>
 </div>
 
-<footer>Built by <code>revision/t9_guide.py</code> from <code>revision/guide_template.html</code>, commit <code>ad14789</code>. Questions about the method: Vikram. Everything here is reproducible with <code>python revision/make_all.py --release</code>.</footer>
+<footer>Built by <code>revision/t9_guide.py</code> from <code>revision/guide_template.html</code>, commit <code>1d7e009</code>. Questions about the method: Vikram. Everything here is reproducible with <code>python revision/make_all.py --release</code>.</footer>
 
 <script>
 document.querySelectorAll(".codeblock").forEach(function (box) {

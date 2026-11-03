@@ -1,6 +1,11 @@
 {
- "n_edits": 54,
- "n_applied": 51,
+ "draft": "mnras_template.tex",
+ "draft_md5": "4960e1dc71cacd2b0bfb36310b4fb5c9",
+ "draft_md5_matches_config": true,
+ "edits_file": "PAPER_EDITS_nov.md",
+ "support_dir": "/home/vikram/dust/revision_inputs/draft_20261030",
+ "n_edits": 26,
+ "n_applied": 23,
  "problems": [],
  "latex_errors": [
   "LaTeX Error: Command \\idotsint already defined.",
@@ -8,9 +13,46 @@
   "LaTeX Error: Command \\iiint already defined.",
   "LaTeX Error: Command \\iint already defined."
  ],
+ "undefined_cs": [],
  "undefined_refs": [],
  "undefined_cites": [],
- "abstract_words": 240,
- "pdf_pages": 19,
- "bibtex_warnings": 0
+ "abstract_words": 241,
+ "pdf_pages": 20,
+ "bibtex_warnings": 0,
+ "unedited_draft": {
+  "latex_errors": [
+   "LaTeX Error: Command \\idotsint already defined.",
+   "LaTeX Error: Command \\iiiint already defined.",
+   "LaTeX Error: Command \\iiint already defined.",
+   "LaTeX Error: Command \\iint already defined.",
+   "Undefined control sequence."
+  ],
+  "undefined_cs": [
+   "AzvLmctwoChi",
+   "AzvLmctwoRv",
+   "AzvLmctwoRvErr"
+  ],
+  "undefined_refs": [],
+  "undefined_cites": [],
+  "pdf_pages": 18,
+  "bibtex_warnings": 0
+ },
+ "introduced_by_edits": {
+  "latex_errors": [],
+  "undefined_cs": [],
+  "undefined_refs": [],
+  "undefined_cites": []
+ },
+ "removed_by_edits": {
+  "latex_errors": [
+   "Undefined control sequence."
+  ],
+  "undefined_cs": [
+   "AzvLmctwoChi",
+   "AzvLmctwoRv",
+   "AzvLmctwoRvErr"
+  ],
+  "undefined_refs": [],
+  "undefined_cites": []
+ }
 }

@@ -11,7 +11,7 @@ Notation: ΔR = median over sightlines of |R_fit − R_phot|/R_phot (%). "Draft 
 
 ## 1. Environment and settings
 
-- Code: `xMC_revision` branch `revision`, from Sandhya's main `ad14789bc2f54fedb89e7b61f5be5a0dd2193d82`
+- Code: `xMC_revision` branch `revision`, from Sandhya's main `1d7e0097159d3d4d90312a5a52f480599a5b0857`
   (working tree dirty: True).
 - Python 3.12.2, numpy 1.26.4, scipy 1.13.1,
   astropy 6.1.3, dust_extinction 1.7.
@@ -879,19 +879,26 @@ bootstrap quantity. §2.3 lists every draft number.
 
 ## 12. Consistency check (T8.6)
 
-- Manuscript checked: `/home/vikram/dust/revision_inputs/draft_20261030/mnras_template.tex`
-- Macros in numbers.tex: 357; used in the manuscript: 0
-- Literal numbers outside tables and comments: 517 (listed in `out/t8_check.json` with line numbers)
+- Manuscript checked: `/home/vikram/dust/mnras_template.tex`
+- Macros in numbers.tex: 357; used in the manuscript: 151
+- Literal numbers outside tables and comments: 347 (listed in `out/t8_check.json` with line numbers)
+- Registry-style macros used but not in numbers.tex: ['AzvLmctwoChi', 'AzvLmctwoRv', 'AzvLmctwoRvErr']
+- After the edit package (`paper_preview/paper.tex`): 199 macros used; 317 literal numbers (`out/t8_check_preview.json`); registry-style macros not in numbers.tex: none
 
 ## 13. Part B: the manuscript edit package
 
-`revision/PAPER_EDITS.md` holds 54 edits in the TASK-03 FIND/REPLACE format. Every number in them is a
-`numbers.tex` macro, and the tables are `\input` from `tables/`. `python revision/t9_edits_check.py` applies all edits to a
-scratch copy of the draft (`paper_preview/`, git-ignored) and compiles it:
-- edits applied: 51 (the rest are FLAG notes); FIND problems: none;
-- undefined references: none; undefined citations: none;
+`revision/PAPER_EDITS_nov.md` holds 26 edits in the TASK-03 FIND/REPLACE format, against `mnras_template.tex`
+(config `baseline.draft_tex`, md5 4960e1dc71cacd2b0bfb36310b4fb5c9; matches config: True). The 29 Oct package,
+`revision/PAPER_EDITS.md`, applies to the 29 Oct draft (`baseline.draft_tex_20261030`) and is kept for the record. Every number
+in the edits is a `numbers.tex` macro, and the tables are `\input` from `tables/`. `python revision/t9_edits_check.py` applies all
+edits to a scratch copy of the draft (`paper_preview/`, git-ignored), compiles it next to the unedited draft, and reports:
+- edits applied: 23 (the rest are FLAG notes); FIND problems: none;
+- undefined control sequences: none; undefined references: none; undefined citations:
+  none;
+- in the unedited draft, undefined control sequences: ['AzvLmctwoChi', 'AzvLmctwoRv', 'AzvLmctwoRvErr'] (removed by the edits:
+  ['AzvLmctwoChi', 'AzvLmctwoRv', 'AzvLmctwoRvErr']; introduced by the edits: none);
 - LaTeX errors: ['LaTeX Error: Command \\idotsint already defined.', 'LaTeX Error: Command \\iiiint already defined.', 'LaTeX Error: Command \\iiint already defined.', 'LaTeX Error: Command \\iint already defined.']. The `\iint`-family errors are already in the 29 Oct draft (txfonts loaded with amsmath);
-- abstract: 240 words with the macros expanded (MNRAS limit 250); preview: 19 pages.
+- abstract: 241 words with the macros expanded (MNRAS limit 250); preview: 20 pages.
 
 Items left for the authors, marked FLAG or TODO in the edits:
 - the ApJ G03 Table 4;
