@@ -45,6 +45,25 @@ runs. The report is `revision/REVISION_REPORT.md`. Branch `revision` holds local
 3. With Vikram's OK, push `revision` and open the PR to Sandhya's repo.
 4. Sandhya applies the edits, rewrites the prose, and makes the release; then the Zenodo DOI goes into E47.
 
+## Status (2026-11-03, morning): Part 5 done on `check-nov` (paper edits for Sandhya's 3 Nov .tex)
+- Draft: `/home/vikram/dust/mnras_template.tex` (3 Nov 08:13, md5 4960e1dc…; not committed), now `baseline.draft_tex`.
+  Support files (cls, bst, bib, figs) from the 29 Oct folder (DECISIONS 2026-11-03).
+- **5.1 t8_check:**
+  - 151 of 357 macros used; 347 literal numbers (`out/t8_check.json`), classified in `PAPER_EDITS_nov.md` N25.
+  - Three macros used by the draft no longer exist (`\AzvLmctwoChi`, `\AzvLmctwoRv`, `\AzvLmctwoRvErr`; retired by C12).
+- **5.2 `revision/PAPER_EDITS_nov.md`:** 26 entries (23 edits, 3 FLAG). They cover:
+  - abstract, Valencic "but see FM07" (Sec. 1, Sec. 3; the "within 3σ" wording is flagged UNVERIFIED);
+  - Sec. 2 counts, the R(V) bounds, the Fig. 3 caption (C14), the macro spacing;
+  - Sec. 5.6 in k-space with the null model and the permutation, citing Table 3;
+  - the Fig. 7 caption, Sec. 6.2 and the Fig. 8 caption (C12), the Sec. 6.3.2 LOO, Summary (ii)/(iv)/(v), Appendix A (C13).
+  - The Table 3 caption (p definition) is in the generated table.
+- **5.3 t9_edits_check:**
+  - Every FIND matches once; no overlaps.
+  - The preview has no undefined control sequences, references or citations. LaTeX errors: only the old `\iint` ones.
+  - Abstract 241 words; 20 pages.
+  - t8_check on the preview: 199 macros used, 317 literals, no unknown macros (`out/t8_check_preview.json`).
+- **The brief's "no H or K" for the SMC is wrong:** H survives the cut in AzV 23 (`\SmcNKeepH` = 1). The text uses the macros.
+
 ## Status (2026-11-03, night): C12–C14 and Part 4 done on branch `check-nov`; Part 5 (paper edits) NOT started
 Branch `check-nov` (from `revision`), local commits only. `revision` and `main` untouched. `python revision/make_all.py`
 reproduces everything from the stored runs (71 s).
