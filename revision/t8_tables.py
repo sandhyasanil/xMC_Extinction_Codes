@@ -210,17 +210,22 @@ CCM $R$ & $\chi^2_{\rm fixed}$ & $\chi^2_{\rm fit}$ & RMS$_{\rm fixed}$ & RMS$_{
 def table_null(t):
     rows = []
     for fam, k in FAM.items():
+        if t(k + "_perm_n") != t("n_perm"):
+            raise SystemExit(f"table_null: {fam} has N = {t(k + '_perm_n')} permutations, not {t('n_perm')}; the caption assumes one N")
         stat = "smc_med_chi_rphot" if fam == "SMC" else f"{k}_med_rms_rphot"
         rows.append(f"{fam} & {t(k + '_dR')} / {t(k + '_dR_k')} & {t(k + '_loo_dR')} / {t(k + '_loo_dR_k')} & "
                     f"{t(k + '_null_dR')} / {t(k + '_null_dR_k')} & {t(k + '_ccm_dR')} / {t(k + '_ccm_dR_k')} & "
                     f"{t(k + '_perm_dR')} / {t(k + '_perm_dR_k')} & {t(k + '_perm_p')} / {t(k + '_perm_p_k')} & "
                     f"{t(stat)} / {t(k + '_ccm_stat')} \\\\")
+    n_le = ", ".join(f"{t(k + '_perm_n_le')} / {t(k + '_perm_n_le_k')}" for k in FAM.values())
     return (r"""\begin{table*}
-\caption{How much $R(V)$ information the calibration uses. $\Delta_R$ (\%) in $A(x)/A(V)$ / in $E(x-V)/E(B-V)$ (UV fits):
-this work in-sample and leave-one-out; the null model (mean reddening curve of the other sightlines; in $E(x-V)/E(B-V)$ it
-carries no $R(V)$, so the median photometric $R(V)$ of the other sightlines is used); the CCM Milky Way curve; and the median
-over """ + t("n_perm") + r""" recalibrations with the photometric $R(V)$ permuted, with the fraction of permutations at or below the real
-$\Delta_R$ ($p$). Last column: median $\chi^2$ (SMC) or RMS (LMC, LMC2) at the photometric $R(V)$, this work / CCM.}
+\caption{How much $R(V)$ information the calibration uses. $\Delta_R$ (\%) of the UV fits in $A(x)/A(V)$ / in
+$E(x-V)/E(B-V)$: this work, in-sample and leave-one-out; the null model (Section~\ref{ssec:rv_source}: the mean reddening
+curve of the other sightlines; in $E(x-V)/E(B-V)$ it carries no $R(V)$, so the median photometric $R(V)$ of the other
+sightlines is used); the CCM Milky Way curve; and the median over $N = """ + t("n_perm") + r"""$ recalibrations with the
+photometric $R(V)$ permuted. $p = (1 + n)/(N + 1)$, where $n$ is the number of permutations with $\Delta_R$ at or below
+the real value ($n$ = """ + n_le + r""" for the SMC, LMC and LMC2). Last column: median $\chi^2$ (SMC) or RMS (LMC, LMC2)
+at the photometric $R(V)$, this work / CCM.}
 \label{tab:null}
 \centering
 \begin{tabular}{lrrrrrrr}
