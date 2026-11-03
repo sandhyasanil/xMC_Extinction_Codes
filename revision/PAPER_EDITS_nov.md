@@ -95,7 +95,7 @@ Dashed lines: the per-$x$ linear regression of the CCM method (Section~\ref{sec:
 ### N09 · Sec 5.1
 - **ACTION:** REPLACE
 - **FIND:** `\LmctwoChiAvgFull for the LMC2.`
-- **WHY:** The macro swallows the following space ("0.88for").
+- **WHY:** The macro swallows the following space (it prints as "0.200for").
 ```latex
 \LmctwoChiAvgFull\ for the LMC2.
 ```
