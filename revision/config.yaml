@@ -3,7 +3,14 @@
 # Changes require an entry in docs/DECISIONS.md FIRST (CLAUDE.md §1).
 
 baseline:
-  draft_tex: ../revision_inputs/draft_20261030/mnras_template.tex     # relative to repo root
+  # Manuscript checked by t8_check.py and edited by t9_edits_check.py (relative to repo root).
+  # 2026-11-03: Sandhya's .tex of the 3 Nov draft (the source of the 2 Nov PDF plus later edits); it came without its
+  # support files, so mnras.cls/.bst, example.bib and figs/ are taken from the 29 Oct draft folder (draft_support_dir).
+  draft_tex: ../mnras_template.tex
+  draft_tex_md5: 4960e1dc71cacd2b0bfb36310b4fb5c9
+  draft_support_dir: ../revision_inputs/draft_20261030
+  paper_edits: PAPER_EDITS_nov.md          # edit package checked against draft_tex (revision/)
+  draft_tex_20261030: ../revision_inputs/draft_20261030/mnras_template.tex   # the T0-T2 baseline draft; PAPER_EDITS.md applies to it
   sandhya_commit: a5a8671dca07a6e142e058fa40115ded8a8794f5
   g24_dir: ../revision_inputs/g24_zenodo_11187458/extracted
   g24_md5: dee088acd39ba8ec796d4023eebd77eb

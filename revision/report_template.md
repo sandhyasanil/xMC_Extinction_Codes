@@ -459,11 +459,16 @@ bootstrap quantity. §2.3 lists every draft number.
 
 ## 13. Part B: the manuscript edit package
 
-`revision/PAPER_EDITS.md` holds {{t9e.n_edits}} edits in the TASK-03 FIND/REPLACE format. Every number in them is a
-`numbers.tex` macro, and the tables are `\input` from `tables/`. `python revision/t9_edits_check.py` applies all edits to a
-scratch copy of the draft (`paper_preview/`, git-ignored) and compiles it:
+`revision/{{t9e.edits_file}}` holds {{t9e.n_edits}} edits in the TASK-03 FIND/REPLACE format, against `{{t9e.draft}}`
+(config `baseline.draft_tex`, md5 {{t9e.draft_md5}}; matches config: {{t9e.draft_md5_matches_config}}). The 29 Oct package,
+`revision/PAPER_EDITS.md`, applies to the 29 Oct draft (`baseline.draft_tex_20261030`) and is kept for the record. Every number
+in the edits is a `numbers.tex` macro, and the tables are `\input` from `tables/`. `python revision/t9_edits_check.py` applies all
+edits to a scratch copy of the draft (`paper_preview/`, git-ignored), compiles it next to the unedited draft, and reports:
 - edits applied: {{t9e.n_applied}} (the rest are FLAG notes); FIND problems: {{t9e.problems}};
-- undefined references: {{t9e.undefined_refs}}; undefined citations: {{t9e.undefined_cites}};
+- undefined control sequences: {{t9e.undefined_cs}}; undefined references: {{t9e.undefined_refs}}; undefined citations:
+  {{t9e.undefined_cites}};
+- in the unedited draft, undefined control sequences: {{t9e.unedited_draft.undefined_cs}} (removed by the edits:
+  {{t9e.removed_by_edits.undefined_cs}}; introduced by the edits: {{t9e.introduced_by_edits.undefined_cs}});
 - LaTeX errors: {{t9e.latex_errors}}. The `\iint`-family errors are already in the 29 Oct draft (txfonts loaded with amsmath);
 - abstract: {{t9e.abstract_words}} words with the macros expanded (MNRAS limit 250); preview: {{t9e.pdf_pages}} pages.
 

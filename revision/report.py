@@ -16,7 +16,8 @@ from lib import CFG, OUT, REV
 
 SRC = {"t0": "t0_inventory.json", "t1": "t1_values.json", "t1r": "t1_report.json", "t2": "t2_audit.json",
        "t3": "t3_summary.json", "t4": "t4_kspace.json", "t5": "t5_null.json", "t6": "t6_ccm.json", "t7": "t7_external.json",
-       "t8c": "t8_check.json", "t9e": "t9_edits_check.json", "t5i": "t5_injection.json"}
+       "t8c": "t8_check.json", "t9e": "t9_edits_check.json", "t5i": "t5_injection.json",
+       "t8p": "t8_check_preview.json"}
 
 
 def load():
@@ -173,7 +174,13 @@ def tables(data):
         else:
             blocks["T8_CHECK"] = (f"- Manuscript checked: `{c['manuscript']}`\n- Macros in numbers.tex: {c['n_macros']}; used in the "
                               f"manuscript: {c['n_used']}\n- Literal numbers outside tables and comments: {c['n_literals']} "
-                              f"(listed in `out/t8_check.json` with line numbers)")
+                              f"(listed in `out/t8_check.json` with line numbers)\n- Registry-style macros used but not in numbers.tex: "
+                              f"{c.get('registry_like_macros_not_in_numbers_tex', 'n/a')}")
+            if "t8p" in data and not data["t8p"].get("skipped"):
+                q = data["t8p"]
+                blocks["T8_CHECK"] += (f"\n- After the edit package (`{q['manuscript'].split('/revision/')[-1]}`): {q['n_used']} macros used; "
+                                       f"{q['n_literals']} literal numbers (`out/t8_check_preview.json`); registry-style macros not in "
+                                       f"numbers.tex: {q.get('registry_like_macros_not_in_numbers_tex') or 'none'}")
     if "t0" in data:
         ext = pd.DataFrame(data["t0"]["external_inputs"])
         ext["group"] = ext.path.str.split("/").str[0]

@@ -54,6 +54,12 @@ def _fit():
                    stdout=open(REV / "logs" / "t3_fit_make_all.log", "w"))
 
 
+def _t9():
+    subprocess.run([sys.executable, str(REV / "t9_edits_check.py")], check=True, cwd=REV)
+    subprocess.run([sys.executable, str(REV / "t8_check.py"), str(REV / "paper_preview" / "paper.tex"),
+                    "--out", "t8_check_preview.json"], check=True, cwd=REV)
+
+
 def _t8():
     for s in ("t8_numbers.py", "t8_tables.py", "t8_figures.py"):
         subprocess.run([sys.executable, str(REV / s)], check=True, cwd=REV)
@@ -73,8 +79,8 @@ STAGES = {
     "t6": ("CCM two-step regression (T6.3)", _py("t6_ccm.py")),
     "t7": ("external / failure-mode checks", _py("t7_external.py")),
     "t8": ("numbers registry, LaTeX tables, figures, consistency check", _t8),
-    "t9": ("Part B edit package: apply PAPER_EDITS.md to a scratch copy of the draft and compile (needs revision_inputs/)",
-           _py("t9_edits_check.py")),
+    "t9": ("edit package (config baseline.paper_edits) applied to a scratch copy of the draft (baseline.draft_tex) and compiled; "
+           "then t8_check on the preview (needs the draft and revision_inputs/)", _t9),
 }
 ORDER = list(STAGES)
 
