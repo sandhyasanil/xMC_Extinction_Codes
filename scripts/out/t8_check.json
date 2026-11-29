@@ -1,0 +1,5 @@
+{
+ "manuscript": "/Users/sandhyasanil/Desktop/Code/Test Git Codes/paper/mnras_template.tex",
+ "skipped": true,
+ "reason": "manuscript not found; run: python revision/t8_check.py path/to/manuscript.tex"
+}

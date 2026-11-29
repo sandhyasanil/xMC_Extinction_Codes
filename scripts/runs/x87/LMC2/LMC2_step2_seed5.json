@@ -1,0 +1,237 @@
+{
+ "family": "LMC2",
+ "variant": "x87",
+ "stage": "step2",
+ "seed": 5,
+ "leave": null,
+ "rep": null,
+ "x_max": 8.7,
+ "fixed": {
+  "fa2": 0.0,
+  "fb2": 0.0
+ },
+ "avg_weight": "scatter",
+ "pnames": [
+  "a2",
+  "a3",
+  "b2",
+  "b3",
+  "f1",
+  "f2",
+  "gamma"
+ ],
+ "free": [
+  "a2",
+  "a3",
+  "b2",
+  "b3",
+  "f1",
+  "f2",
+  "gamma"
+ ],
+ "coef_bounds": [
+  [
+   -1.0,
+   1.0
+  ],
+  [
+   -2.0,
+   2.0
+  ],
+  [
+   0.0,
+   5.0
+  ],
+  [
+   -2.0,
+   4.0
+  ],
+  [
+   -0.5,
+   0.5
+  ],
+  [
+   -0.5,
+   0.5
+  ],
+  [
+   0.005,
+   2.0
+  ]
+ ],
+ "rv_bounds": [
+  1.0,
+  8.0
+ ],
+ "optimiser": "scipy.optimize.differential_evolution",
+ "optimiser_settings": {
+  "strategy": "best1bin",
+  "init": "sobol",
+  "popsize": 15,
+  "mutation": [
+   0.5,
+   1.0
+  ],
+  "recombination": 0.7,
+  "tol": 0.01,
+  "atol": 0.0,
+  "maxiter": 1000,
+  "polish": false,
+  "workers": 1,
+  "updating": "immediate"
+ },
+ "bump_rv_range": [
+  1.68,
+  3.41
+ ],
+ "provenance": {
+  "git_hash": "5422a61803e790088136c2f3de7ec8fd5affd9c8",
+  "git_dirty": true,
+  "data_root": "repo",
+  "data_root_hash": "5422a61803e790088136c2f3de7ec8fd5affd9c8",
+  "python": "3.13.5",
+  "numpy": "2.1.3",
+  "scipy": "1.15.3",
+  "astropy": "7.0.0",
+  "dust_extinction": null,
+  "time_utc": "2026-11-25T05:50:53Z"
+ },
+ "chi2_min": 0.05287685199330483,
+ "chi2_min_seed": 1,
+ "chi2_step1_seeds": [
+  0.05287685199330483,
+  0.052897443788862165,
+  0.05289142524265554,
+  0.05291590719270214,
+  0.05291648239135778
+ ],
+ "step1_success": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "chi2_cap": 0.05552069459297007,
+ "chi2_min_from": "x87",
+ "status": "done",
+ "success": true,
+ "message": "Optimization terminated successfully.",
+ "nit": 385,
+ "nfev": 4283,
+ "p": [
+  0.11790772921044468,
+  0.03992962945105294,
+  0.7431341792981525,
+  0.16994032998062858,
+  0.16580594545599447,
+  -0.05742350130200219,
+  0.18029798341534542
+ ],
+ "coefficients": {
+  "a2": 0.11790772921044468,
+  "a3": 0.03992962945105294,
+  "b2": 0.7431341792981525,
+  "b3": 0.16994032998062858,
+  "f1": 0.16580594545599447,
+  "f2": -0.05742350130200219,
+  "gamma": 0.18029798341534542
+ },
+ "table1": {
+  "a": [
+   0.2516385273662239,
+   0.11790772921044468,
+   0.03992962945105294,
+   0.16580594545599447,
+   -0.05742350130200219
+  ],
+  "b": [
+   0.9908103068886058,
+   0.7431341792981525,
+   0.16994032998062858,
+   0.16580594545599447,
+   -0.05742350130200219
+  ],
+  "gamma": 0.18029798341534542
+ },
+ "objective": 0.023848835567577276,
+ "chi2": 0.05550964999632604,
+ "bump_amplitudes": [
+  0.14108458777285565,
+  0.08976550334566542
+ ],
+ "bump_ok": true,
+ "coef_at_bound": [],
+ "chi2_ok": true,
+ "dR": 0.023848835567577276,
+ "dR_k": 0.567677169855782,
+ "n_sightlines": 8,
+ "per_sightline": [
+  {
+   "name": "Sk 68 140",
+   "rv_pub": 3.27,
+   "rv_fit": 2.934431074576143,
+   "rv_fit_k": 5.097063544621083,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 68 155",
+   "rv_pub": 2.83,
+   "rv_fit": 2.275724504643559,
+   "rv_fit_k": 6.828738497758673,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 69 228",
+   "rv_pub": 3.35,
+   "rv_fit": 3.279045782101934,
+   "rv_fit_k": 3.6470385822307545,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 69 265",
+   "rv_pub": 1.68,
+   "rv_fit": 1.644606309784192,
+   "rv_fit_k": 3.6444768471942663,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 69 270",
+   "rv_pub": 2.34,
+   "rv_fit": 1.7286861613289495,
+   "rv_fit_k": 8.0,
+   "hit": false,
+   "hit_k": true
+  },
+  {
+   "name": "Sk 69 279",
+   "rv_pub": 3.33,
+   "rv_fit": 3.3836462992252754,
+   "rv_fit_k": 3.6435498594601774,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 69 280",
+   "rv_pub": 3.12,
+   "rv_fit": 3.0537580131945337,
+   "rv_fit_k": 1.320947750380587,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "Sk 70 116",
+   "rv_pub": 3.41,
+   "rv_fit": 3.3197500359825334,
+   "rv_fit_k": 2.4208643331299555,
+   "hit": false,
+   "hit_k": false
+  }
+ ],
+ "rv_bound_hits": [],
+ "runtime_s": 6.881811141967773
+}

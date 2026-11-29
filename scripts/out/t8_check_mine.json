@@ -1,0 +1,1757 @@
+{
+ "manuscript": "/Users/sandhyasanil/Desktop/Code/xMC_Extinction_checknov_for_Sandhya_20261103/paper/mnras_template.tex",
+ "md5": "dcbcb21074b45119d23b3fbcc3cc5c18",
+ "md5_matches_config": false,
+ "registry_like_macros_not_in_numbers_tex": [],
+ "n_macros": 357,
+ "n_used": 198,
+ "unused": [
+  "AzvCcmChiKfull",
+  "AzvCcmChiKuv",
+  "AzvCcmDevKfullPct",
+  "AzvCcmDevKuvPct",
+  "AzvCcmRvKfull",
+  "AzvCcmRvKfullErr",
+  "AzvCcmRvKfullErrSc",
+  "AzvCcmRvKuv",
+  "AzvCcmRvKuvErr",
+  "AzvCcmRvKuvErrSc",
+  "AzvCcmZKfull",
+  "AzvCcmZKuv",
+  "AzvLmcChiFixed",
+  "AzvLmcChiKfull",
+  "AzvLmcChiKuv",
+  "AzvLmcDevKfullPct",
+  "AzvLmcDevKuvPct",
+  "AzvLmcRvKfull",
+  "AzvLmcRvKfullErr",
+  "AzvLmcRvKfullErrSc",
+  "AzvLmcRvKuv",
+  "AzvLmcRvKuvErr",
+  "AzvLmcRvKuvErrSc",
+  "AzvLmcZKfull",
+  "AzvLmcZKuv",
+  "AzvLmctwoChiKfull",
+  "AzvLmctwoDevKfullPct",
+  "AzvLmctwoRvKfull",
+  "AzvLmctwoRvKfullErr",
+  "AzvLmctwoRvKfullErrSc",
+  "AzvLmctwoRvKuvErr",
+  "AzvLmctwoZKfull",
+  "AzvLmctwoZKuv",
+  "AzvNFull",
+  "AzvNOptnir",
+  "AzvNUv",
+  "AzvSmcChiFixed",
+  "AzvSmcChiKfull",
+  "AzvSmcChiKuv",
+  "AzvSmcDevKfullPct",
+  "AzvSmcDevKuvPct",
+  "AzvSmcRvKfull",
+  "AzvSmcRvKfullErr",
+  "AzvSmcRvKfullErrSc",
+  "AzvSmcRvKuv",
+  "AzvSmcRvKuvErr",
+  "AzvSmcRvKuvErrSc",
+  "AzvSmcZKfull",
+  "AzvSmcZKuv",
+  "AzvtwoonefourSlope",
+  "CfiveDA",
+  "InjFracLeReal",
+  "InjNWithinTenAuvMed",
+  "InjNWithinTenKuvMed",
+  "LmcAthree",
+  "LmcBootNBound",
+  "LmcBthree",
+  "LmcBumpPct",
+  "LmcBumpTerm",
+  "LmcCcmDR",
+  "LmcCcmDRK",
+  "LmcChiMin",
+  "LmcDRKAll",
+  "LmcDofAvgFull",
+  "LmcDofAvgUv",
+  "LmcDraftCurvePct",
+  "LmcDraftDR",
+  "LmcFigThreeKbar",
+  "LmcGZeroThreeerrChi",
+  "LmcGZeroThreeerrCurvePct",
+  "LmcLooDRK",
+  "LmcMedSignedDevAuv",
+  "LmcNBelowAuv",
+  "LmcNLooBound",
+  "LmcNWithinTenAuv",
+  "LmcPermDRK",
+  "LmcPermN",
+  "LmcPermNLe",
+  "LmcPermNLeK",
+  "LmcPermPK",
+  "LmcRvAvgRecomp",
+  "LmcSeed",
+  "LmcUnweightedChi",
+  "LmcUnweightedCurvePct",
+  "LmcWorstFrac",
+  "LmcWorstX",
+  "LmcXeightsevenChi",
+  "LmcXeightsevenCurvePct",
+  "LmcZAxavUv",
+  "LmcZKUv",
+  "LmctwoAthree",
+  "LmctwoBootNBound",
+  "LmctwoBthree",
+  "LmctwoBumpPct",
+  "LmctwoBumpTerm",
+  "LmctwoCcmDR",
+  "LmctwoCcmDRK",
+  "LmctwoChiMin",
+  "LmctwoDRKAll",
+  "LmctwoDofAvgFull",
+  "LmctwoDofAvgUv",
+  "LmctwoDraftCurvePct",
+  "LmctwoDraftDR",
+  "LmctwoFigThreeKbar",
+  "LmctwoGZeroThreeerrChi",
+  "LmctwoGZeroThreeerrCurvePct",
+  "LmctwoLooDRK",
+  "LmctwoNLooBound",
+  "LmctwoNWithinTenAuv",
+  "LmctwoPermDRK",
+  "LmctwoPermN",
+  "LmctwoPermNLe",
+  "LmctwoPermNLeK",
+  "LmctwoPermPK",
+  "LmctwoRvAvgRecomp",
+  "LmctwoSeed",
+  "LmctwoUnweightedChi",
+  "LmctwoUnweightedCurvePct",
+  "LmctwoWorstFrac",
+  "LmctwoWorstX",
+  "LmctwoXeightsevenChi",
+  "LmctwoXeightsevenCurvePct",
+  "LmctwoZAxavUv",
+  "LmctwoZKUv",
+  "SmcBootNBound",
+  "SmcBootNNc",
+  "SmcCcmDR",
+  "SmcCcmDRK",
+  "SmcCcmregChiRphot",
+  "SmcCcmregLooChiRphot",
+  "SmcChiMin",
+  "SmcDRKAll",
+  "SmcDofAvgFull",
+  "SmcDofAvgUv",
+  "SmcDraftCurvePct",
+  "SmcDraftDR",
+  "SmcFigThreeKbar",
+  "SmcLooDRK",
+  "SmcMaxChiRphot",
+  "SmcMedSignedDevAuv",
+  "SmcNBelowAuv",
+  "SmcNLooBound",
+  "SmcNWithinTenAuv",
+  "SmcPermDRK",
+  "SmcPermN",
+  "SmcPermNLe",
+  "SmcPermNLeK",
+  "SmcPermPK",
+  "SmcSeed",
+  "SmcSmcsevenChi",
+  "SmcSmcsevenDR",
+  "SmcWorstFrac",
+  "SmcWorstX",
+  "SmcXeightsevenChi",
+  "SmcXeightsevenCurvePct",
+  "SmcZAxavUv",
+  "SmcZKUv",
+  "SmcfivethreenineeightRvFit",
+  "SmcfivethreenineeightSlope"
+ ],
+ "n_literals": 317,
+ "literals": [
+  {
+   "line": 44,
+   "token": "3",
+   "context": "\\DeclareRobustCommand{\\VAN}[3]{#2}"
+  },
+  {
+   "line": 44,
+   "token": "2",
+   "context": "\\DeclareRobustCommand{\\VAN}[3]{#2}"
+  },
+  {
+   "line": 46,
+   "token": "3",
+   "context": "\\def\\thebibliography{\\DeclareRobustCommand{\\VAN}[3]{##3}\\VANthebibliography}"
+  },
+  {
+   "line": 46,
+   "token": "3",
+   "context": "\\def\\thebibliography{\\DeclareRobustCommand{\\VAN}[3]{##3}\\VANthebibliography}"
+  },
+  {
+   "line": 71,
+   "token": "9",
+   "context": "\\defcitealias{CCM89}{CCM}"
+  },
+  {
+   "line": 99,
+   "token": "695547",
+   "context": "$^{1}$Indian Institute of Space Science \\& Technology, Thiruvananthapuram, Kerala  695547, India\\\\"
+  },
+  {
+   "line": 100,
+   "token": "517619",
+   "context": "$^{2}$Department of Physics, Indian Institute of Technology Tirupati, Andhra Pradesh 517619, India"
+  },
+  {
+   "line": 120,
+   "token": "1250",
+   "context": "We present analytic, $R(V)$-dependent forms of the SMC, LMC and LMC2 extinction curves from 1250 \\AA \\, to 2.2 $\\mu \\mathrm{m}$."
+  },
+  {
+   "line": 120,
+   "token": "2.2",
+   "context": "We present analytic, $R(V)$-dependent forms of the SMC, LMC and LMC2 extinction curves from 1250 \\AA \\, to 2.2 $\\mu \\mathrm{m}$."
+  },
+  {
+   "line": 131,
+   "token": "456",
+   "context": "We illustrate their use on the SMC sightline AzV~456 and give their validity ranges and failure modes."
+  },
+  {
+   "line": 165,
+   "token": "30",
+   "context": "Within the LMC, sightlines towards the 30~Doradus region were found to differ from those elsewhere in the galaxy, with a weaker 2175\\,\\AA\\ bump and a stronger f"
+  },
+  {
+   "line": 165,
+   "token": "2175",
+   "context": "Within the LMC, sightlines towards the 30~Doradus region were found to differ from those elsewhere in the galaxy, with a weaker 2175\\,\\AA\\ bump and a stronger f"
+  },
+  {
+   "line": 166,
+   "token": "2175",
+   "context": "\\citet{Misselt99} later showed that the sightlines with very weak 2175\\,\\AA\\ bumps lie in or near the LMC~2 supergiant shell, on the south-east side of 30~Dorad"
+  },
+  {
+   "line": 166,
+   "token": "2",
+   "context": "\\citet{Misselt99} later showed that the sightlines with very weak 2175\\,\\AA\\ bumps lie in or near the LMC~2 supergiant shell, on the south-east side of 30~Dorad"
+  },
+  {
+   "line": 166,
+   "token": "30",
+   "context": "\\citet{Misselt99} later showed that the sightlines with very weak 2175\\,\\AA\\ bumps lie in or near the LMC~2 supergiant shell, on the south-east side of 30~Dorad"
+  },
+  {
+   "line": 169,
+   "token": "1",
+   "context": "The UV extinction curves have since been measured for growing samples of sightlines in M31 \\citep{Clayton15, Clayton25} and, for the first time, in M33 \\citep{G"
+  },
+  {
+   "line": 169,
+   "token": "3",
+   "context": "The UV extinction curves have since been measured for growing samples of sightlines in M31 \\citep{Clayton15, Clayton25} and, for the first time, in M33 \\citep{G"
+  },
+  {
+   "line": 169,
+   "token": "3",
+   "context": "The UV extinction curves have since been measured for growing samples of sightlines in M31 \\citep{Clayton15, Clayton25} and, for the first time, in M33 \\citep{G"
+  },
+  {
+   "line": 173,
+   "token": "2175",
+   "context": "Attenuation curves can differ significantly from the underlying extinction curve. Attenuation curves are typically grayer, often show a weaker 2175\\,\\AA\\ bump, "
+  },
+  {
+   "line": 182,
+   "token": "2175",
+   "context": "The upper panel of Figure~\\ref{fig:info} shows the parts of a curve that are usually used to describe it: the optical and NIR rise, the 2175\\,\\AA\\ bump and the "
+  },
+  {
+   "line": 183,
+   "token": "1500",
+   "context": "Their shapes are often summarised by the UV slope, $A(1500\\,\\text{\\AA})/A(3000\\,\\text{\\AA})$, the UV-optical slope, $A(1500\\,\\text{\\AA})/A(V)$, and the strength"
+  },
+  {
+   "line": 183,
+   "token": "3000",
+   "context": "Their shapes are often summarised by the UV slope, $A(1500\\,\\text{\\AA})/A(3000\\,\\text{\\AA})$, the UV-optical slope, $A(1500\\,\\text{\\AA})/A(V)$, and the strength"
+  },
+  {
+   "line": 183,
+   "token": "1500",
+   "context": "Their shapes are often summarised by the UV slope, $A(1500\\,\\text{\\AA})/A(3000\\,\\text{\\AA})$, the UV-optical slope, $A(1500\\,\\text{\\AA})/A(V)$, and the strength"
+  },
+  {
+   "line": 188,
+   "token": "2175",
+   "context": "The same processes can destroy grains responsible for the 2175\\,\\AA\\ bump, whereas the grain can again grow via coagulation and gas accretion in cold, dense clo"
+  },
+  {
+   "line": 195,
+   "token": "3.1",
+   "context": "\\caption{The left panel shows the parts of an extinction curve, illustrated using the CCM extinction curve at $R(V) = 3.1$: the NIR (green), optical (blue), nea"
+  },
+  {
+   "line": 195,
+   "token": "2175",
+   "context": "\\caption{The left panel shows the parts of an extinction curve, illustrated using the CCM extinction curve at $R(V) = 3.1$: the NIR (green), optical (blue), nea"
+  },
+  {
+   "line": 195,
+   "token": "1.1",
+   "context": "\\caption{The left panel shows the parts of an extinction curve, illustrated using the CCM extinction curve at $R(V) = 3.1$: the NIR (green), optical (blue), nea"
+  },
+  {
+   "line": 195,
+   "token": "1",
+   "context": "\\caption{The left panel shows the parts of an extinction curve, illustrated using the CCM extinction curve at $R(V) = 3.1$: the NIR (green), optical (blue), nea"
+  },
+  {
+   "line": 195,
+   "token": "3.3",
+   "context": "\\caption{The left panel shows the parts of an extinction curve, illustrated using the CCM extinction curve at $R(V) = 3.1$: the NIR (green), optical (blue), nea"
+  },
+  {
+   "line": 195,
+   "token": "1",
+   "context": "\\caption{The left panel shows the parts of an extinction curve, illustrated using the CCM extinction curve at $R(V) = 3.1$: the NIR (green), optical (blue), nea"
+  },
+  {
+   "line": 207,
+   "token": "204827",
+   "context": "For example, the SMC-like extinction, first measured in the star-forming SMC bar \\citep{Prevot84}, has also been found towards HD\\,204827 in the Milky Way clust"
+  },
+  {
+   "line": 207,
+   "token": "37",
+   "context": "For example, the SMC-like extinction, first measured in the star-forming SMC bar \\citep{Prevot84}, has also been found towards HD\\,204827 in the Milky Way clust"
+  },
+  {
+   "line": 210,
+   "token": "1",
+   "context": "For this paper, the point is a more practical one. ``SMC-like'' and ``LMC2-like'' describe kinds of dust, not the dust of particular galaxies, and an astronomer"
+  },
+  {
+   "line": 216,
+   "token": "1150",
+   "context": "the \\citet{FM90} form and CCM form. The \\citet{FM90} curve builds on the far-UV analysis of \\citet{FM88}, describes the UV wavelengths between 1150 and 3030\\,\\A"
+  },
+  {
+   "line": 216,
+   "token": "3030",
+   "context": "the \\citet{FM90} form and CCM form. The \\citet{FM90} curve builds on the far-UV analysis of \\citet{FM88}, describes the UV wavelengths between 1150 and 3030\\,\\A"
+  },
+  {
+   "line": 218,
+   "token": "3030",
+   "context": "However, it stops at 3030 \\AA \\,and at higher wavelengths the curves are obtained by interpolating through discrete anchor points in the optical and NIR \\citep{"
+  },
+  {
+   "line": 219,
+   "token": "93",
+   "context": "The CCM extinction curve makes the opposite trade-off. It covers the far-UV to the NIR with one parameter, $R(V)$, so that the optical slope, the bump and the f"
+  },
+  {
+   "line": 219,
+   "token": "417",
+   "context": "The CCM extinction curve makes the opposite trade-off. It covers the far-UV to the NIR with one parameter, $R(V)$, so that the optical slope, the bump and the f"
+  },
+  {
+   "line": 237,
+   "token": "30",
+   "context": "\\citet{Maiz14} derived a family of optical and NIR extinction laws for 30~Doradus, parameterised by $R_{5495}$ which is a monochromatic equivalent of $R(V)$ \\ci"
+  },
+  {
+   "line": 237,
+   "token": "495",
+   "context": "\\citet{Maiz14} derived a family of optical and NIR extinction laws for 30~Doradus, parameterised by $R_{5495}$ which is a monochromatic equivalent of $R(V)$ \\ci"
+  },
+  {
+   "line": 240,
+   "token": "50",
+   "context": "\\citet{Brands23} built a NIR-to-UV law for 50 stars in R136, the central cluster of 30~Doradus, combining the optical and NIR shape of \\citet{Maiz14}, written i"
+  },
+  {
+   "line": 240,
+   "token": "36",
+   "context": "\\citet{Brands23} built a NIR-to-UV law for 50 stars in R136, the central cluster of 30~Doradus, combining the optical and NIR shape of \\citet{Maiz14}, written i"
+  },
+  {
+   "line": 240,
+   "token": "30",
+   "context": "\\citet{Brands23} built a NIR-to-UV law for 50 stars in R136, the central cluster of 30~Doradus, combining the optical and NIR shape of \\citet{Maiz14}, written i"
+  },
+  {
+   "line": 240,
+   "token": "0",
+   "context": "\\citet{Brands23} built a NIR-to-UV law for 50 stars in R136, the central cluster of 30~Doradus, combining the optical and NIR shape of \\citet{Maiz14}, written i"
+  },
+  {
+   "line": 241,
+   "token": "495",
+   "context": "Importantly for us, they fitted the strength of the UV extinction and the far-UV curvature independently of $R_{5495}$, and found that the high $R_{5495}$ towar"
+  },
+  {
+   "line": 241,
+   "token": "495",
+   "context": "Importantly for us, they fitted the strength of the UV extinction and the far-UV curvature independently of $R_{5495}$, and found that the high $R_{5495}$ towar"
+  },
+  {
+   "line": 241,
+   "token": "36",
+   "context": "Importantly for us, they fitted the strength of the UV extinction and the far-UV curvature independently of $R_{5495}$, and found that the high $R_{5495}$ towar"
+  },
+  {
+   "line": 241,
+   "token": "36",
+   "context": "Importantly for us, they fitted the strength of the UV extinction and the far-UV curvature independently of $R_{5495}$, and found that the high $R_{5495}$ towar"
+  },
+  {
+   "line": 274,
+   "token": "22",
+   "context": "From the 22 SMC sightlines with reliable curves (of 32 measured), \\citet{Gordon24} find that the UV shape parameters vary together as a family, but that most SM"
+  },
+  {
+   "line": 274,
+   "token": "32",
+   "context": "From the 22 SMC sightlines with reliable curves (of 32 measured), \\citet{Gordon24} find that the UV shape parameters vary together as a family, but that most SM"
+  },
+  {
+   "line": 276,
+   "token": "3",
+   "context": "\\citet{Gordon26} conclude for M33 that $R(V)$ and the gas-to-dust ratio are both likely needed, and \\citet{Clayton25} place the new M31 curves within a broader "
+  },
+  {
+   "line": 276,
+   "token": "1",
+   "context": "\\citet{Gordon26} conclude for M33 that $R(V)$ and the gas-to-dust ratio are both likely needed, and \\citet{Clayton25} place the new M31 curves within a broader "
+  },
+  {
+   "line": 528,
+   "token": "11187458",
+   "context": "For the SMC, we used the data made publicly available by \\citet{Gordon24}\\footnote{\\url{https://zenodo.org/records/11187458}}."
+  },
+  {
+   "line": 529,
+   "token": "1150",
+   "context": "The data consist of extinction along \\SmcNSightlinesGtwofour\\ sightlines within the SMC that were derived using spectroscopic observations of OB-type stars in t"
+  },
+  {
+   "line": 529,
+   "token": "3100",
+   "context": "The data consist of extinction along \\SmcNSightlinesGtwofour\\ sightlines within the SMC that were derived using spectroscopic observations of OB-type stars in t"
+  },
+  {
+   "line": 530,
+   "token": "4",
+   "context": "The \\SmcNSightlinesGtwofour\\ sightlines have extinction curves of different profiles: \\SmcNSteep\\ have steep UV slopes with a negligible bump, 4 have a shallow "
+  },
+  {
+   "line": 530,
+   "token": "2",
+   "context": "The \\SmcNSightlinesGtwofour\\ sightlines have extinction curves of different profiles: \\SmcNSteep\\ have steep UV slopes with a negligible bump, 4 have a shallow "
+  },
+  {
+   "line": 530,
+   "token": "10",
+   "context": "The \\SmcNSightlinesGtwofour\\ sightlines have extinction curves of different profiles: \\SmcNSteep\\ have steep UV slopes with a negligible bump, 4 have a shallow "
+  },
+  {
+   "line": 539,
+   "token": "+1",
+   "context": "\\frac{A(\\lambda)}{A(V)} = \\frac{1}{R(V)} \\, \\frac{E(\\lambda -V)}{E(B-V)} +1"
+  },
+  {
+   "line": 541,
+   "token": "0",
+   "context": "The FITS files also contain rows flagged as having no valid measurement (\\texttt{NPTS}~$=0$, with zero uncertainty); we remove them (\\SmcNptsZeroPct\\ per cent o"
+  },
+  {
+   "line": 548,
+   "token": "1",
+   "context": "We use all UV points with $x \\leq$~\\XMax~$\\mu \\mathrm{m}^{-1}$."
+  },
+  {
+   "line": 549,
+   "token": "12",
+   "context": "We exclude MR~12~Star~9 from the calibration because its photometric $R(V)$ of \\StarNineRv~$\\pm$~\\StarNineRvErr\\ is essentially unconstrained and so cannot cali"
+  },
+  {
+   "line": 549,
+   "token": "9",
+   "context": "We exclude MR~12~Star~9 from the calibration because its photometric $R(V)$ of \\StarNineRv~$\\pm$~\\StarNineRvErr\\ is essentially unconstrained and so cannot cali"
+  },
+  {
+   "line": 568,
+   "token": "3",
+   "context": "For the LMC and LMC2 extinction curves, we digitised the data from Figures 3 and 4 of \\citet{Gordon03} since the tabulated versions were not available at the ti"
+  },
+  {
+   "line": 568,
+   "token": "4",
+   "context": "For the LMC and LMC2 extinction curves, we digitised the data from Figures 3 and 4 of \\citet{Gordon03} since the tabulated versions were not available at the ti"
+  },
+  {
+   "line": 569,
+   "token": "3",
+   "context": "Comparing the digitised data at $x > 3\\, \\mu \\mathrm{m}^{-1}$ to the \\citet{FM90} fits of \\citet{Gordon03} to the corresponding sightlines gives mean residuals "
+  },
+  {
+   "line": 569,
+   "token": "1",
+   "context": "Comparing the digitised data at $x > 3\\, \\mu \\mathrm{m}^{-1}$ to the \\citet{FM90} fits of \\citet{Gordon03} to the corresponding sightlines gives mean residuals "
+  },
+  {
+   "line": 570,
+   "token": "0",
+   "context": "The RMS also includes deviations of the data itself from the FM90 fits, so it is an upper limit on the digitisation error but it is comparable to the sightline-"
+  },
+  {
+   "line": 572,
+   "token": "3",
+   "context": "Extinction in these plots is also given in the form of $E(\\lambda -V)/E(B-V)$, so they were converted to $A(\\lambda)/A(V)$ using the digitised data and $R(V)$ v"
+  },
+  {
+   "line": 576,
+   "token": "69",
+   "context": "We digitised all of them, but the digitised curve of Sk~$-$~69~206 is offset from the FM90 fit of \\citet{Gordon03} by \\SkTwozerosixOffset\\ in $A(\\lambda)/A(V)$,"
+  },
+  {
+   "line": 576,
+   "token": "206",
+   "context": "We digitised all of them, but the digitised curve of Sk~$-$~69~206 is offset from the FM90 fit of \\citet{Gordon03} by \\SkTwozerosixOffset\\ in $A(\\lambda)/A(V)$,"
+  },
+  {
+   "line": 576,
+   "token": "0",
+   "context": "We digitised all of them, but the digitised curve of Sk~$-$~69~206 is offset from the FM90 fit of \\citet{Gordon03} by \\SkTwozerosixOffset\\ in $A(\\lambda)/A(V)$,"
+  },
+  {
+   "line": 577,
+   "token": "69",
+   "context": "The sightline towards the star Sk~$-$69~256 in the LMC2 has an extremely low $R(V)$ of 0.64, which \\citet{Gordon03} attribute to poor JHK photometry, contaminat"
+  },
+  {
+   "line": 577,
+   "token": "256",
+   "context": "The sightline towards the star Sk~$-$69~256 in the LMC2 has an extremely low $R(V)$ of 0.64, which \\citet{Gordon03} attribute to poor JHK photometry, contaminat"
+  },
+  {
+   "line": 577,
+   "token": "0.64",
+   "context": "The sightline towards the star Sk~$-$69~256 in the LMC2 has an extremely low $R(V)$ of 0.64, which \\citet{Gordon03} attribute to poor JHK photometry, contaminat"
+  },
+  {
+   "line": 578,
+   "token": "100",
+   "context": "The digitised points did not have any associated uncertainties, so all the fits to the LMC and LMC2 sightlines were unweighted. Because of this, the unweighted "
+  },
+  {
+   "line": 578,
+   "token": "6",
+   "context": "The digitised points did not have any associated uncertainties, so all the fits to the LMC and LMC2 sightlines were unweighted. Because of this, the unweighted "
+  },
+  {
+   "line": 584,
+   "token": "4",
+   "context": "The average LMC and LMC2 extinction curves are given in Table~4 of \\citet{Gordon03}. Their uncertainty columns are identical to each other and, in \\GzeroErrShif"
+  },
+  {
+   "line": 586,
+   "token": "0.455",
+   "context": "In addition, the LMC $K$-band ($x = 0.455 \\, \\mu \\mathrm{m}^{-1}$) and LMC2 $H$-band ($0.606 \\, \\mu \\mathrm{m}^{-1}$) average extinctions are given as 0.030 and"
+  },
+  {
+   "line": 586,
+   "token": "1",
+   "context": "In addition, the LMC $K$-band ($x = 0.455 \\, \\mu \\mathrm{m}^{-1}$) and LMC2 $H$-band ($0.606 \\, \\mu \\mathrm{m}^{-1}$) average extinctions are given as 0.030 and"
+  },
+  {
+   "line": 586,
+   "token": "0.606",
+   "context": "In addition, the LMC $K$-band ($x = 0.455 \\, \\mu \\mathrm{m}^{-1}$) and LMC2 $H$-band ($0.606 \\, \\mu \\mathrm{m}^{-1}$) average extinctions are given as 0.030 and"
+  },
+  {
+   "line": 586,
+   "token": "1",
+   "context": "In addition, the LMC $K$-band ($x = 0.455 \\, \\mu \\mathrm{m}^{-1}$) and LMC2 $H$-band ($0.606 \\, \\mu \\mathrm{m}^{-1}$) average extinctions are given as 0.030 and"
+  },
+  {
+   "line": 586,
+   "token": "0.030",
+   "context": "In addition, the LMC $K$-band ($x = 0.455 \\, \\mu \\mathrm{m}^{-1}$) and LMC2 $H$-band ($0.606 \\, \\mu \\mathrm{m}^{-1}$) average extinctions are given as 0.030 and"
+  },
+  {
+   "line": 586,
+   "token": "0.097",
+   "context": "In addition, the LMC $K$-band ($x = 0.455 \\, \\mu \\mathrm{m}^{-1}$) and LMC2 $H$-band ($0.606 \\, \\mu \\mathrm{m}^{-1}$) average extinctions are given as 0.030 and"
+  },
+  {
+   "line": 586,
+   "token": "0.100",
+   "context": "In addition, the LMC $K$-band ($x = 0.455 \\, \\mu \\mathrm{m}^{-1}$) and LMC2 $H$-band ($0.606 \\, \\mu \\mathrm{m}^{-1}$) average extinctions are given as 0.030 and"
+  },
+  {
+   "line": 586,
+   "token": "0.150",
+   "context": "In addition, the LMC $K$-band ($x = 0.455 \\, \\mu \\mathrm{m}^{-1}$) and LMC2 $H$-band ($0.606 \\, \\mu \\mathrm{m}^{-1}$) average extinctions are given as 0.030 and"
+  },
+  {
+   "line": 648,
+   "token": "70",
+   "context": "The CCM curves were developed using 70 sightlines within the Milky Way."
+  },
+  {
+   "line": 652,
+   "token": "1",
+   "context": "These curves are constructed on the empirical finding by \\citet{Cardelli88} that $A(x)/A(V)$ is linear in $1/R(V)$ for all values of $x = 1/\\lambda$ in units of"
+  },
+  {
+   "line": 652,
+   "token": "1",
+   "context": "These curves are constructed on the empirical finding by \\citet{Cardelli88} that $A(x)/A(V)$ is linear in $1/R(V)$ for all values of $x = 1/\\lambda$ in units of"
+  },
+  {
+   "line": 652,
+   "token": "1",
+   "context": "These curves are constructed on the empirical finding by \\citet{Cardelli88} that $A(x)/A(V)$ is linear in $1/R(V)$ for all values of $x = 1/\\lambda$ in units of"
+  },
+  {
+   "line": 665,
+   "token": "3",
+   "context": "These curves have since been validated across different sight lines within the Milky Way by \\citet{Clayton00} and \\citet{Valencic04}, with the latter finding th"
+  },
+  {
+   "line": 665,
+   "token": "93\\%",
+   "context": "These curves have since been validated across different sight lines within the Milky Way by \\citet{Clayton00} and \\citet{Valencic04}, with the latter finding th"
+  },
+  {
+   "line": 665,
+   "token": "417",
+   "context": "These curves have since been validated across different sight lines within the Milky Way by \\citet{Clayton00} and \\citet{Valencic04}, with the latter finding th"
+  },
+  {
+   "line": 666,
+   "token": "912",
+   "context": "\\citet{Gordon23} derived a new $R(V)$-dependent relation covering 912 \\AA \\, and 32 $\\mu \\mathrm{m}$. This relationship varies with $(1/R(V) -1/3.1)$, where 3.1"
+  },
+  {
+   "line": 666,
+   "token": "32",
+   "context": "\\citet{Gordon23} derived a new $R(V)$-dependent relation covering 912 \\AA \\, and 32 $\\mu \\mathrm{m}$. This relationship varies with $(1/R(V) -1/3.1)$, where 3.1"
+  },
+  {
+   "line": 666,
+   "token": "1",
+   "context": "\\citet{Gordon23} derived a new $R(V)$-dependent relation covering 912 \\AA \\, and 32 $\\mu \\mathrm{m}$. This relationship varies with $(1/R(V) -1/3.1)$, where 3.1"
+  },
+  {
+   "line": 666,
+   "token": "-1",
+   "context": "\\citet{Gordon23} derived a new $R(V)$-dependent relation covering 912 \\AA \\, and 32 $\\mu \\mathrm{m}$. This relationship varies with $(1/R(V) -1/3.1)$, where 3.1"
+  },
+  {
+   "line": 666,
+   "token": "3.1",
+   "context": "\\citet{Gordon23} derived a new $R(V)$-dependent relation covering 912 \\AA \\, and 32 $\\mu \\mathrm{m}$. This relationship varies with $(1/R(V) -1/3.1)$, where 3.1"
+  },
+  {
+   "line": 666,
+   "token": "3.1",
+   "context": "\\citet{Gordon23} derived a new $R(V)$-dependent relation covering 912 \\AA \\, and 32 $\\mu \\mathrm{m}$. This relationship varies with $(1/R(V) -1/3.1)$, where 3.1"
+  },
+  {
+   "line": 690,
+   "token": "0.3",
+   "context": "The NIR sections ($0.3 \\, \\mu \\mathrm{m}^{-1} \\leq x < 1.1 \\, \\mu \\mathrm{m}^{-1}$) of both $a(x)$ and $b(x)$ are composed of a power law:"
+  },
+  {
+   "line": 690,
+   "token": "1",
+   "context": "The NIR sections ($0.3 \\, \\mu \\mathrm{m}^{-1} \\leq x < 1.1 \\, \\mu \\mathrm{m}^{-1}$) of both $a(x)$ and $b(x)$ are composed of a power law:"
+  },
+  {
+   "line": 690,
+   "token": "1.1",
+   "context": "The NIR sections ($0.3 \\, \\mu \\mathrm{m}^{-1} \\leq x < 1.1 \\, \\mu \\mathrm{m}^{-1}$) of both $a(x)$ and $b(x)$ are composed of a power law:"
+  },
+  {
+   "line": 690,
+   "token": "1",
+   "context": "The NIR sections ($0.3 \\, \\mu \\mathrm{m}^{-1} \\leq x < 1.1 \\, \\mu \\mathrm{m}^{-1}$) of both $a(x)$ and $b(x)$ are composed of a power law:"
+  },
+  {
+   "line": 693,
+   "token": "0.574",
+   "context": "a(x) = 0.574 \\,  x^{1.61}"
+  },
+  {
+   "line": 693,
+   "token": "61",
+   "context": "a(x) = 0.574 \\,  x^{1.61}"
+  },
+  {
+   "line": 697,
+   "token": "-0.527",
+   "context": "b(x) = -0.527 \\, x^{1.61}"
+  },
+  {
+   "line": 697,
+   "token": "61",
+   "context": "b(x) = -0.527 \\, x^{1.61}"
+  },
+  {
+   "line": 699,
+   "token": "1.1",
+   "context": "followed by a seventh-order polynomial for the optical part ($1.1 \\, \\mu \\mathrm{m}^{-1} \\leq x \\leq 3.3 \\, \\mu \\mathrm{m}^{-1}$):"
+  },
+  {
+   "line": 699,
+   "token": "1",
+   "context": "followed by a seventh-order polynomial for the optical part ($1.1 \\, \\mu \\mathrm{m}^{-1} \\leq x \\leq 3.3 \\, \\mu \\mathrm{m}^{-1}$):"
+  },
+  {
+   "line": 699,
+   "token": "3.3",
+   "context": "followed by a seventh-order polynomial for the optical part ($1.1 \\, \\mu \\mathrm{m}^{-1} \\leq x \\leq 3.3 \\, \\mu \\mathrm{m}^{-1}$):"
+  },
+  {
+   "line": 699,
+   "token": "1",
+   "context": "followed by a seventh-order polynomial for the optical part ($1.1 \\, \\mu \\mathrm{m}^{-1} \\leq x \\leq 3.3 \\, \\mu \\mathrm{m}^{-1}$):"
+  },
+  {
+   "line": 702,
+   "token": "1",
+   "context": "a(x) = 1 + 0.17699 \\, y -0.50447y^2 - 0.02427y^3 \\\\"
+  },
+  {
+   "line": 702,
+   "token": "0.17699",
+   "context": "a(x) = 1 + 0.17699 \\, y -0.50447y^2 - 0.02427y^3 \\\\"
+  },
+  {
+   "line": 702,
+   "token": "-0.50447",
+   "context": "a(x) = 1 + 0.17699 \\, y -0.50447y^2 - 0.02427y^3 \\\\"
+  },
+  {
+   "line": 702,
+   "token": "0.02427",
+   "context": "a(x) = 1 + 0.17699 \\, y -0.50447y^2 - 0.02427y^3 \\\\"
+  },
+  {
+   "line": 703,
+   "token": "0.72085",
+   "context": "+ 0.72085y^4 + 0.01979y^5 - 0.77530y^6 + 0.32999y^7"
+  },
+  {
+   "line": 703,
+   "token": "0.01979",
+   "context": "+ 0.72085y^4 + 0.01979y^5 - 0.77530y^6 + 0.32999y^7"
+  },
+  {
+   "line": 703,
+   "token": "0.77530",
+   "context": "+ 0.72085y^4 + 0.01979y^5 - 0.77530y^6 + 0.32999y^7"
+  },
+  {
+   "line": 703,
+   "token": "0.32999",
+   "context": "+ 0.72085y^4 + 0.01979y^5 - 0.77530y^6 + 0.32999y^7"
+  },
+  {
+   "line": 707,
+   "token": "1.41338",
+   "context": "b(x) = 1.41338y + 2.28305y^2 + 1.07233y^3 \\\\"
+  },
+  {
+   "line": 707,
+   "token": "2.28305",
+   "context": "b(x) = 1.41338y + 2.28305y^2 + 1.07233y^3 \\\\"
+  },
+  {
+   "line": 707,
+   "token": "1.07233",
+   "context": "b(x) = 1.41338y + 2.28305y^2 + 1.07233y^3 \\\\"
+  },
+  {
+   "line": 708,
+   "token": "5.38434",
+   "context": "- 5.38434y^4 - 0.62251y^5 + 5.30260y^6 -2.09002y^7"
+  },
+  {
+   "line": 708,
+   "token": "0.62251",
+   "context": "- 5.38434y^4 - 0.62251y^5 + 5.30260y^6 -2.09002y^7"
+  },
+  {
+   "line": 708,
+   "token": "5.30260",
+   "context": "- 5.38434y^4 - 0.62251y^5 + 5.30260y^6 -2.09002y^7"
+  },
+  {
+   "line": 708,
+   "token": "-2.09002",
+   "context": "- 5.38434y^4 - 0.62251y^5 + 5.30260y^6 -2.09002y^7"
+  },
+  {
+   "line": 712,
+   "token": "1.82",
+   "context": "where $y = (x-1.82)$."
+  },
+  {
+   "line": 727,
+   "token": "3.3",
+   "context": "The discrepancies between the \\citetalias{CCM89} Milky Way and the Magellanic Cloud extinction curves lie almost entirely in the UV segment of the curve \\citep{"
+  },
+  {
+   "line": 727,
+   "token": "1",
+   "context": "The discrepancies between the \\citetalias{CCM89} Milky Way and the Magellanic Cloud extinction curves lie almost entirely in the UV segment of the curve \\citep{"
+  },
+  {
+   "line": 734,
+   "token": "4.6",
+   "context": "a(x) = a_1 + a_2 \\, x + \\frac{a_3}{(x - 4.6)^2 + \\gamma} + F_a(x)"
+  },
+  {
+   "line": 740,
+   "token": "5.9",
+   "context": "f_{a1} \\, (x - 5.9)^2 + f_{a2} \\, (x - 5.9)^3, & 5.9 \\leq x \\leq 8 \\\\"
+  },
+  {
+   "line": 740,
+   "token": "5.9",
+   "context": "f_{a1} \\, (x - 5.9)^2 + f_{a2} \\, (x - 5.9)^3, & 5.9 \\leq x \\leq 8 \\\\"
+  },
+  {
+   "line": 740,
+   "token": "5.9",
+   "context": "f_{a1} \\, (x - 5.9)^2 + f_{a2} \\, (x - 5.9)^3, & 5.9 \\leq x \\leq 8 \\\\"
+  },
+  {
+   "line": 740,
+   "token": "8",
+   "context": "f_{a1} \\, (x - 5.9)^2 + f_{a2} \\, (x - 5.9)^3, & 5.9 \\leq x \\leq 8 \\\\"
+  },
+  {
+   "line": 741,
+   "token": "0",
+   "context": "0, & x < 5.9"
+  },
+  {
+   "line": 741,
+   "token": "5.9",
+   "context": "0, & x < 5.9"
+  },
+  {
+   "line": 747,
+   "token": "4.6",
+   "context": "b(x) = b_1 + b_2 \\, x + \\frac{b_3}{(x - 4.6)^2 + \\gamma} + F_b(x)"
+  },
+  {
+   "line": 753,
+   "token": "5.9",
+   "context": "f_{b1} \\, (x - 5.9)^2 + f_{b2} \\, (x - 5.9)^3, & 5.9 \\leq x \\leq 8\\\\"
+  },
+  {
+   "line": 753,
+   "token": "5.9",
+   "context": "f_{b1} \\, (x - 5.9)^2 + f_{b2} \\, (x - 5.9)^3, & 5.9 \\leq x \\leq 8\\\\"
+  },
+  {
+   "line": 753,
+   "token": "5.9",
+   "context": "f_{b1} \\, (x - 5.9)^2 + f_{b2} \\, (x - 5.9)^3, & 5.9 \\leq x \\leq 8\\\\"
+  },
+  {
+   "line": 753,
+   "token": "8",
+   "context": "f_{b1} \\, (x - 5.9)^2 + f_{b2} \\, (x - 5.9)^3, & 5.9 \\leq x \\leq 8\\\\"
+  },
+  {
+   "line": 754,
+   "token": "0",
+   "context": "0, & x < 5.9"
+  },
+  {
+   "line": 754,
+   "token": "5.9",
+   "context": "0, & x < 5.9"
+  },
+  {
+   "line": 759,
+   "token": "3.3",
+   "context": "We fit the UV segment to data with $3.3 < x \\leq$ \\XMax\\ $\\mu \\mathrm{m}^{-1}$ so the equations are defined only up to this limit; at larger $x$, the curves are"
+  },
+  {
+   "line": 759,
+   "token": "1",
+   "context": "We fit the UV segment to data with $3.3 < x \\leq$ \\XMax\\ $\\mu \\mathrm{m}^{-1}$ so the equations are defined only up to this limit; at larger $x$, the curves are"
+  },
+  {
+   "line": 785,
+   "token": "3.3",
+   "context": "The first is continuity at the UV-optical breakpoint, $x = 3.3\\,\\mu\\mathrm{m}^{-1}$."
+  },
+  {
+   "line": 785,
+   "token": "1",
+   "context": "The first is continuity at the UV-optical breakpoint, $x = 3.3\\,\\mu\\mathrm{m}^{-1}$."
+  },
+  {
+   "line": 786,
+   "token": "3030",
+   "context": "At this wavelength ($\\lambda = 3030$ \\AA) the CCM optical polynomials give $a(3.3) = 0.66208$ and $b(3.3) = 3.53402$,"
+  },
+  {
+   "line": 786,
+   "token": "3.3",
+   "context": "At this wavelength ($\\lambda = 3030$ \\AA) the CCM optical polynomials give $a(3.3) = 0.66208$ and $b(3.3) = 3.53402$,"
+  },
+  {
+   "line": 786,
+   "token": "0.66208",
+   "context": "At this wavelength ($\\lambda = 3030$ \\AA) the CCM optical polynomials give $a(3.3) = 0.66208$ and $b(3.3) = 3.53402$,"
+  },
+  {
+   "line": 786,
+   "token": "3.3",
+   "context": "At this wavelength ($\\lambda = 3030$ \\AA) the CCM optical polynomials give $a(3.3) = 0.66208$ and $b(3.3) = 3.53402$,"
+  },
+  {
+   "line": 786,
+   "token": "3.53402",
+   "context": "At this wavelength ($\\lambda = 3030$ \\AA) the CCM optical polynomials give $a(3.3) = 0.66208$ and $b(3.3) = 3.53402$,"
+  },
+  {
+   "line": 795,
+   "token": "2175",
+   "context": "The second constraint concerns the 2175~\\AA \\, bump."
+  },
+  {
+   "line": 796,
+   "token": "4.6",
+   "context": "We fix its center at $x = 4.6\\,\\mu\\mathrm{m}^{-1}$ and use a single width, $\\gamma$, in both $a(x)$ and $b(x)$."
+  },
+  {
+   "line": 796,
+   "token": "1",
+   "context": "We fix its center at $x = 4.6\\,\\mu\\mathrm{m}^{-1}$ and use a single width, $\\gamma$, in both $a(x)$ and $b(x)$."
+  },
+  {
+   "line": 797,
+   "token": "4.67",
+   "context": "This is a departure from \\citetalias{CCM89}, who used different centres ($4.67$ and $4.62\\,\\mu\\mathrm{m}^{-1}$) and widths ($\\gamma = 0.341$ and $0.263$) in $a("
+  },
+  {
+   "line": 797,
+   "token": "4.62",
+   "context": "This is a departure from \\citetalias{CCM89}, who used different centres ($4.67$ and $4.62\\,\\mu\\mathrm{m}^{-1}$) and widths ($\\gamma = 0.341$ and $0.263$) in $a("
+  },
+  {
+   "line": 797,
+   "token": "1",
+   "context": "This is a departure from \\citetalias{CCM89}, who used different centres ($4.67$ and $4.62\\,\\mu\\mathrm{m}^{-1}$) and widths ($\\gamma = 0.341$ and $0.263$) in $a("
+  },
+  {
+   "line": 797,
+   "token": "0.341",
+   "context": "This is a departure from \\citetalias{CCM89}, who used different centres ($4.67$ and $4.62\\,\\mu\\mathrm{m}^{-1}$) and widths ($\\gamma = 0.341$ and $0.263$) in $a("
+  },
+  {
+   "line": 797,
+   "token": "0.263",
+   "context": "This is a departure from \\citetalias{CCM89}, who used different centres ($4.67$ and $4.62\\,\\mu\\mathrm{m}^{-1}$) and widths ($\\gamma = 0.341$ and $0.263$) in $a("
+  },
+  {
+   "line": 800,
+   "token": "4.36",
+   "context": "In the LMC and LMC2, the bump centres of the individual sightlines lie between 4.36 and 4.72 $\\mu \\mathrm{m}^{-1}$ \\citep{Gordon03}, within about 5\\% of the fix"
+  },
+  {
+   "line": 800,
+   "token": "4.72",
+   "context": "In the LMC and LMC2, the bump centres of the individual sightlines lie between 4.36 and 4.72 $\\mu \\mathrm{m}^{-1}$ \\citep{Gordon03}, within about 5\\% of the fix"
+  },
+  {
+   "line": 800,
+   "token": "1",
+   "context": "In the LMC and LMC2, the bump centres of the individual sightlines lie between 4.36 and 4.72 $\\mu \\mathrm{m}^{-1}$ \\citep{Gordon03}, within about 5\\% of the fix"
+  },
+  {
+   "line": 800,
+   "token": "5\\%",
+   "context": "In the LMC and LMC2, the bump centres of the individual sightlines lie between 4.36 and 4.72 $\\mu \\mathrm{m}^{-1}$ \\citep{Gordon03}, within about 5\\% of the fix"
+  },
+  {
+   "line": 800,
+   "token": "4.6",
+   "context": "In the LMC and LMC2, the bump centres of the individual sightlines lie between 4.36 and 4.72 $\\mu \\mathrm{m}^{-1}$ \\citep{Gordon03}, within about 5\\% of the fix"
+  },
+  {
+   "line": 800,
+   "token": "1",
+   "context": "In the LMC and LMC2, the bump centres of the individual sightlines lie between 4.36 and 4.72 $\\mu \\mathrm{m}^{-1}$ \\citep{Gordon03}, within about 5\\% of the fix"
+  },
+  {
+   "line": 802,
+   "token": "2",
+   "context": "The width parameter $\\gamma$ is the square of a half-width in $x$; the full widths, $2\\sqrt{\\gamma}$, are \\SmcFwhm~$\\mu\\mathrm{m}^{-1}$ for the SMC, \\LmcFwhm~$\\"
+  },
+  {
+   "line": 802,
+   "token": "1",
+   "context": "The width parameter $\\gamma$ is the square of a half-width in $x$; the full widths, $2\\sqrt{\\gamma}$, are \\SmcFwhm~$\\mu\\mathrm{m}^{-1}$ for the SMC, \\LmcFwhm~$\\"
+  },
+  {
+   "line": 802,
+   "token": "1",
+   "context": "The width parameter $\\gamma$ is the square of a half-width in $x$; the full widths, $2\\sqrt{\\gamma}$, are \\SmcFwhm~$\\mu\\mathrm{m}^{-1}$ for the SMC, \\LmcFwhm~$\\"
+  },
+  {
+   "line": 802,
+   "token": "1",
+   "context": "The width parameter $\\gamma$ is the square of a half-width in $x$; the full widths, $2\\sqrt{\\gamma}$, are \\SmcFwhm~$\\mu\\mathrm{m}^{-1}$ for the SMC, \\LmcFwhm~$\\"
+  },
+  {
+   "line": 803,
+   "token": "3.02",
+   "context": "In the SMC, the bump term is small, with $a_3 =$ \\SmcAthree\\ and $b_3 =$ \\SmcBthree\\ (Table~\\ref{tab:pars}); at $R(V) = 3.02$ it adds \\SmcBumpTerm\\ to $A(x)/A(V"
+  },
+  {
+   "line": 803,
+   "token": "2175",
+   "context": "In the SMC, the bump term is small, with $a_3 =$ \\SmcAthree\\ and $b_3 =$ \\SmcBthree\\ (Table~\\ref{tab:pars}); at $R(V) = 3.02$ it adds \\SmcBumpTerm\\ to $A(x)/A(V"
+  },
+  {
+   "line": 815,
+   "token": "9",
+   "context": "With these constraints, the UV segment has 9 free coefficients for the SMC, and 7 for the LMC and LMC2."
+  },
+  {
+   "line": 815,
+   "token": "7",
+   "context": "With these constraints, the UV segment has 9 free coefficients for the SMC, and 7 for the LMC and LMC2."
+  },
+  {
+   "line": 817,
+   "token": "0",
+   "context": "A fit with $f_{a2} = f_{b2} = 0$ changes $\\Delta_R$ by \\CfiveDRPp\\ percentage points and the $\\chi^2$ to the average by a factor of \\CfiveChiRatio, and moves th"
+  },
+  {
+   "line": 827,
+   "token": "1",
+   "context": "The procedure starts by fitting a linear polynomial $a_i+b_i/R(V)$ between $A(x_i)/A(V)$ of the different sightlines and $1/R(V)$ for different values of $x_i$."
+  },
+  {
+   "line": 831,
+   "token": "9",
+   "context": "Since this method starts with a linear regression along the sightline extinctions, we need a sample size large enough and with a sufficiently wide sweep in $R(V"
+  },
+  {
+   "line": 831,
+   "token": "8",
+   "context": "Since this method starts with a linear regression along the sightline extinctions, we need a sample size large enough and with a sufficiently wide sweep in $R(V"
+  },
+  {
+   "line": 832,
+   "token": "3.15",
+   "context": "Furthermore, the LMC sightlines have a short $R(V)$ span of 3.15--3.96, a range that is only about \\LmcRvSpanOverSig\\ times the typical uncertainty of an indivi"
+  },
+  {
+   "line": 832,
+   "token": "-3.96",
+   "context": "Furthermore, the LMC sightlines have a short $R(V)$ span of 3.15--3.96, a range that is only about \\LmcRvSpanOverSig\\ times the typical uncertainty of an indivi"
+  },
+  {
+   "line": 833,
+   "token": "2400",
+   "context": "Figure~\\ref{fig:ccm_lmc_smc} illustrates this at a representative wavelength of 2400\\,\\AA: the LMC points are clustered in $1/R(V)$, whereas the SMC points span"
+  },
+  {
+   "line": 833,
+   "token": "1",
+   "context": "Figure~\\ref{fig:ccm_lmc_smc} illustrates this at a representative wavelength of 2400\\,\\AA: the LMC points are clustered in $1/R(V)$, whereas the SMC points span"
+  },
+  {
+   "line": 834,
+   "token": "69",
+   "context": "The LMC2 sample covers a wider range, but its slope is largely set by a single sightline, Sk~$-$69~265, at $1/R(V) \\approx 0.6$."
+  },
+  {
+   "line": 834,
+   "token": "265",
+   "context": "The LMC2 sample covers a wider range, but its slope is largely set by a single sightline, Sk~$-$69~265, at $1/R(V) \\approx 0.6$."
+  },
+  {
+   "line": 834,
+   "token": "1",
+   "context": "The LMC2 sample covers a wider range, but its slope is largely set by a single sightline, Sk~$-$69~265, at $1/R(V) \\approx 0.6$."
+  },
+  {
+   "line": 834,
+   "token": "0.6",
+   "context": "The LMC2 sample covers a wider range, but its slope is largely set by a single sightline, Sk~$-$69~265, at $1/R(V) \\approx 0.6$."
+  },
+  {
+   "line": 837,
+   "token": "2.76",
+   "context": "For the LMC2, the diversity of shapes in the sightlines results a curve that lies above the average at the nominal $R(V)$ of 2.76 and has a wider UV bump."
+  },
+  {
+   "line": 840,
+   "token": "2",
+   "context": "In the SMC, where the sample is larger and spans $R(V) = 2$--5.6, we find that the curve reconstructed from the $a_i$ and $b_i$ at $R(V) = 3.02$ follows the sha"
+  },
+  {
+   "line": 840,
+   "token": "-5.6",
+   "context": "In the SMC, where the sample is larger and spans $R(V) = 2$--5.6, we find that the curve reconstructed from the $a_i$ and $b_i$ at $R(V) = 3.02$ follows the sha"
+  },
+  {
+   "line": 840,
+   "token": "3.02",
+   "context": "In the SMC, where the sample is larger and spans $R(V) = 2$--5.6, we find that the curve reconstructed from the $a_i$ and $b_i$ at $R(V) = 3.02$ follows the sha"
+  },
+  {
+   "line": 901,
+   "token": "2400",
+   "context": "\\caption{Extinction at 2400 \\AA \\, vs $R(V)^{-1}$ for the calibrating sightlines of the SMC, LMC and LMC2. Solid lines: our curves over the $R(V)$ range of each"
+  },
+  {
+   "line": 901,
+   "token": "1",
+   "context": "\\caption{Extinction at 2400 \\AA \\, vs $R(V)^{-1}$ for the calibrating sightlines of the SMC, LMC and LMC2. Solid lines: our curves over the $R(V)$ range of each"
+  },
+  {
+   "line": 901,
+   "token": "1",
+   "context": "\\caption{Extinction at 2400 \\AA \\, vs $R(V)^{-1}$ for the calibrating sightlines of the SMC, LMC and LMC2. Solid lines: our curves over the $R(V)$ range of each"
+  },
+  {
+   "line": 901,
+   "token": "1",
+   "context": "\\caption{Extinction at 2400 \\AA \\, vs $R(V)^{-1}$ for the calibrating sightlines of the SMC, LMC and LMC2. Solid lines: our curves over the $R(V)$ range of each"
+  },
+  {
+   "line": 914,
+   "token": "3.02",
+   "context": "We first fit equations~\\ref{eq:ccm}, \\ref{eq:ccm_a} and \\ref{eq:ccm_b} directly to the UV part of each average curve at its nominal $R(V)$ (3.02 for the SMC, 3."
+  },
+  {
+   "line": 914,
+   "token": "3.41",
+   "context": "We first fit equations~\\ref{eq:ccm}, \\ref{eq:ccm_a} and \\ref{eq:ccm_b} directly to the UV part of each average curve at its nominal $R(V)$ (3.02 for the SMC, 3."
+  },
+  {
+   "line": 914,
+   "token": "2.76",
+   "context": "We first fit equations~\\ref{eq:ccm}, \\ref{eq:ccm_a} and \\ref{eq:ccm_b} directly to the UV part of each average curve at its nominal $R(V)$ (3.02 for the SMC, 3."
+  },
+  {
+   "line": 927,
+   "token": "2",
+   "context": "The coefficients of all three families are bounded by the same box (Table~\\ref{tab:bounds}), and their uncertainties are estimated using \\NBoot\\ bootstrap resam"
+  },
+  {
+   "line": 1015,
+   "token": "1",
+   "context": "When fitted to the full average curves, ($x \\leq$~\\XMax~$\\mu \\mathrm{m}^{-1}$) with $R(V)$ free, the three functional forms return $R(V) = $~\\SmcRvAvg~$\\pm$~\\Sm"
+  },
+  {
+   "line": 1024,
+   "token": "1",
+   "context": "In the LMC and LMC2, these values are below 1 because the uncertainties derived from the sightline scatter are larger than the measurement errors of the average"
+  },
+  {
+   "line": 1040,
+   "token": "3.02",
+   "context": "\\caption{The SMC, LMC and LMC2 functional forms (solid line) at the nominal $R(V)$ of the published averages: 3.02, 3.41 and 2.76. The dashed and dotted lines s"
+  },
+  {
+   "line": 1040,
+   "token": "3.41",
+   "context": "\\caption{The SMC, LMC and LMC2 functional forms (solid line) at the nominal $R(V)$ of the published averages: 3.02, 3.41 and 2.76. The dashed and dotted lines s"
+  },
+  {
+   "line": 1040,
+   "token": "2.76",
+   "context": "\\caption{The SMC, LMC and LMC2 functional forms (solid line) at the nominal $R(V)$ of the published averages: 3.02, 3.41 and 2.76. The dashed and dotted lines s"
+  },
+  {
+   "line": 1040,
+   "token": "2.0",
+   "context": "\\caption{The SMC, LMC and LMC2 functional forms (solid line) at the nominal $R(V)$ of the published averages: 3.02, 3.41 and 2.76. The dashed and dotted lines s"
+  },
+  {
+   "line": 1040,
+   "token": "-5.6",
+   "context": "\\caption{The SMC, LMC and LMC2 functional forms (solid line) at the nominal $R(V)$ of the published averages: 3.02, 3.41 and 2.76. The dashed and dotted lines s"
+  },
+  {
+   "line": 1040,
+   "token": "3.15",
+   "context": "\\caption{The SMC, LMC and LMC2 functional forms (solid line) at the nominal $R(V)$ of the published averages: 3.02, 3.41 and 2.76. The dashed and dotted lines s"
+  },
+  {
+   "line": 1040,
+   "token": "-3.96",
+   "context": "\\caption{The SMC, LMC and LMC2 functional forms (solid line) at the nominal $R(V)$ of the published averages: 3.02, 3.41 and 2.76. The dashed and dotted lines s"
+  },
+  {
+   "line": 1040,
+   "token": "1.68",
+   "context": "\\caption{The SMC, LMC and LMC2 functional forms (solid line) at the nominal $R(V)$ of the published averages: 3.02, 3.41 and 2.76. The dashed and dotted lines s"
+  },
+  {
+   "line": 1040,
+   "token": "-3.41",
+   "context": "\\caption{The SMC, LMC and LMC2 functional forms (solid line) at the nominal $R(V)$ of the published averages: 3.02, 3.41 and 2.76. The dashed and dotted lines s"
+  },
+  {
+   "line": 1040,
+   "token": "8",
+   "context": "\\caption{The SMC, LMC and LMC2 functional forms (solid line) at the nominal $R(V)$ of the published averages: 3.02, 3.41 and 2.76. The dashed and dotted lines s"
+  },
+  {
+   "line": 1040,
+   "token": "1",
+   "context": "\\caption{The SMC, LMC and LMC2 functional forms (solid line) at the nominal $R(V)$ of the published averages: 3.02, 3.41 and 2.76. The dashed and dotted lines s"
+  },
+  {
+   "line": 1040,
+   "token": "3.3",
+   "context": "\\caption{The SMC, LMC and LMC2 functional forms (solid line) at the nominal $R(V)$ of the published averages: 3.02, 3.41 and 2.76. The dashed and dotted lines s"
+  },
+  {
+   "line": 1040,
+   "token": "1",
+   "context": "\\caption{The SMC, LMC and LMC2 functional forms (solid line) at the nominal $R(V)$ of the published averages: 3.02, 3.41 and 2.76. The dashed and dotted lines s"
+  },
+  {
+   "line": 1089,
+   "token": "0.54",
+   "context": "The LMC2 improvement is smaller because of the diversity of shapes among the LMC2 sightlines: their UV bump widths vary between 0.54 and 1.9~$\\mu \\mathrm{m}^{-1"
+  },
+  {
+   "line": 1089,
+   "token": "1.9",
+   "context": "The LMC2 improvement is smaller because of the diversity of shapes among the LMC2 sightlines: their UV bump widths vary between 0.54 and 1.9~$\\mu \\mathrm{m}^{-1"
+  },
+  {
+   "line": 1089,
+   "token": "1",
+   "context": "The LMC2 improvement is smaller because of the diversity of shapes among the LMC2 sightlines: their UV bump widths vary between 0.54 and 1.9~$\\mu \\mathrm{m}^{-1"
+  },
+  {
+   "line": 1089,
+   "token": "-0.3",
+   "context": "The LMC2 improvement is smaller because of the diversity of shapes among the LMC2 sightlines: their UV bump widths vary between 0.54 and 1.9~$\\mu \\mathrm{m}^{-1"
+  },
+  {
+   "line": 1089,
+   "token": "0.4",
+   "context": "The LMC2 improvement is smaller because of the diversity of shapes among the LMC2 sightlines: their UV bump widths vary between 0.54 and 1.9~$\\mu \\mathrm{m}^{-1"
+  },
+  {
+   "line": 1089,
+   "token": "0",
+   "context": "The LMC2 improvement is smaller because of the diversity of shapes among the LMC2 sightlines: their UV bump widths vary between 0.54 and 1.9~$\\mu \\mathrm{m}^{-1"
+  },
+  {
+   "line": 1099,
+   "token": "2",
+   "context": "When evaluated at the photometric $R(V)$ values for each sightline, the SMC functional form reproduces the UV extinction of the \\SmcNCal\\ calibrating sightlines"
+  },
+  {
+   "line": 1101,
+   "token": "1",
+   "context": "These reduced $\\chi^2$ values are computed using the measurement uncertainties only, so values above 1 reflect sightline-to-sightline differences that a one-par"
+  },
+  {
+   "line": 1108,
+   "token": "214",
+   "context": "The first sightline AzV~214 has a reduced $\\chi^2$ of \\AzvtwoonefourChi\\ at its photometric $R(V)$ of \\AzvtwoonefourRvPub~$\\pm$~\\AzvtwoonefourRvErr\\ and its bes"
+  },
+  {
+   "line": 1110,
+   "token": "5",
+   "context": "The second sightline, SMC~5-398, has a reduced $\\chi^2$ of \\SmcfivethreenineeightChi\\ at its photometric $R(V)$, but its residuals decrease linearly with $x$, i"
+  },
+  {
+   "line": 1110,
+   "token": "-398",
+   "context": "The second sightline, SMC~5-398, has a reduced $\\chi^2$ of \\SmcfivethreenineeightChi\\ at its photometric $R(V)$, but its residuals decrease linearly with $x$, i"
+  },
+  {
+   "line": 1147,
+   "token": "16",
+   "context": "\\caption{Residuals of the calibrating sightlines from the SMC, LMC and LMC2 curves at their photometric $R(V)$ (grey). The red, blue and green lines denote the "
+  },
+  {
+   "line": 1147,
+   "token": "-84",
+   "context": "\\caption{Residuals of the calibrating sightlines from the SMC, LMC and LMC2 curves at their photometric $R(V)$ (grey). The red, blue and green lines denote the "
+  },
+  {
+   "line": 1147,
+   "token": "0.15",
+   "context": "\\caption{Residuals of the calibrating sightlines from the SMC, LMC and LMC2 curves at their photometric $R(V)$ (grey). The red, blue and green lines denote the "
+  },
+  {
+   "line": 1147,
+   "token": "1",
+   "context": "\\caption{Residuals of the calibrating sightlines from the SMC, LMC and LMC2 curves at their photometric $R(V)$ (grey). The red, blue and green lines denote the "
+  },
+  {
+   "line": 1152,
+   "token": "16",
+   "context": "The median residual of each family of curves is shown using the thick line, with the shaded region representing the 16th--84th percentile range around the media"
+  },
+  {
+   "line": 1152,
+   "token": "-84",
+   "context": "The median residual of each family of curves is shown using the thick line, with the shaded region representing the 16th--84th percentile range around the media"
+  },
+  {
+   "line": 1160,
+   "token": "3",
+   "context": "The LMC2 extinction curve obtained using the least-squares fit along the sightlines requires a higher average $R(V)$ value of about 3 to recover the average ext"
+  },
+  {
+   "line": 1161,
+   "token": "2.76",
+   "context": "By forcing a fit to the average extinction curve at the nominal $R(V)$ of 2.76, we introduce a bias in the recovered $R(V)$ values."
+  },
+  {
+   "line": 1182,
+   "token": "10\\%",
+   "context": "In the LMC and LMC2, the optical-NIR fit also recovers $R(V)$ within 10\\% of the photometric value for more sightlines than the UV fit: \\LmcNWithinTenKopt\\ of \\"
+  },
+  {
+   "line": 1183,
+   "token": "10\\%",
+   "context": "In the SMC, the UV fit gives the lower $\\Delta_R$, but the optical-NIR fit is within 10\\% for more sightlines (\\SmcNWithinTenKopt\\ of \\SmcNCal\\ sightlines using"
+  },
+  {
+   "line": 1248,
+   "token": "12",
+   "context": "\\caption{Best-fitting against photometric $R(V)$ for the calibrating sightlines of the SMC, LMC and LMC2 (MR~12~Star~9, which is not used in the calibration, is"
+  },
+  {
+   "line": 1248,
+   "token": "9",
+   "context": "\\caption{Best-fitting against photometric $R(V)$ for the calibrating sightlines of the SMC, LMC and LMC2 (MR~12~Star~9, which is not used in the calibration, is"
+  },
+  {
+   "line": 1248,
+   "token": "3.3",
+   "context": "\\caption{Best-fitting against photometric $R(V)$ for the calibrating sightlines of the SMC, LMC and LMC2 (MR~12~Star~9, which is not used in the calibration, is"
+  },
+  {
+   "line": 1248,
+   "token": "1",
+   "context": "\\caption{Best-fitting against photometric $R(V)$ for the calibrating sightlines of the SMC, LMC and LMC2 (MR~12~Star~9, which is not used in the calibration, is"
+  },
+  {
+   "line": 1248,
+   "token": "10",
+   "context": "\\caption{Best-fitting against photometric $R(V)$ for the calibrating sightlines of the SMC, LMC and LMC2 (MR~12~Star~9, which is not used in the calibration, is"
+  },
+  {
+   "line": 1264,
+   "token": "0",
+   "context": "There are a few different sources of uncertainty in the data. The first is due to the fact that the extinction along the LMC and LMC2 sightlines were obtained b"
+  },
+  {
+   "line": 1274,
+   "token": "16",
+   "context": "To check how much these uncertainties impact the final model, we redraw the photometric $R(V)$ of the SMC sightlines within its uncertainties \\NMc\\ times using "
+  },
+  {
+   "line": 1274,
+   "token": "-84",
+   "context": "To check how much these uncertainties impact the final model, we redraw the photometric $R(V)$ of the SMC sightlines within its uncertainties \\NMc\\ times using "
+  },
+  {
+   "line": 1289,
+   "token": "5",
+   "context": "These are smaller than the photometric uncertainties and do not account for systematic errors. Systematic deviations are best identified through residuals, as s"
+  },
+  {
+   "line": 1289,
+   "token": "-398",
+   "context": "These are smaller than the photometric uncertainties and do not account for systematic errors. Systematic deviations are best identified through residuals, as s"
+  },
+  {
+   "line": 1293,
+   "token": "16",
+   "context": "Half the 16th-84th percentile range of the residuals (Figure~\\ref{fig:residual}) at $x=4 \\, \\mu \\mathrm{m}^{-1}$ is \\SmcScatFour, \\LmcScatFour\\ and \\LmctwoScatF"
+  },
+  {
+   "line": 1293,
+   "token": "84",
+   "context": "Half the 16th-84th percentile range of the residuals (Figure~\\ref{fig:residual}) at $x=4 \\, \\mu \\mathrm{m}^{-1}$ is \\SmcScatFour, \\LmcScatFour\\ and \\LmctwoScatF"
+  },
+  {
+   "line": 1293,
+   "token": "4",
+   "context": "Half the 16th-84th percentile range of the residuals (Figure~\\ref{fig:residual}) at $x=4 \\, \\mu \\mathrm{m}^{-1}$ is \\SmcScatFour, \\LmcScatFour\\ and \\LmctwoScatF"
+  },
+  {
+   "line": 1293,
+   "token": "1",
+   "context": "Half the 16th-84th percentile range of the residuals (Figure~\\ref{fig:residual}) at $x=4 \\, \\mu \\mathrm{m}^{-1}$ is \\SmcScatFour, \\LmcScatFour\\ and \\LmctwoScatF"
+  },
+  {
+   "line": 1293,
+   "token": "8",
+   "context": "Half the 16th-84th percentile range of the residuals (Figure~\\ref{fig:residual}) at $x=4 \\, \\mu \\mathrm{m}^{-1}$ is \\SmcScatFour, \\LmcScatFour\\ and \\LmctwoScatF"
+  },
+  {
+   "line": 1293,
+   "token": "1",
+   "context": "Half the 16th-84th percentile range of the residuals (Figure~\\ref{fig:residual}) at $x=4 \\, \\mu \\mathrm{m}^{-1}$ is \\SmcScatFour, \\LmcScatFour\\ and \\LmctwoScatF"
+  },
+  {
+   "line": 1411,
+   "token": "1.0",
+   "context": "x = 1.0 / np.array([0.15, 0.22, 0.44, 0.55, 2.2])"
+  },
+  {
+   "line": 1411,
+   "token": "0.15",
+   "context": "x = 1.0 / np.array([0.15, 0.22, 0.44, 0.55, 2.2])"
+  },
+  {
+   "line": 1411,
+   "token": "0.22",
+   "context": "x = 1.0 / np.array([0.15, 0.22, 0.44, 0.55, 2.2])"
+  },
+  {
+   "line": 1411,
+   "token": "0.44",
+   "context": "x = 1.0 / np.array([0.15, 0.22, 0.44, 0.55, 2.2])"
+  },
+  {
+   "line": 1411,
+   "token": "0.55",
+   "context": "x = 1.0 / np.array([0.15, 0.22, 0.44, 0.55, 2.2])"
+  },
+  {
+   "line": 1411,
+   "token": "2.2",
+   "context": "x = 1.0 / np.array([0.15, 0.22, 0.44, 0.55, 2.2])"
+  },
+  {
+   "line": 1413,
+   "token": "2.76",
+   "context": "# A(lambda)/A(V) at R(V) = 2.76:"
+  },
+  {
+   "line": 1414,
+   "token": "2.76",
+   "context": "alav = LMC2Extinction.axav(x, 2.76)"
+  },
+  {
+   "line": 1419,
+   "token": "456",
+   "context": "For the observed data, our curves can also be used to identify the extinction curve which provides the best fit. We illustrate this using the example of the SMC"
+  },
+  {
+   "line": 1428,
+   "token": "4",
+   "context": "At its photometric $R(V)$ (\\AzvRvGtwofour~$\\pm$~\\AzvRvGtwofourErr; \\citealp{Gordon24}), extinction towards AzV~456 is best described by the LMC2 curve, with a r"
+  },
+  {
+   "line": 1428,
+   "token": "456",
+   "context": "At its photometric $R(V)$ (\\AzvRvGtwofour~$\\pm$~\\AzvRvGtwofourErr; \\citealp{Gordon24}), extinction towards AzV~456 is best described by the LMC2 curve, with a r"
+  },
+  {
+   "line": 1432,
+   "token": "456",
+   "context": "The fits are also shown in Figure~\\ref{fig:example1}: the upper panel shows the reddening of the sightline with the best-fitting curves, and the lower panel the"
+  },
+  {
+   "line": 1439,
+   "token": "456",
+   "context": "\\caption{Upper panel: the reddening $E(\\lambda-V)/E(B-V)$ of AzV~456 (grey circles; binned to a resolution of 10 \\AA \\, for display, the fits use the unbinned d"
+  },
+  {
+   "line": 1439,
+   "token": "10",
+   "context": "\\caption{Upper panel: the reddening $E(\\lambda-V)/E(B-V)$ of AzV~456 (grey circles; binned to a resolution of 10 \\AA \\, for display, the fits use the unbinned d"
+  },
+  {
+   "line": 1439,
+   "token": "1",
+   "context": "\\caption{Upper panel: the reddening $E(\\lambda-V)/E(B-V)$ of AzV~456 (grey circles; binned to a resolution of 10 \\AA \\, for display, the fits use the unbinned d"
+  },
+  {
+   "line": 1480,
+   "token": "1",
+   "context": "Each extinction curve has a range of $R(V)$ within which it can be considered as valid based on the sightlines used to develop the curve. Limiting the validity "
+  },
+  {
+   "line": 1480,
+   "token": "1",
+   "context": "Each extinction curve has a range of $R(V)$ within which it can be considered as valid based on the sightlines used to develop the curve. Limiting the validity "
+  },
+  {
+   "line": 1484,
+   "token": "0.455",
+   "context": "The use of the extinction curve should also be limited to the wavelength range $0.455\\, \\mu \\mathrm{m}^{-1} \\leq x \\leq 8 \\, \\mu \\mathrm{m}^{-1}$ because beyond"
+  },
+  {
+   "line": 1484,
+   "token": "1",
+   "context": "The use of the extinction curve should also be limited to the wavelength range $0.455\\, \\mu \\mathrm{m}^{-1} \\leq x \\leq 8 \\, \\mu \\mathrm{m}^{-1}$ because beyond"
+  },
+  {
+   "line": 1484,
+   "token": "8",
+   "context": "The use of the extinction curve should also be limited to the wavelength range $0.455\\, \\mu \\mathrm{m}^{-1} \\leq x \\leq 8 \\, \\mu \\mathrm{m}^{-1}$ because beyond"
+  },
+  {
+   "line": 1484,
+   "token": "1",
+   "context": "The use of the extinction curve should also be limited to the wavelength range $0.455\\, \\mu \\mathrm{m}^{-1} \\leq x \\leq 8 \\, \\mu \\mathrm{m}^{-1}$ because beyond"
+  },
+  {
+   "line": 1484,
+   "token": "8",
+   "context": "The use of the extinction curve should also be limited to the wavelength range $0.455\\, \\mu \\mathrm{m}^{-1} \\leq x \\leq 8 \\, \\mu \\mathrm{m}^{-1}$ because beyond"
+  },
+  {
+   "line": 1484,
+   "token": "1",
+   "context": "The use of the extinction curve should also be limited to the wavelength range $0.455\\, \\mu \\mathrm{m}^{-1} \\leq x \\leq 8 \\, \\mu \\mathrm{m}^{-1}$ because beyond"
+  },
+  {
+   "line": 1484,
+   "token": "1",
+   "context": "The use of the extinction curve should also be limited to the wavelength range $0.455\\, \\mu \\mathrm{m}^{-1} \\leq x \\leq 8 \\, \\mu \\mathrm{m}^{-1}$ because beyond"
+  },
+  {
+   "line": 1488,
+   "token": "4",
+   "context": "In the forward use, the resulting extinction curves have an associated uncertainty arising from the scatter of the individual sightlines around the mean curve a"
+  },
+  {
+   "line": 1488,
+   "token": "1",
+   "context": "In the forward use, the resulting extinction curves have an associated uncertainty arising from the scatter of the individual sightlines around the mean curve a"
+  },
+  {
+   "line": 1488,
+   "token": "8",
+   "context": "In the forward use, the resulting extinction curves have an associated uncertainty arising from the scatter of the individual sightlines around the mean curve a"
+  },
+  {
+   "line": 1488,
+   "token": "1",
+   "context": "In the forward use, the resulting extinction curves have an associated uncertainty arising from the scatter of the individual sightlines around the mean curve a"
+  },
+  {
+   "line": 1491,
+   "token": "4.6\\%",
+   "context": "The $\\Delta_R$ obtained using leave-one-out analysis can be used as a realistic estimate for this: 4.6\\% for the SMC, 5.3\\% for the LMC, and 10.1\\% for the LMC2"
+  },
+  {
+   "line": 1491,
+   "token": "5.3\\%",
+   "context": "The $\\Delta_R$ obtained using leave-one-out analysis can be used as a realistic estimate for this: 4.6\\% for the SMC, 5.3\\% for the LMC, and 10.1\\% for the LMC2"
+  },
+  {
+   "line": 1491,
+   "token": "10.1\\%",
+   "context": "The $\\Delta_R$ obtained using leave-one-out analysis can be used as a realistic estimate for this: 4.6\\% for the SMC, 5.3\\% for the LMC, and 10.1\\% for the LMC2"
+  },
+  {
+   "line": 1493,
+   "token": "16",
+   "context": "The curves are also less well determined away from the middle of each calibrated range. Over \\NBoot\\ bootstrap recalibrations, the 16th--84th percentile half-wi"
+  },
+  {
+   "line": 1493,
+   "token": "-84",
+   "context": "The curves are also less well determined away from the middle of each calibrated range. Over \\NBoot\\ bootstrap recalibrations, the 16th--84th percentile half-wi"
+  },
+  {
+   "line": 1493,
+   "token": "2",
+   "context": "The curves are also less well determined away from the middle of each calibrated range. Over \\NBoot\\ bootstrap recalibrations, the 16th--84th percentile half-wi"
+  },
+  {
+   "line": 1493,
+   "token": "5.6",
+   "context": "The curves are also less well determined away from the middle of each calibrated range. Over \\NBoot\\ bootstrap recalibrations, the 16th--84th percentile half-wi"
+  },
+  {
+   "line": 1547,
+   "token": "3.3",
+   "context": "We keep the optical and NIR regions of \\citetalias{CCM89} unchanged, after verifying that they are consistent with the optical and NIR data of all three average"
+  },
+  {
+   "line": 1547,
+   "token": "1",
+   "context": "We keep the optical and NIR regions of \\citetalias{CCM89} unchanged, after verifying that they are consistent with the optical and NIR data of all three average"
+  },
+  {
+   "line": 1548,
+   "token": "1250",
+   "context": "We regard the resulting prescriptions as reliable between 1250\\,\\AA\\ ($x = 8\\,\\mu\\mathrm{m}^{-1}$) and the K band ($2.2\\,\\mu\\mathrm{m}$) for the LMC and the LMC"
+  },
+  {
+   "line": 1548,
+   "token": "8",
+   "context": "We regard the resulting prescriptions as reliable between 1250\\,\\AA\\ ($x = 8\\,\\mu\\mathrm{m}^{-1}$) and the K band ($2.2\\,\\mu\\mathrm{m}$) for the LMC and the LMC"
+  },
+  {
+   "line": 1548,
+   "token": "1",
+   "context": "We regard the resulting prescriptions as reliable between 1250\\,\\AA\\ ($x = 8\\,\\mu\\mathrm{m}^{-1}$) and the K band ($2.2\\,\\mu\\mathrm{m}$) for the LMC and the LMC"
+  },
+  {
+   "line": 1548,
+   "token": "2.2",
+   "context": "We regard the resulting prescriptions as reliable between 1250\\,\\AA\\ ($x = 8\\,\\mu\\mathrm{m}^{-1}$) and the K band ($2.2\\,\\mu\\mathrm{m}$) for the LMC and the LMC"
+  },
+  {
+   "line": 1560,
+   "token": "3.3",
+   "context": "\\item When evaluated at the photometric $R(V)$ of each of the \\SmcNCal\\ sightlines with no free parameters, the SMC prescription reproduces their UV extinction "
+  },
+  {
+   "line": 1560,
+   "token": "1",
+   "context": "\\item When evaluated at the photometric $R(V)$ of each of the \\SmcNCal\\ sightlines with no free parameters, the SMC prescription reproduces their UV extinction "
+  },
+  {
+   "line": 1560,
+   "token": "16",
+   "context": "\\item When evaluated at the photometric $R(V)$ of each of the \\SmcNCal\\ sightlines with no free parameters, the SMC prescription reproduces their UV extinction "
+  },
+  {
+   "line": 1560,
+   "token": "2",
+   "context": "\\item When evaluated at the photometric $R(V)$ of each of the \\SmcNCal\\ sightlines with no free parameters, the SMC prescription reproduces their UV extinction "
+  },
+  {
+   "line": 1575,
+   "token": "214",
+   "context": "\\item The prescriptions have identifiable limits. Two well-measured SMC sightlines, AzV~214 and SMC~5-398, are not described by the SMC functional forms. The sc"
+  },
+  {
+   "line": 1575,
+   "token": "5",
+   "context": "\\item The prescriptions have identifiable limits. Two well-measured SMC sightlines, AzV~214 and SMC~5-398, are not described by the SMC functional forms. The sc"
+  },
+  {
+   "line": 1575,
+   "token": "-398",
+   "context": "\\item The prescriptions have identifiable limits. Two well-measured SMC sightlines, AzV~214 and SMC~5-398, are not described by the SMC functional forms. The sc"
+  },
+  {
+   "line": 1575,
+   "token": "4",
+   "context": "\\item The prescriptions have identifiable limits. Two well-measured SMC sightlines, AzV~214 and SMC~5-398, are not described by the SMC functional forms. The sc"
+  },
+  {
+   "line": 1575,
+   "token": "8",
+   "context": "\\item The prescriptions have identifiable limits. Two well-measured SMC sightlines, AzV~214 and SMC~5-398, are not described by the SMC functional forms. The sc"
+  },
+  {
+   "line": 1575,
+   "token": "1",
+   "context": "\\item The prescriptions have identifiable limits. Two well-measured SMC sightlines, AzV~214 and SMC~5-398, are not described by the SMC functional forms. The sc"
+  },
+  {
+   "line": 1575,
+   "token": "4.8",
+   "context": "\\item The prescriptions have identifiable limits. Two well-measured SMC sightlines, AzV~214 and SMC~5-398, are not described by the SMC functional forms. The sc"
+  },
+  {
+   "line": 1720,
+   "token": "11187458",
+   "context": "The SMC extinction curves of \\citet{Gordon24} are available at \\url{https://zenodo.org/records/11187458}. The prescriptions are available as Python code at \\url"
+  },
+  {
+   "line": 1759,
+   "token": "16",
+   "context": "\\textbf{Bootstrap} The 16th--84th percentile ranges of the coefficients given in Table~\\ref{tab:pars} were calculated using the bootstrap method: we resample th"
+  },
+  {
+   "line": 1759,
+   "token": "-84",
+   "context": "\\textbf{Bootstrap} The 16th--84th percentile ranges of the coefficients given in Table~\\ref{tab:pars} were calculated using the bootstrap method: we resample th"
+  },
+  {
+   "line": 1764,
+   "token": "8.7",
+   "context": "\\textbf{Variants} Setting the SMC cubic terms to zero changes $\\Delta_R$ by \\CfiveDRPp\\ percentage points. Extending the fit range to $x \\leq 8.7 \\, \\mu \\mathrm"
+  },
+  {
+   "line": 1764,
+   "token": "1",
+   "context": "\\textbf{Variants} Setting the SMC cubic terms to zero changes $\\Delta_R$ by \\CfiveDRPp\\ percentage points. Extending the fit range to $x \\leq 8.7 \\, \\mu \\mathrm"
+  },
+  {
+   "line": 1766,
+   "token": "16",
+   "context": "\\textbf{Zero-information test} To see what the calibration returns when the curve shapes carry no $R(V)$ information, we built \\InjNSets\\ synthetic SMC sets in "
+  },
+  {
+   "line": 1766,
+   "token": "-84",
+   "context": "\\textbf{Zero-information test} To see what the calibration returns when the curve shapes carry no $R(V)$ information, we built \\InjNSets\\ synthetic SMC sets in "
+  },
+  {
+   "line": 1797,
+   "token": "69",
+   "context": "\\caption{The \\LmctwoNCal\\ LMC2 calibrating sightlines (points) with the LMC2 curve at their best-fitting (solid) and photometric (dashed) $R(V)$. Sk~$-$69~256 i"
+  },
+  {
+   "line": 1797,
+   "token": "256",
+   "context": "\\caption{The \\LmctwoNCal\\ LMC2 calibrating sightlines (points) with the LMC2 curve at their best-fitting (solid) and photometric (dashed) $R(V)$. Sk~$-$69~256 i"
+  },
+  {
+   "line": 1797,
+   "token": "0.64",
+   "context": "\\caption{The \\LmctwoNCal\\ LMC2 calibrating sightlines (points) with the LMC2 curve at their best-fitting (solid) and photometric (dashed) $R(V)$. Sk~$-$69~256 i"
+  },
+  {
+   "line": 1804,
+   "token": "12",
+   "context": "\\caption{The \\SmcNCal\\ SMC calibrating sightlines (points) with the SMC curve at the best-fitting (solid) and photometric (dashed) $R(V)$ (MR~12~Star~9 is not u"
+  },
+  {
+   "line": 1804,
+   "token": "9",
+   "context": "\\caption{The \\SmcNCal\\ SMC calibrating sightlines (points) with the SMC curve at the best-fitting (solid) and photometric (dashed) $R(V)$ (MR~12~Star~9 is not u"
+  },
+  {
+   "line": 1804,
+   "token": "214",
+   "context": "\\caption{The \\SmcNCal\\ SMC calibrating sightlines (points) with the SMC curve at the best-fitting (solid) and photometric (dashed) $R(V)$ (MR~12~Star~9 is not u"
+  },
+  {
+   "line": 1804,
+   "token": "5",
+   "context": "\\caption{The \\SmcNCal\\ SMC calibrating sightlines (points) with the SMC curve at the best-fitting (solid) and photometric (dashed) $R(V)$ (MR~12~Star~9 is not u"
+  },
+  {
+   "line": 1804,
+   "token": "398",
+   "context": "\\caption{The \\SmcNCal\\ SMC calibrating sightlines (points) with the SMC curve at the best-fitting (solid) and photometric (dashed) $R(V)$ (MR~12~Star~9 is not u"
+  }
+ ]
+}

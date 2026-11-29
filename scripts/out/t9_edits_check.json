@@ -1,0 +1,60 @@
+{
+ "draft": "paper/mnras_template.tex",
+ "draft_md5": "dcbcb21074b45119d23b3fbcc3cc5c18",
+ "draft_md5_matches_config": false,
+ "edits_file": "PAPER_EDITS_nov.md",
+ "support_dir": "/Users/sandhyasanil/Desktop/Code/xMC_Extinction_checknov_for_Sandhya_20261103/paper",
+ "n_edits": 26,
+ "n_applied": 3,
+ "already_applied": [
+  "N01",
+  "N02",
+  "N03",
+  "N04",
+  "N05",
+  "N06",
+  "N07",
+  "N09",
+  "N10",
+  "N14",
+  "N17",
+  "N23",
+  "N24"
+ ],
+ "problems": [
+  "N11: FIND occurs 0 times",
+  "N12: FIND occurs 0 times",
+  "N13: FIND occurs 0 times",
+  "N15: FIND occurs 0 times",
+  "N16: FIND occurs 0 times",
+  "N21: FIND occurs 0 times",
+  "N22: FIND occurs 0 times"
+ ],
+ "latex_errors": [],
+ "undefined_cs": [],
+ "undefined_refs": [],
+ "undefined_cites": [],
+ "abstract_words": 241,
+ "pdf_pages": 20,
+ "bibtex_warnings": 0,
+ "unedited_draft": {
+  "latex_errors": [],
+  "undefined_cs": [],
+  "undefined_refs": [],
+  "undefined_cites": [],
+  "pdf_pages": 20,
+  "bibtex_warnings": 0
+ },
+ "introduced_by_edits": {
+  "latex_errors": [],
+  "undefined_cs": [],
+  "undefined_refs": [],
+  "undefined_cites": []
+ },
+ "removed_by_edits": {
+  "latex_errors": [],
+  "undefined_cs": [],
+  "undefined_refs": [],
+  "undefined_cites": []
+ }
+}

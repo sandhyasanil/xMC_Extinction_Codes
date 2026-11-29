@@ -1,0 +1,148 @@
+{
+ "family": "LMC",
+ "variant": "x87",
+ "stage": "step1",
+ "seed": 2,
+ "leave": null,
+ "rep": null,
+ "x_max": 8.7,
+ "fixed": {
+  "fa2": 0.0,
+  "fb2": 0.0
+ },
+ "avg_weight": "scatter",
+ "pnames": [
+  "a2",
+  "a3",
+  "b2",
+  "b3",
+  "f1",
+  "f2",
+  "gamma"
+ ],
+ "free": [
+  "a2",
+  "a3",
+  "b2",
+  "b3",
+  "f1",
+  "f2",
+  "gamma"
+ ],
+ "coef_bounds": [
+  [
+   -1.0,
+   1.0
+  ],
+  [
+   -2.0,
+   2.0
+  ],
+  [
+   0.0,
+   5.0
+  ],
+  [
+   -2.0,
+   4.0
+  ],
+  [
+   -0.5,
+   0.5
+  ],
+  [
+   -0.5,
+   0.5
+  ],
+  [
+   0.005,
+   2.0
+  ]
+ ],
+ "rv_bounds": [
+  1.0,
+  8.0
+ ],
+ "optimiser": "scipy.optimize.differential_evolution",
+ "optimiser_settings": {
+  "strategy": "best1bin",
+  "init": "sobol",
+  "popsize": 15,
+  "mutation": [
+   0.5,
+   1.0
+  ],
+  "recombination": 0.7,
+  "tol": 0.01,
+  "atol": 0.0,
+  "maxiter": 1000,
+  "polish": false,
+  "workers": 1,
+  "updating": "immediate"
+ },
+ "bump_rv_range": [
+  3.15,
+  3.96
+ ],
+ "provenance": {
+  "git_hash": "5422a61803e790088136c2f3de7ec8fd5affd9c8",
+  "git_dirty": true,
+  "data_root": "repo",
+  "data_root_hash": "5422a61803e790088136c2f3de7ec8fd5affd9c8",
+  "python": "3.13.5",
+  "numpy": "2.1.3",
+  "scipy": "1.15.3",
+  "astropy": "7.0.0",
+  "dust_extinction": null,
+  "time_utc": "2026-11-25T05:49:45Z"
+ },
+ "status": "done",
+ "success": true,
+ "message": "Optimization terminated successfully.",
+ "nit": 127,
+ "nfev": 14517,
+ "p": [
+  0.20905442743983893,
+  0.3465426252071184,
+  0.40965137441559873,
+  0.23185162820577654,
+  0.14977702714417196,
+  -0.04744627165301246,
+  0.4165204452850534
+ ],
+ "coefficients": {
+  "a2": 0.20905442743983893,
+  "a3": 0.3465426252071184,
+  "b2": 0.40965137441559873,
+  "b3": 0.23185162820577654,
+  "f1": 0.14977702714417196,
+  "f2": -0.04744627165301246,
+  "gamma": 0.4165204452850534
+ },
+ "table1": {
+  "a": [
+   -0.19230573578033866,
+   0.20905442743983893,
+   0.3465426252071184,
+   0.14977702714417196,
+   -0.04744627165301246
+  ],
+  "b": [
+   2.072102473855591,
+   0.40965137441559873,
+   0.23185162820577654,
+   0.14977702714417196,
+   -0.04744627165301246
+  ],
+  "gamma": 0.4165204452850534
+ },
+ "objective": 0.44759259794397616,
+ "chi2": 0.44759259794397616,
+ "bump_amplitudes": [
+  0.42014631670101577,
+  0.4050910161681731
+ ],
+ "bump_ok": true,
+ "coef_at_bound": [],
+ "runtime_s": 2.075399875640869
+}

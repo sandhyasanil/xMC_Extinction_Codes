@@ -1,0 +1,316 @@
+{
+ "family": "SMC",
+ "variant": "main",
+ "stage": "perm",
+ "seed": 1,
+ "leave": null,
+ "rep": 178,
+ "x_max": 8.0,
+ "fixed": {
+  "fa2": 0.0,
+  "fb2": 0.0
+ },
+ "avg_weight": "g24",
+ "pnames": [
+  "a2",
+  "a3",
+  "b2",
+  "b3",
+  "fa1",
+  "fa2",
+  "fb1",
+  "fb2",
+  "gamma"
+ ],
+ "free": [
+  "a2",
+  "a3",
+  "b2",
+  "b3",
+  "fa1",
+  "fb1",
+  "gamma"
+ ],
+ "coef_bounds": [
+  [
+   -1.0,
+   1.0
+  ],
+  [
+   -2.0,
+   2.0
+  ],
+  [
+   0.0,
+   5.0
+  ],
+  [
+   -2.0,
+   4.0
+  ],
+  [
+   -0.5,
+   0.5
+  ],
+  [
+   -0.5,
+   0.5
+  ],
+  [
+   0.005,
+   2.0
+  ]
+ ],
+ "rv_bounds": [
+  1.0,
+  8.0
+ ],
+ "optimiser": "scipy.optimize.differential_evolution",
+ "optimiser_settings": {
+  "strategy": "best1bin",
+  "init": "sobol",
+  "popsize": 15,
+  "mutation": [
+   0.5,
+   1.0
+  ],
+  "recombination": 0.7,
+  "tol": 0.01,
+  "atol": 0.0,
+  "maxiter": 1000,
+  "polish": false,
+  "workers": 1,
+  "updating": "immediate"
+ },
+ "bump_rv_range": [
+  2.0,
+  5.6
+ ],
+ "provenance": {
+  "git_hash": "5422a61803e790088136c2f3de7ec8fd5affd9c8",
+  "git_dirty": true,
+  "data_root": "repo",
+  "data_root_hash": "5422a61803e790088136c2f3de7ec8fd5affd9c8",
+  "python": "3.13.5",
+  "numpy": "2.1.3",
+  "scipy": "1.15.3",
+  "astropy": "7.0.0",
+  "dust_extinction": null,
+  "time_utc": "2026-11-25T05:55:37Z"
+ },
+ "permutation": [
+  3,
+  12,
+  10,
+  4,
+  7,
+  6,
+  8,
+  5,
+  0,
+  13,
+  9,
+  2,
+  11,
+  1,
+  14
+ ],
+ "chi2_min": 1.9717793480062498,
+ "chi2_min_seed": 3,
+ "chi2_step1_seeds": [
+  1.9726905271445043,
+  1.9722023224063785,
+  1.9717793480062498,
+  1.9719031302943075,
+  1.9718894035602708
+ ],
+ "step1_success": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "chi2_cap": 2.0703683154065624,
+ "chi2_min_from": "main",
+ "status": "done",
+ "success": true,
+ "message": "Optimization terminated successfully.",
+ "nit": 351,
+ "nfev": 1428,
+ "p": [
+  0.22673487982927076,
+  0.008445070387676612,
+  1.5929794371429273,
+  0.0013694245453429454,
+  0.04003246015255457,
+  0.0,
+  0.06119762983845678,
+  0.0,
+  0.11578064125645249
+ ],
+ "coefficients": {
+  "a2": 0.22673487982927076,
+  "a3": 0.008445070387676612,
+  "b2": 1.5929794371429273,
+  "b3": 0.0013694245453429454,
+  "fa1": 0.04003246015255457,
+  "fa2": 0.0,
+  "fb1": 0.06119762983845678,
+  "fb2": 0.0,
+  "gamma": 0.11578064125645249
+ },
+ "table1": {
+  "a": [
+   -0.09081841540313439,
+   0.22673487982927076,
+   0.008445070387676612,
+   0.04003246015255457,
+   0.0
+  ],
+  "b": [
+   -1.7235746970889334,
+   1.5929794371429273,
+   0.0013694245453429454,
+   0.06119762983845678,
+   0.0
+  ],
+  "gamma": 0.11578064125645249
+ },
+ "objective": 0.05158901263260385,
+ "chi2": 2.06885103980996,
+ "bump_amplitudes": [
+  0.009129782660348085,
+  0.008689610485059281
+ ],
+ "bump_ok": true,
+ "coef_at_bound": [],
+ "chi2_ok": true,
+ "dR": 0.05158901263260385,
+ "dR_k": 0.3084377128208219,
+ "n_sightlines": 15,
+ "per_sightline": [
+  {
+   "name": "2dfs0413",
+   "rv_pub": 2.521650579,
+   "rv_fit": 3.2538738390386865,
+   "rv_fit_k": 1.4885527229696502,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "2dfs0626",
+   "rv_pub": 2.079612389,
+   "rv_fit": 1.9723272391929594,
+   "rv_fit_k": 2.093395604599045,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "2dfs0662",
+   "rv_pub": 3.594972191,
+   "rv_fit": 3.409554911609559,
+   "rv_fit_k": 3.4362256713969295,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "2dfs0699",
+   "rv_pub": 2.680722437,
+   "rv_fit": 2.4881752032015774,
+   "rv_fit_k": 3.133015783745513,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "2dfs3014",
+   "rv_pub": 2.591856967,
+   "rv_fit": 2.9510882088781827,
+   "rv_fit_k": 3.451226243566429,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "2dfs3171",
+   "rv_pub": 2.584875626,
+   "rv_fit": 2.595008215736094,
+   "rv_fit_k": 2.8754365933761736,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "azv18",
+   "rv_pub": 4.827420116,
+   "rv_fit": 5.075088172160183,
+   "rv_fit_k": 3.6616732007088952,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "azv214",
+   "rv_pub": 2.415284781,
+   "rv_fit": 3.9909959078501043,
+   "rv_fit_k": 6.496853825414937,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "azv218",
+   "rv_pub": 2.168514953,
+   "rv_fit": 1.8616882768810707,
+   "rv_fit_k": 4.063370105082198,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "azv23",
+   "rv_pub": 5.203909562,
+   "rv_fit": 5.147961452166725,
+   "rv_fit_k": 3.5988275989703147,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "azv398",
+   "rv_pub": 3.170376699,
+   "rv_fit": 3.084950069677722,
+   "rv_fit_k": 3.26395124523034,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "bbb-smc280",
+   "rv_pub": 2.561575071,
+   "rv_fit": 3.1090199483247845,
+   "rv_fit_k": 3.11858346095799,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "smc5-000398",
+   "rv_pub": 5.610533361,
+   "rv_fit": 5.529478696466025,
+   "rv_fit_k": 1.0,
+   "hit": false,
+   "hit_k": true
+  },
+  {
+   "name": "smc5-003739",
+   "rv_pub": 2.354570337,
+   "rv_fit": 2.0509561130801472,
+   "rv_fit_k": 3.3990547787903664,
+   "hit": false,
+   "hit_k": false
+  },
+  {
+   "name": "smc5-079264",
+   "rv_pub": 2.003777502,
+   "rv_fit": 1.9286407135573342,
+   "rv_fit_k": 2.7422688791743437,
+   "hit": false,
+   "hit_k": false
+  }
+ ],
+ "rv_bound_hits": [],
+ "runtime_s": 10.841529130935669
+}
