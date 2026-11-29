@@ -1,15 +1,6 @@
 # xMC_Extinction_Codes
 
-Analytic, R(V)-dependent extinction curves for **SMC**, **LMC** and **LMC2 (LMC supershell)** dust, from the far-ultraviolet
-to the near-infrared, in the functional form of Cardelli, Clayton & Mathis (1989, CCM).
-
-The standard Magellanic Cloud extinction curves (Gordon et al. 2003, 2024) are parameterised with FM90, which is defined
-only in the ultraviolet. They therefore exist as *fixed templates*: they can be adopted, but not fitted to a new sightline.
-This package gives continuous curves in which R(V) acts as a single shape parameter. The curves are a calibrated
-interpolation between the published average curves, consistent with the individual sightlines they were built from. The
-R(V) dependence holds only within each family's calibrated R(V) range.
-
-Accompanying paper: Sanil Kumar & Khaire (2026), MNRAS (submitted). Software archive: Zenodo DOI (to be added at release).
+Codes used to obtain the LMC, LMC2 and SMC extinction curve coefficients and reproduce the results in Sandhya & Khaire (2026).
 
 ---
 
@@ -23,17 +14,15 @@ pip install -r requirements.txt
 
 ---
 
-## Quick start
+## Repository layout
 
-```python
-import numpy as np
-from SMC import SMCExtinction
-
-x = np.linspace(0.455, 8.0, 500)            # wavenumber, micron^-1
-axav = SMCExtinction(x, rv=3.02).evaluate() # A(lambda)/A(V)
 ```
-
-Bare arrays are read as inverse microns; an astropy `Quantity` with length or wavenumber units is also accepted.
+data/                   input data (see "Data provenance" below)
+scripts/                scripts to reproduce the numbers, tables and figures given in the manuscript. 
+scripts/figures/        generated plots
+scripts/tables/         generated tables
+scripts/numbers.json    json file consisting of all the numbers quoted in the paper. 
+```
 
 ---
 
